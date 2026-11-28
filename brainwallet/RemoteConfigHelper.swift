@@ -19,7 +19,7 @@ enum RemoteConfigKeys: String {
 class RemoteConfigHelper: NSObject {
 	static let sharedInstance = RemoteConfigHelper()
 
-	/// nil when Firebase isn't configured (unit tests skip FirebaseApp.configure()), the getters then return defaults
+
 	private var remoteConfig: RemoteConfig?
 	private let settings = RemoteConfigSettings()
 	private let keychainEnvironment = Keychain(service: "brainwallet.environment")
@@ -27,7 +27,7 @@ class RemoteConfigHelper: NSObject {
 	private let productionFetchInterval: TimeInterval = 60 * 180 // seconds; Fetch every 3 hours in production mode
 	override init() {
 		super.init()
-		// RemoteConfig.remoteConfig() raises an uncatchable exception without a configured FirebaseApp
+
 		guard FirebaseApp.app() != nil else { return }
 		remoteConfig = RemoteConfig.remoteConfig()
 		setupRemoteConfig()
