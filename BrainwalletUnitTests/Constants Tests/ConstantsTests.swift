@@ -27,7 +27,7 @@ final class ConstantsTests: XCTestCase {
     }
     
     func testBalanceBentoHeight() {
-        XCTAssertEqual(balanceBentoHeight, 105.0, accuracy: 0.001)
+        XCTAssertEqual(balanceBentoHeight, 125.0, accuracy: 0.001)
     }
     
     func testGameBentoHeight() {
