@@ -41,15 +41,15 @@ Tired of watching charts? Take a break with the free mini-games in the Bento Gam
 
 ## Release Notes
 
-### v3.10.4
-- **Trusted Node**: connect to your own Litecoin node (IP + port) via in-app purchase, with a toggle between trusted node and random mainnet peers. Sync status shows the current peer mode.
-- **Live network fees**: Settings fee picker shows real Economy/Regular/Luxury tiers with the fiat cost, and remembers your choice.
-- **Redesigned Settings**: consistent expandable rows, clearer blockchain section, blockchain sync confirmation alert restored.
-- **Safer wallet wipe**: waits for wallet, database and keychain (incl. trusted-node data) cleanup and shows an error on failure.
-- **iOS 27 support**: adopts the `UIScene` lifecycle to fix a launch crash on iOS 27.
-- **App Review fixes**: rating prompt removed from the welcome screen and shown only after two games.
-- Fixes for the emoji keyboard, seed word drag and layout, plus a MoonPay back button.
-- Refreshed translations and updated submodules.
+### v3.11.1
+- **Fresher Litecoin peers**: sync gets up-to-date peers from the Brainwallet nodes API, with a refreshed built-in peer list as backup.
+- **Confirmed sends**: a send only counts as done once the network relays it back, with "Sending…" progress and a clear error if it fails.
+- **Shop pager**: the Shop bento now rotates through MoonPay, Export Transactions, Trusted Node and Card Refill pages.
+- **Crash fixes**: a native peer-thread crash on disconnect, and a Remote Config crash. Live Remote Config updates now apply.
+- Transaction rows keep updating after a wallet wipe and restore in the same session.
+- Settings shows your saved fiat currency, and the price pulses while it loads.
+- Even bento spacing, polished tab icons, and a tidier Restore from seed screen.
+- Refreshed translations and core updated to v10.5.0.
 
 Full notes: [RELEASE_NOTES.md](RELEASE_NOTES.md)
 
