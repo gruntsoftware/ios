@@ -5463,7 +5463,134 @@
       }
     },
     "Both Brainwallet and Litewallet use the same key derivation scheme!" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل من Brainwallet و Litewallet يستخدمان نفس نظام اشتقاق المفاتيح!"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sowohl Brainwallet als auch Litewallet verwenden das gleiche Schlüsselableitungsschema!"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Brainwallet y Litewallet utilizan el mismo esquema de derivación de claves!"
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet و Litewallet هر دو از یک طرح مشتقات کلید استفاده می‌کنند!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet et Litewallet utilisent tous les deux le même schéma de dérivation de clés !"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet और Litewallet दोनों एक ही key derivation scheme का उपयोग करते हैं!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baik Brainwallet maupun Litewallet menggunakan skema derivasi kunci yang sama!"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sia Brainwallet che Litewallet utilizzano lo stesso schema di derivazione delle chiavi!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BrainwalletとLitewalletは同じ鍵導出スキームを使用しています！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet과 Litewallet은 동일한 키 유도 방식을 사용합니다!"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zowel Brainwallet als Litewallet gebruiken hetzelfde sleutelafleiding systeem!"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet ਅਤੇ Litewallet ਦੋਵੇਂ ਇੱਕੋ ਜਿਹੀ ਕੁੰਜੀ ਡੈਰੀਵੇਸ਼ਨ ਸਕੀਮ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ!"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zarówno Brainwallet jak i Litewallet używają tego samego schematu derywacji kluczy!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet e Litewallet usam o mesmo esquema de derivação de chaves!"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet и Litewallet используют одинаковую схему создания ключей!"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Både Brainwallet och Litewallet använder samma nyckelderivationsschema!"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ทั้ง Brainwallet และ Litewallet ใช้โครงร่างการสร้างคีย์เดียวกัน!"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hem Brainwallet hem de Litewallet aynı anahtar türetme şemasını kullanır!"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet і Litewallet використовують одну й ту саму схему формування ключів!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet 和 Litewallet 使用相同的密钥推导方案！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brainwallet 和 Litewallet 使用相同的金鑰衍生方案！"
+          }
+        }
+      }
     },
     "Brainwallet makes a new address each time. Tap on Buy/Receive Tab show or copy the QR code in the screen that shows." : {
       "comment" : "Description of the first step of the receive flow.",
@@ -15648,7 +15775,134 @@
       }
     },
     "If you saved your 12 word seed phrase on your phone or had it on Litewallet, you can restore your Brainwallet here." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا حفظت عبارة البذرة المكونة من 12 كلمة على هاتفك أو كانت لديك على Litewallet، يمكنك استعادة Brainwallet الخاص بك هنا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn Sie Ihre 12-Wort-Seed-Phrase auf Ihrem Telefon gespeichert oder auf Litewallet gehabt haben, können Sie Ihr Brainwallet hier wiederherstellen."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si guardaste tu frase semilla de 12 palabras en tu teléfono o la tenías en Litewallet, puedes restaurar tu Brainwallet aquí."
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اگر عبارت بذر 12 کلمه‌ای خود را در تلفن ذخیره کرده‌اید یا در Litewallet داشته‌اید، می‌توانید Brainwallet خود را در اینجا بازیابی کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous avez enregistré votre phrase de départ de 12 mots sur votre téléphone ou l'aviez sur Litewallet, vous pouvez restaurer votre Brainwallet ici."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यदि आपने अपने फोन पर 12 शब्दों का seed phrase सहेजा है या यह Litewallet पर था, तो आप यहाँ अपना Brainwallet पुनः स्थापित कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika Anda menyimpan frasa seed 12 kata di ponsel Anda atau memilikinya di Litewallet, Anda dapat memulihkan Brainwallet Anda di sini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se hai salvato la tua frase seed di 12 parole sul telefono o l'avevi su Litewallet, puoi ripristinare il tuo Brainwallet qui."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12語のシードフレーズをお使いのスマートフォンに保存したか、Litewalletに保存していた場合は、ここでBrainwalletを復元できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12단어 시드 문구를 휴대폰에 저장했거나 Litewallet에 있었다면 여기서 Brainwallet을 복구할 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als u uw 12-woord seed phrase op uw telefoon hebt opgeslagen of deze in Litewallet hebt gehad, kunt u uw Brainwallet hier herstellen."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜੇ ਤੁਸੀਂ ਆਪਣੇ ਫ਼ੋਨ 'ਤੇ 12 ਸ਼ਬਦਾਂ ਦਾ ਸੀਡ ਫ਼ਰੇਜ਼ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਹੈ ਜਾਂ ਇਸ ਨੂੰ Litewallet 'ਤੇ ਰੱਖਿਆ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਆਪਣੇ Brainwallet ਨੂੰ ਇੱਥੇ ਮੁੜ ਸਥਾਪਿਤ ਕਰ ਸਕਦੇ ਹੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli zapisałeś 12-wyrazową frazę seed na telefonie lub miałeś ją w Litewallet, możesz przywrócić tutaj swój Brainwallet."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você salvou sua frase de seed de 12 palavras no seu telefone ou tinha no Litewallet, você pode restaurar seu Brainwallet aqui."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если вы сохранили вашу 12-словную фразу восстановления на телефоне или она была в Litewallet, вы можете восстановить свой Brainwallet здесь."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om du sparade din 12-ordsfraseord på din telefon eller hade den på Litewallet kan du återställa din Brainwallet här."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากคุณบันทึก seed phrase 12 คำไว้ในโทรศัพท์หรือมีอยู่ใน Litewallet คุณสามารถกู้คืน Brainwallet ของคุณได้ที่นี่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12 kelimelik tohum ifadesini telefonunuza kaydettiyseniz veya Litewallet'te varsa, Brainwallet'inizi burada geri yükleyebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо ви зберегли вашу 12-словну фразу-насіння на телефоні або мали її у Litewallet, ви можете відновити свій Brainwallet тут."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果您在手机上保存了 12 字助记词或之前在 Litewallet 中使用过，您可以在此处恢复您的 Brainwallet。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果您在手機上保存了 12 個字的助記詞，或之前在 Litewallet 上使用過，您可以在此復原您的 Brainwallet。"
+          }
+        }
+      }
     },
     "In progress: %1$@" : {
       "localizations" : {
@@ -17736,7 +17990,134 @@
       }
     },
     "Lose your smartphone in a boating accident?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل فقدت هاتفك الذكي في حادث بحري؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haben Sie Ihr Smartphone bei einem Bootsunfall verloren?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Perdiste tu smartphone en un accidente en el agua?"
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گوشی هوشمند خود را در حادثه قایقرانی گم کردید؟"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avez-vous perdu votre smartphone dans un accident en bateau ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नाव दुर्घटना में अपना स्मार्टफोन खो दिया?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kehilangan smartphone Anda dalam kecelakaan perahu?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai perso lo smartphone in un incidente in barca?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボート事故でスマートフォンを失いましたか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보트 사고로 스마트폰을 잃어버렸나요?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uw smartphone in een bootongeval kwijtraakt?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਹਾਡਾ ਸਮਾਰਟਫ਼ੋਨ ਕਿਸ਼ਤੀ ਚੜ੍ਹਦੇ ਸਮੇਂ ਖਤਮ ਹੋ ਗਿਆ?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Straciłeś smartfon w wypadku na wodzie?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdeu seu smartphone em um acidente de barco?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потеряли смартфон в несчастном случае на воде?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tappade du bort din smartphone i en båtolycka?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เสียสมาร์ทโฟนในอุบัติเหตุขณะล่องเรือใช่ไหม?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akaryakıt kazasında akıllı telefonunuzu mu kaybettiniz?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Втратили смартфон під час водного походу?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在划船事故中丢失了您的智能手机？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在划船事故中遺失了您的智慧型手機？"
+          }
+        }
+      }
     },
     "Lose your smartphone in a boating accident?\n\n" : {
       "extractionState" : "stale",
