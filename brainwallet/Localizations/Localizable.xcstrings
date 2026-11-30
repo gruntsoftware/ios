@@ -5462,6 +5462,9 @@
         }
       }
     },
+    "Both Brainwallet and Litewallet use the same key derivation scheme!" : {
+
+    },
     "Brainwallet makes a new address each time. Tap on Buy/Receive Tab show or copy the QR code in the screen that shows." : {
       "comment" : "Description of the first step of the receive flow.",
       "extractionState" : "manual",
@@ -15514,6 +15517,7 @@
       }
     },
     "If you saved 12 word seed phrase on your phone or had it on Litewallet, you can restore your Brainwallet here." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -15642,6 +15646,9 @@
           }
         }
       }
+    },
+    "If you saved your 12 word seed phrase on your phone or had it on Litewallet, you can restore your Brainwallet here." : {
+
     },
     "In progress: %1$@" : {
       "localizations" : {
@@ -17728,7 +17735,11 @@
         }
       }
     },
+    "Lose your smartphone in a boating accident?" : {
+
+    },
     "Lose your smartphone in a boating accident?\n\n" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
