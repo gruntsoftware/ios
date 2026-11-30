@@ -1,70 +1,54 @@
-# Brainwallet iOS v3.10.4
+# Brainwallet iOS v3.11.1
 
-Build 2602323. First public release of the 3.10 line. It includes all of the planned 3.10.0 work, plus the fixes needed to pass App Review and to run on iOS 27.
+Release candidate, cut from `develop` at `243f61c` on `release/v3.11.1`. The build number will be filled in once the App Store build is chosen (the latest TestFlight build synced to `develop` is 2602380).
 
 ## Highlights
 
-### Trusted Node (new)
-- Connect Brainwallet to your own Litecoin node by entering its IP address and port in Settings.
-- Unlocked with an in-app purchase (`trusted_ltc_node_2`). The purchase state, IP and port are stored in the iOS Keychain (service `brainwallet.trustednode`).
-- A toggle switches between your trusted node and random mainnet peers. The choice is passed to `BRPeerManager` (`PeerSyncMode`: `random_mainnet` / `trusted`).
-- The sync status view shows an icon for the current peer sync mode.
-- Replaces the old, unused `customNodeIP` / `customNodePort` defaults.
-- Fixed before release: the purchase sheet could appear empty because the app listed a retired product id (`trusted_ltc_node_1`). It now uses `trusted_ltc_node_2`, matching App Store Connect, and `TrustedNodeProductIdTests` keeps the ids in sync.
+### Fresher Litecoin peers
+- Core's built-in peer list is refreshed to 26 nodes that passed a bloom filter check on mainnet; only 16 of the old 108 still worked as SPV peers. Peers that reject bloom filters or aren't synced aren't picked again (#230, gruntsoftware/core#29).
+- Before every `connect()`, the app fetches `api.grunt.ltd/v1/litecoin/nodes` and passes its peers to core's `BRPeerManagerSetApiPeers`, with the built-in list kept as backup (#231). The new `ApiPeersRepository` caches peers for 6 hours, times out after 8 seconds, falls back to the stale cache, and waits 5 minutes after a failed request.
+- Skipped for trusted-node users. Controlled by the `feature_selected_peers_enabled` Remote Config flag (same key as Android), on by default in code.
+- `Modules/core` is now at the v10.5.0 release, `7523c2a` (#232).
 
-### Live network fees
-- The Settings fee picker now shows real Economy / Regular / Luxury tiers from the fee-per-kb endpoint, replacing placeholder values.
-- Shows the fiat cost of the selected tier and remembers your choice.
-- The fee math lives in a new `NetworkFeeTier` type, tested by `NetworkFeeTierTests`.
+### Confirmed sends
+- A send only counts as done once a peer relays the transaction back, not as soon as a peer asks for it. A send no peer relays is removed from the wallet, so the next send can't build on its change (#225, gruntsoftware/core#28).
+- The confirm screen shows "Sending…" with a spinner, and an alert for each failure, then brings the keypad back to retry.
+- A failed or cancelled Face ID / Touch ID prompt falls back to the PIN already entered. A failed PIN signature or a missing peer manager now reports an error instead of failing silently.
 
-### Redesigned Settings
-- Blockchain, Currency, Security, Theme and Lock rows share one layout and row height.
-- The blockchain detail view groups peer sync, blockchain sync and network fee sections more clearly.
-- The blockchain sync confirmation alert is back.
-- The old Settings footer view is removed.
+### Shop bento pager (new)
+- The Shop bento is now a pager with no page indicator. It moves through four pages on its own, and a swipe restarts the pause (#240):
+  - **MoonPay**: animated MoonPay symbol; tapping opens Buy/Receive.
+  - **Export Transactions**: opens the export sheet (CSV or PDF). Hidden when the wallet has no transactions.
+  - **Trusted Node**: opens the Trusted Node purchase, or the IP setup if it's already purchased.
+  - **Card Refill**: the previous Shop bento.
+- New analytics events: `user_did_tap_moonpay_shop`, `user_did_tap_export_transactions_shop`, `user_did_tap_trusted_node_shop`.
+- New strings translated into all supported languages.
 
-### iOS 27 support
-- iOS 27 stops apps at launch if they don't use the scene lifecycle. The app now uses `UIScene` (new `SceneDelegate` and scene manifest, main storyboard window removed).
-- Window setup, lifecycle handling, URL handling and the Game SDK moved out of `AppDelegate`.
-- Updated and added unit tests (`SceneLifecycleTests`, `SceneTests`, Application Controller tests).
+## Fixes
+- **Peer thread crash:** core no longer double-decrements `peerThreadCount` on disconnect, which could free memory a peer thread was still using (#218, Crashlytics `a82fa4956025d87609f0f8ba2e87a11d`).
+- **Transaction rows after wipe and restore:** new transactions now show without relaunching the app. The old `kvStoreCoordinator` is cleared when the wallet manager is rebuilt (#233).
+- **Remote Config:** no crash when Firebase isn't configured. The update listener was inverted and never applied live updates; it now does. `ShopBentoViewModel` uses the shared helper (#235).
+- **Settings fiat:** the Fiat Currency row shows the saved currency instead of always USD (#223).
 
-### Safer wallet wipe
-- Fixed a crash during wallet wipe.
-- Wiping the wallet now waits for the wallet wipe, database deletion and keychain cleanup to finish, and reports failure instead of ignoring it.
-- The wipe also clears the trusted-node keychain items, the remote-config environment keychain and saved game scores.
-- The lock screen wipe UI shows an error if the wipe fails.
-
-## App Review compliance
-- Guideline 2.1(b): fixed the Trusted Node product id (see above). Build 2602316 replaced 2602315.
-- Guideline 5.6.3: 3.10.4 was rejected for asking for a rating on first launch. The review prompt is removed from the welcome screen (`WelcomeMojiDemoView`).
-- The review prompt now appears only after the user has played two games. Each game's score and time are saved to the Keychain as a JSON array (and cleared on wallet wipe), with unit tests for both the two-game rule and score storage.
+## UI changes
+- The price pulses while a newly picked fiat price loads (#223).
+- Every bento gap is now the same 7pt, and the nav bar and tab icons have their own sizes (#224).
+- Balance bento height 105 → 120pt, game bento 120 → 115pt (#234, #239).
+- Narrower Sync button; the Trusted Node button keeps its width (#217).
+- Restore from seed copy and layout tidied, with translations (#238).
 
 ## Other changes
-- MoonPay web view has a back button, and the signed URL resets on each launch.
-- Fixed the emoji keyboard not appearing on `PickEmojisView`. `@FocusState` was bound to a container and never reached the `UITextField`. The keyboard now opens 1s after page 2 becomes active.
-- Fixed drag-and-drop on the seed word verification screen.
-- Fixed the falling-dots animation in the demo scenes.
-- Layout fixes for the tab bar, Enter PIN for Seed and Set Passcode screens.
-- Transaction detail and color palette tweaks.
-- Refreshed translations (`Localizable.xcstrings` auto-translate).
-- Updated submodules: `Modules/core` and `Private/general-purpose` (now at `124e7b5`, with the product id fix).
-- Added the Xcode Cloud manifest.
-- Added the `brainwallet-local-storekit` scheme for local StoreKit testing. `bw-iap-config-v2.storekit` is not in the app's bundle resources, because it is gitignored and broke the Xcode Cloud build.
-- `.gitignore` cleanup.
-
-## Upgrade notes
-- If you used the old custom node setting, set it up again as a Trusted Node. The old keys are removed.
-- Wiping a wallet also clears trusted-node settings and the purchase flag from the Keychain. Use Restore Purchases from the App Store to get the purchase back.
+- Removed the unused BGTask identifier and `processing` background mode from `Info.plist` (#236).
+- CI: TestFlight builds publish from `develop` daily, with every merged PR listed in What to Test; the build number syncs back to `develop` each day (#220, #221, #223, #227, #228).
+- Version bumped to 3.11.1 (#222).
 
 ## App Store "What's New"
-> - New: Trusted Node. Connect Brainwallet to your own Litecoin node.
-> - Network fees now show live Economy, Regular and Luxury rates, with the fiat cost.
-> - Redesigned Settings.
-> - More reliable wallet wipe, with a clear error if it fails.
-> - Fixes for iOS 27, the emoji keyboard and seed phrase verification.
-> - Updated translations and other improvements.
+> - Faster, more reliable connections to the Litecoin network.
+> - Sends now confirm with the network, with progress and clear errors.
+> - A new Shop with MoonPay, transaction export and Trusted Node.
+> - Crash fixes and other improvements.
 
 ## Comparison basis
-Changes are listed against `v3.9.18`, the last release. The release is tagged `v3.10.4` on the merge of #199 (`release/v3.10.0`) into `main`. `develop` has translation PR #198 and a stale catalog removal that are not in this release.
+Changes are listed against `v3.11.0` (`94c93ca`). #217 and #218 were merged after the v3.11.0 build was uploaded, so they ship in this release.
 
-Full changelog: https://github.com/gruntsoftware/ios/compare/v3.9.18...v3.10.4
+Full changelog: https://github.com/gruntsoftware/ios/compare/v3.11.0...release/v3.11.1
