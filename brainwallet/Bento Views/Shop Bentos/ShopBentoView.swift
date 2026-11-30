@@ -24,7 +24,6 @@ struct ShopBentoView: View {
 
     let onExportTransactionsTap: () -> Void
 
-    /// Called with whether the trusted node has already been bought
     let onTrustedNodeTap: (Bool) -> Void
 
     @State
@@ -41,19 +40,30 @@ struct ShopBentoView: View {
         self.onExportTransactionsTap = onExportTransactionsTap
         self.onTrustedNodeTap = onTrustedNodeTap
     }
+    
+    private func userHasTransactions() -> Bool {
+        return !(newMainViewModel.transactions ?? []).isEmpty
+    }
+
+    private var visibleShopPages: [ShopBentoPage] {
+        ShopBentoPage.visiblePages(userHasTransactions: userHasTransactions())
+    }
 
     var body: some View {
         TabView(selection: $selectedShopPage) {
-            MoonPayShopView(userPrefersDarkTheme: $userPrefersDarkTheme) {
+            MoonPayShopView(userPrefersDarkTheme: $userPrefersDarkTheme,
+                            isActive: selectedShopPage == .moonPay) {
                 newMainViewModel.shouldShowBuyReceive = true
             }
             .tag(ShopBentoPage.moonPay)
             .accessibilityIdentifier("moonPayShopView")
 
-            ExportTransactionsShopView(userPrefersDarkTheme: $userPrefersDarkTheme,
-                                       onTap: onExportTransactionsTap)
-            .tag(ShopBentoPage.exportTransactions)
-            .accessibilityIdentifier("exportTransactionsShopView")
+            if userHasTransactions() {
+                ExportTransactionsShopView(userPrefersDarkTheme: $userPrefersDarkTheme,
+                                           onTap: onExportTransactionsTap)
+                .tag(ShopBentoPage.exportTransactions)
+                .accessibilityIdentifier("exportTransactionsShopView")
+            }
 
             TrustedNodeShopView(userPrefersDarkTheme: $userPrefersDarkTheme,
                                 onTap: onTrustedNodeTap)
@@ -69,11 +79,16 @@ struct ShopBentoView: View {
         .tabViewStyle(.page(indexDisplayMode: .never))
         .cornerRadius(bentoCornerRadius)
         .task(id: selectedShopPage) {
-            // restarts whenever the page changes, by swipe or by the pager itself
             try? await Task.sleep(for: .seconds(selectedShopPage.pauseSeconds))
             guard !Task.isCancelled else { return }
             withAnimation {
-                selectedShopPage = selectedShopPage.next
+                selectedShopPage = selectedShopPage.next(in: visibleShopPages)
+            }
+        }
+        .onChange(of: userHasTransactions()) { _, hasTransactions in
+            // the Export page just disappeared from under the user, e.g. after a wallet wipe
+            if !hasTransactions, selectedShopPage == .exportTransactions {
+                selectedShopPage = selectedShopPage.next(in: visibleShopPages)
             }
         }
     }

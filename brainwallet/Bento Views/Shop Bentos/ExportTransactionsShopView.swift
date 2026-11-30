@@ -47,8 +47,7 @@ struct ExportTransactionsShopView: View {
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                        // tucks the image into the bottom right, cropped by the bento corner
-                        .offset(x: geometry.size.width * 0.1,
+                        .offset(x: geometry.size.width * 0.25,
                                 y: geometry.size.height * 0.1)
                 }
                 .padding(pagePadding)

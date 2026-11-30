@@ -53,8 +53,12 @@ struct MoonPayShopView: View {
     private let pagePadding: CGFloat = 10.0
     private let coordinateSpaceName = "moonPayShopPage"
 
-    init(userPrefersDarkTheme: Binding<Bool>, onTap: @escaping () -> Void) {
+    /// true while this is the pager's current page; the intro plays each time it turns true
+    let isActive: Bool
+
+    init(userPrefersDarkTheme: Binding<Bool>, isActive: Bool, onTap: @escaping () -> Void) {
         _userPrefersDarkTheme = userPrefersDarkTheme
+        self.isActive = isActive
         self.onTap = onTap
     }
 
@@ -122,7 +126,10 @@ struct MoonPayShopView: View {
                 Analytics.logEvent("user_did_tap_moonpay_shop", parameters: nil)
                 onTap()
             }
-            .task {
+            // keyed on the pager selection, not appearance: a page-style TabView doesn't
+            // reliably re-run .task/onAppear when a page scrolls back into view
+            .task(id: isActive) {
+                guard isActive else { return }
                 await playIntro()
             }
         }
@@ -139,6 +146,11 @@ struct MoonPayShopView: View {
             titleOpacity = 0.0
             subtitleOpacity = 0.0
         }
+        // let the reset render first. Changed in the same update, SwiftUI would merge the reset
+        // into the spin and only animate from the last resting angle (0°) to -60°, a small nudge
+        // instead of the full turn and a bit
+        try? await Task.sleep(for: .milliseconds(50))
+        guard !Task.isCancelled else { return }
 
         withAnimation(.linear(duration: Self.symbolFadeSeconds)) {
             symbolOpacity = 1.0
