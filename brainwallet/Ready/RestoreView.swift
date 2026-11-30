@@ -29,9 +29,11 @@ struct RestoreView: View {
                 let height = geometry.size.height
 
                 let restoreText1 = String(localized:
-                    "Lose your smartphone in a boating accident?\n\n")
+                    "Lose your smartphone in a boating accident?")
                 let restoreText2 = String(localized:
-                    "If you saved 12 word seed phrase on your phone or had it on Litewallet, you can restore your Brainwallet here.")
+                    "If you saved your 12 word seed phrase on your phone or had it on Litewallet, you can restore your Brainwallet here.")
+                let restoreText3 = String(localized:
+                                            "Both Brainwallet and Litewallet use the same key derivation scheme!")
 
                 ZStack {
                     BrainwalletColor.surface.edgesIgnoringSafeArea(.all)
@@ -79,13 +81,19 @@ struct RestoreView: View {
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         .foregroundColor(userPrefersDarkTheme ? .white : BrainwalletColor.nearBlack)
                                 }
-                                .padding(.bottom, 20.0)
+                                .padding(.bottom, 10.0)
                                 Text(restoreText1)
-                                    .modifier(BWIPSRegular(size: 28.0, lineLimit: 2))
+                                    .modifier(BWIPSMedium(size: 22.0, lineLimit: 2))
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(.bottom, 4.0)
+                                    .padding(.bottom, 8.0)
                                     .foregroundColor(userPrefersDarkTheme ? .white : BrainwalletColor.nearBlack)
                                 Text(restoreText2)
+                                    .modifier(BWIPSRegular(size: 21.0, lineLimit: 3))
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.bottom, 12.0)
+                                    .foregroundColor(userPrefersDarkTheme ? .white : BrainwalletColor.nearBlack)
+                                Text(restoreText3)
                                     .modifier(BWIPSSemiBold(size: 22.0, lineLimit: 3))
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .foregroundColor(userPrefersDarkTheme ? .white : BrainwalletColor.nearBlack)
