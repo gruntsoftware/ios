@@ -7,8 +7,10 @@
 //
 
 import SwiftUI
-import FirebaseAnalytics
 
+/// Pager for the shop bento: MoonPay, Export Transactions, Trusted Node and Card Refill pages,
+/// with no page indicator. Moves to the next page on its own after each page's pause; a swipe
+/// restarts the pause for the page swiped to.
 struct ShopBentoView: View {
 
     @ObservedObject
@@ -17,67 +19,61 @@ struct ShopBentoView: View {
     @ObservedObject
     var newMainViewModel: NewMainViewModel
 
-    @State
-    var shouldShowSettings: Bool = false
-
     @Binding
     var userPrefersDarkTheme: Bool
 
+    let onExportTransactionsTap: () -> Void
+
+    /// Called with whether the trusted node has already been bought
+    let onTrustedNodeTap: (Bool) -> Void
+
     @State
-    private var mainGradientStyle: MainGradientStyle = .lightStyle
-
-    private let buttonPlatformFactor: CGFloat = 2.1
-
-    private let tagLabelWidth: CGFloat = 80.0
+    private var selectedShopPage: ShopBentoPage = .moonPay
 
     init(shopBentoViewModel: ShopBentoViewModel,
          newMViewModel: NewMainViewModel,
-         userPrefersDarkTheme: Binding<Bool>) {
+         userPrefersDarkTheme: Binding<Bool>,
+         onExportTransactionsTap: @escaping () -> Void,
+         onTrustedNodeTap: @escaping (Bool) -> Void) {
         _userPrefersDarkTheme = userPrefersDarkTheme
         shopViewModel = shopBentoViewModel
         newMainViewModel = newMViewModel
+        self.onExportTransactionsTap = onExportTransactionsTap
+        self.onTrustedNodeTap = onTrustedNodeTap
     }
 
-
     var body: some View {
-        GeometryReader { geometry in
+        TabView(selection: $selectedShopPage) {
+            MoonPayShopView(userPrefersDarkTheme: $userPrefersDarkTheme) {
+                newMainViewModel.shouldShowBuyReceive = true
+            }
+            .tag(ShopBentoPage.moonPay)
+            .accessibilityIdentifier("moonPayShopView")
 
-            let width = geometry.size.width
-            ZStack {
-                ShopBackgroundView(userPrefersDarkTheme: $userPrefersDarkTheme,
-                                     imageName: "shop_background_01").edgesIgnoringSafeArea(.all)
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text("Buy Gift Cards with LTC!")
-                            .modifier(BWIPSSemiBold(size: 13.0, lineLimit: 3))
-                            .padding(10)
-                            .padding(.top, 2)
-                            .multilineTextAlignment(.leading)
-                            .foregroundStyle( userPrefersDarkTheme ? .white : .black)
-                            .accessibilityIdentifier("shopTagline")
-                        Spacer()
-                        Image(userPrefersDarkTheme ? "bitrefill_white" : "bitrefill_black")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .padding(10)
-                            .frame(width: width * 0.45)
-                    }
-                    .frame(width: width * 0.5)
-                    VStack(alignment: .trailing) {
-                        ShopCardsView(shopViewModel: shopViewModel)
-                    }
-                    .frame(maxWidth: width * 0.5)
-                }
-                .frame(width: width)
-            }
-            .cornerRadius(bentoCornerRadius)
-            .onAppear {
-                mainGradientStyle = userPrefersDarkTheme ? .darkStyle : .lightStyle
-            }
-            .onTapGesture {
-                newMainViewModel.shouldShowShop.toggle()
-                Analytics.logEvent("user_did_tap_shop_bento",
-                                   parameters: nil)
+            ExportTransactionsShopView(userPrefersDarkTheme: $userPrefersDarkTheme,
+                                       onTap: onExportTransactionsTap)
+            .tag(ShopBentoPage.exportTransactions)
+            .accessibilityIdentifier("exportTransactionsShopView")
+
+            TrustedNodeShopView(userPrefersDarkTheme: $userPrefersDarkTheme,
+                                onTap: onTrustedNodeTap)
+            .tag(ShopBentoPage.trustedNode)
+            .accessibilityIdentifier("trustedNodeShopView")
+
+            CardRefillShopView(shopBentoViewModel: shopViewModel,
+                               newMViewModel: newMainViewModel,
+                               userPrefersDarkTheme: $userPrefersDarkTheme)
+            .tag(ShopBentoPage.cardRefill)
+            .accessibilityIdentifier("cardRefillShopView")
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .cornerRadius(bentoCornerRadius)
+        .task(id: selectedShopPage) {
+            // restarts whenever the page changes, by swipe or by the pager itself
+            try? await Task.sleep(for: .seconds(selectedShopPage.pauseSeconds))
+            guard !Task.isCancelled else { return }
+            withAnimation {
+                selectedShopPage = selectedShopPage.next
             }
         }
     }

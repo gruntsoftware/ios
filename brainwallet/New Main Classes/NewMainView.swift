@@ -9,6 +9,7 @@
 import SwiftUI
 import FirebaseAnalytics
 import AlertToast
+import BrainwalletiOSPrivateGeneralPurpose
 
 struct NewMainView: View {
 
@@ -53,6 +54,15 @@ struct NewMainView: View {
 
     @State
     private var shouldShowExportOptions: Bool = false
+
+    @State
+    private var shouldShowExportSheet: Bool = false
+
+    @State
+    private var shouldShowShopTrustedNodeSheet: Bool = false
+
+    @State
+    private var shouldShowShopTrustedNodeIPSheet: Bool = false
 
     @State
     private var shouldShowPromptAlert: Bool = false
@@ -120,6 +130,13 @@ struct NewMainView: View {
         }
         components.queryItems = queryItems
         return components.url ?? url
+    }
+
+    /// The wallet's transactions in the form the export sheet takes
+    private func exportTransactionData() -> [[AnyHashable: Any]] {
+        let exportViewModel = ExportViewModel()
+        exportViewModel.transactions = newMainViewModel.transactions ?? []
+        return exportViewModel.transactionData
     }
 
     // No emojis: pick the first 3. With 3 set, emojis 4 - 6 wait until 2 games are played
@@ -209,7 +226,19 @@ struct NewMainView: View {
                                             .accessibilityIdentifier("ltcPriceBentoView")
                                             ShopBentoView(shopBentoViewModel: shopViewModel,
                                                           newMViewModel: newMainViewModel,
-                                                          userPrefersDarkTheme: $userPrefersDarkTheme)
+                                                          userPrefersDarkTheme: $userPrefersDarkTheme,
+                                                          onExportTransactionsTap: {
+                                                              // nothing to export yet, as with the export button in the transaction detail
+                                                              guard !(newMainViewModel.transactions ?? []).isEmpty else { return }
+                                                              shouldShowExportSheet = true
+                                                          },
+                                                          onTrustedNodeTap: { isPurchased in
+                                                              if isPurchased {
+                                                                  shouldShowShopTrustedNodeIPSheet = true
+                                                              } else {
+                                                                  shouldShowShopTrustedNodeSheet = true
+                                                              }
+                                                          })
                                             .frame(maxHeight: heightPadded * 0.3)
                                             .accessibilityIdentifier("shopBentoView")
                                         }
@@ -487,6 +516,42 @@ struct NewMainView: View {
                         .cornerRadius(8.0)
                         .padding(.top, 12.0)
                         .padding(8.0)
+                }
+                .sheet(isPresented: $shouldShowExportSheet) {
+                    ExportTransactionsModalView(userPrefersDarkTheme: userPrefersDarkTheme,
+                                                data: exportTransactionData())
+                    .cornerRadius(bentoCornerRadius)
+                    .presentationDetents([.medium])
+                    .presentationBackground(BrainwalletColor
+                        .modalBackground(userPrefersDarkTheme: userPrefersDarkTheme))
+                    .presentationDragIndicator(.visible)
+                }
+                .sheet(isPresented: $shouldShowShopTrustedNodeSheet) {
+                    TrustedNodeProductsModalView(userPrefersDarkTheme: userPrefersDarkTheme) { didPurchase in
+                        Task(priority: .userInitiated) {
+                            if didPurchase {
+                                UserDefaults.userTrustedNodePurchased = didPurchase
+                                shouldShowShopTrustedNodeSheet = false
+                                delay(0.1) {
+                                    shouldShowShopTrustedNodeIPSheet = true
+                                }
+                            }
+                        }
+                    }
+                    .padding(.bottom, 4)
+                    .presentationDetents([.medium])
+                    .presentationBackground(BrainwalletColor
+                        .modalBackground(userPrefersDarkTheme: userPrefersDarkTheme))
+                    .presentationDragIndicator(.visible)
+                }
+                .sheet(isPresented: $shouldShowShopTrustedNodeIPSheet) {
+                    SetTrustedNodeIPModalView(shouldPresent: $shouldShowShopTrustedNodeIPSheet,
+                                              userPrefersDarkTheme: userPrefersDarkTheme)
+                    .padding(.bottom, 4)
+                    .presentationDetents([.medium])
+                    .presentationBackground(BrainwalletColor
+                        .modalBackground(userPrefersDarkTheme: userPrefersDarkTheme))
+                    .presentationDragIndicator(.visible)
                 }
                 .translucentSheet(isPresented: $newMainViewModel.shouldShowGameSDK,
                                   background: .ultraThinMaterial) {
