@@ -38,17 +38,20 @@ final class FirebaseAnalyticsEventCatalogTests: XCTestCase {
         AnalyticsEventRecord(eventName: "did_unlock", sourceFile: "New Lock Screen Classes/LockScreenHostingController.swift"),
         AnalyticsEventRecord(eventName: "user_did_tap_send_sheet", sourceFile: "New Send Classes/Send Views/BentoSendViews/BentoSendModalView.swift"),
         AnalyticsEventRecord(eventName: "user_did_tap_nosend_sheet", sourceFile: "New Send Classes/Send Views/BentoSendViews/BentoNoSendModalView.swift"),
-        AnalyticsEventRecord(eventName: "user_did_tap_shop_bento", sourceFile: "Bento Views/Shop Bentos/ShopBentoView.swift"),
+        AnalyticsEventRecord(eventName: "user_did_tap_shop_bento", sourceFile: "Bento Views/Shop Bentos/CardRefillShopView.swift"),
+        AnalyticsEventRecord(eventName: "user_did_tap_moonpay_shop", sourceFile: "Bento Views/Shop Bentos/MoonPayShopView.swift"),
+        AnalyticsEventRecord(eventName: "user_did_tap_export_transactions_shop", sourceFile: "Bento Views/Shop Bentos/ExportTransactionsShopView.swift"),
+        AnalyticsEventRecord(eventName: "user_did_tap_trusted_node_shop", sourceFile: "Bento Views/Shop Bentos/TrustedNodeShopView.swift"),
         AnalyticsEventRecord(eventName: "user_did_tap_linktree", sourceFile: "Bento Views/Game Hub Bentos/SocialsView.swift")
     ]
 
     /// Expected number of *call sites* (tracked separately from the distinct-name count
     /// below in case a future event ends up logged from more than one place). Update
     /// alongside `knownEvents`.
-    private static let expectedCallSiteCount = 13
+    private static let expectedCallSiteCount = 16
 
     /// Expected number of *distinct* Firebase event names sent to Analytics.
-    private static let expectedUniqueEventCount = 13
+    private static let expectedUniqueEventCount = 16
 
     // MARK: - Informational catalog
 
