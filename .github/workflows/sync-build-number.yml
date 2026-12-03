@@ -1,7 +1,7 @@
 name: 🔢 Sync build number from TestFlight
 
 # Xcode Cloud numbers each build from its own counter and ignores the project's
-# CURRENT_PROJECT_VERSION. After the nightly TestFlight Build (02:00 London), this copies the
+# CURRENT_PROJECT_VERSION. After the weekly TestFlight Build (Monday 02:00 London), this copies the
 # latest TestFlight build number into the project on develop, so local builds and the repo match
 # TestFlight. It commits only when the number changed.
 #
@@ -16,7 +16,7 @@ name: 🔢 Sync build number from TestFlight
 
 on:
   schedule:
-    - cron: "0 6 * * *" # 06:00 UTC: 06:00 London in winter, 07:00 in summer
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC: 06:00 London in winter, 07:00 in summer
   workflow_dispatch:
 
 permissions:
