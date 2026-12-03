@@ -6,6 +6,15 @@
 # Exit on error
 set -e
 
+# Stop the scheduled daily build when develop has nothing new since the last successful
+# build (see skip_if_unchanged.py). Exit code 3 means "unchanged"; any other outcome builds.
+skip_status=0
+python3 -I "$CI_PRIMARY_REPOSITORY_PATH/ci_scripts/skip_if_unchanged.py" || skip_status=$?
+if [ "$skip_status" -eq 3 ]; then
+  echo "🛑 Daily build stopped: no new commits since the last build. Set FORCE_BUILD=1 or start a manual build to build anyway."
+  exit 1
+fi
+
 RESOURCES_DIR="$CI_PRIMARY_REPOSITORY_PATH/brainwallet/PreLaunchResources"
 
 # Write the files to the correct location.
