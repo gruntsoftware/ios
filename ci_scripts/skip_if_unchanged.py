@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stop a scheduled Xcode Cloud build when develop hasn't changed since the last build.
 
-TestFlight Build runs every day at 02:00 Europe/London. When nothing was merged since the
+TestFlight Build runs every Monday at 02:00 Europe/London. When nothing was merged since the
 previous build, it would upload an identical build to TestFlight. ci_post_clone.sh runs this
 first; exit code 3 means "nothing new, stop the build".
 

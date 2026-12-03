@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write TestFlight "What to Test" notes for a daily develop build.
+"""Write TestFlight "What to Test" notes for a weekly develop build.
 
-TestFlight Build runs once a day (02:00 Europe/London, set in App Store Connect), so one
+TestFlight Build runs once a week (Monday 02:00 Europe/London, set in App Store Connect), so one
 build can hold many merged PRs. This lists each PR merged to the branch since the previous
 scheduled build: its title, then a one- or two-sentence summary taken from the merge commit.
 The notes are capped at MAX_CHARS.
@@ -11,7 +11,7 @@ Usage (ci_post_xcodebuild.sh runs it on archive):
 
 The window starts at the last scheduled time at or before the built commit, so a scheduled
 build lists what was merged since the previous one, and a manual build lists what was merged
-since the most recent scheduled build. SCHEDULE_HOUR/SCHEDULE_MINUTE/SCHEDULE_TZ must match the
+since the most recent scheduled build. SCHEDULE_WEEKDAY/HOUR/MINUTE/TZ must match the
 workflow's schedule in App Store Connect; WHAT_TO_TEST_SINCE (any git date, e.g. "2 days ago")
 overrides the window.
 """
@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 
 MAX_CHARS = 3000
 SUMMARY_MAX = 240
+SCHEDULE_WEEKDAY = int(os.environ.get("WHAT_TO_TEST_SCHEDULE_WEEKDAY", "0"))  # Monday=0 … Sunday=6
 SCHEDULE_HOUR = int(os.environ.get("WHAT_TO_TEST_SCHEDULE_HOUR", "2"))
 SCHEDULE_MINUTE = int(os.environ.get("WHAT_TO_TEST_SCHEDULE_MINUTE", "0"))
 SCHEDULE_TZ = os.environ.get("WHAT_TO_TEST_SCHEDULE_TZ", "Europe/London")
@@ -49,8 +50,9 @@ def window_start(repo, ref):
     tz = ZoneInfo(SCHEDULE_TZ)
     head_time = dt.datetime.fromtimestamp(int(git(repo, "log", "-1", "--format=%ct", ref).strip()), tz)
     start = head_time.replace(hour=SCHEDULE_HOUR, minute=SCHEDULE_MINUTE, second=0, microsecond=0)
+    start -= dt.timedelta(days=(head_time.weekday() - SCHEDULE_WEEKDAY) % 7)
     if start > head_time:
-        start -= dt.timedelta(days=1)
+        start -= dt.timedelta(days=7)
     return start.isoformat(), start.strftime("%a %d %b %H:%M %Z")
 
 
