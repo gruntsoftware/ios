@@ -116,7 +116,7 @@
 		247A7D0B2E95195E000DF8C0 /* TransactionHistoryBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247A7D0A2E95194F000DF8C0 /* TransactionHistoryBentoView.swift */; };
 		247A7D0D2E951CE1000DF8C0 /* TutorialsBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247A7D0C2E951CD7000DF8C0 /* TutorialsBentoView.swift */; };
 		247A7D0F2E951D10000DF8C0 /* LTCPriceBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247A7D0E2E951D10000DF8C0 /* LTCPriceBentoView.swift */; };
-		247A7D112E951D3F000DF8C0 /* ShopBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247A7D102E951D3F000DF8C0 /* ShopBentoView.swift */; };
+		247A7D112E951D3F000DF8C0 /* CardRefillShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247A7D102E951D3F000DF8C0 /* CardRefillShopView.swift */; };
 		247A7D132E95286E000DF8C0 /* GameHubBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247A7D122E952864000DF8C0 /* GameHubBentoView.swift */; };
 		247A838A2E9EFD3F00B5DFD8 /* TransactionDetailBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247A83892E9EFD2000B5DFD8 /* TransactionDetailBentoView.swift */; };
 		247A838D2EA00D0100B5DFD8 /* MetalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247A838C2EA00CFB00B5DFD8 /* MetalView.swift */; };
@@ -221,9 +221,13 @@
 		24F64C202DAFBDA4001DC9B6 /* WelcomeMojiDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F64C1F2DAFBD94001DC9B6 /* WelcomeMojiDemoView.swift */; };
 		24FBB86A2E035E10002B5F84 /* SettingsHostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FBB8692E035E07002B5F84 /* SettingsHostingController.swift */; };
 		24FF3E6A2E898D4000FF43C5 /* BrainwalletiOSPrivateGeneralPurpose.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 246F97E72E846218001923A6 /* BrainwalletiOSPrivateGeneralPurpose.framework */; platformFilter = ios; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		310B8E368AD34CB3523590BF /* ShopBentoPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85DC80EA889A42D51584490E /* ShopBentoPage.swift */; };
+		6C08E1F7FAC624699FE87227 /* ShopBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2704D4F33F889852BC347726 /* ShopBentoView.swift */; };
+		6D4EA7D8F2FDD08EA01D25F5 /* TrustedNodeShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E2596F7723757045B59661 /* TrustedNodeShopView.swift */; };
 		759DA0BE1DAC36A3008CC49B /* libBRCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 755CD9D11DAA197C0075898E /* libBRCore.a */; settings = {ATTRIBUTES = (Required, ); }; };
 		89B92973AA76D3E95DC98045 /* SetTrustedNodeIPModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 907FE3B2FCD7C7D94FA7D2A7 /* SetTrustedNodeIPModalView.swift */; };
 		9ED4226AC1AA476BB099F35A /* BalanceBentoReviewPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3F1465DCBE495A8993C1FD /* BalanceBentoReviewPolicy.swift */; };
+		BE82BDEFA57849FE24D7A304 /* ExportTransactionsShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A28F107148974C3DA79A28D /* ExportTransactionsShopView.swift */; };
 		C30D099E2FC5AB720083EDE2 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C30D099D2FC5AB720083EDE2 /* GoogleService-Info.plist */; };
 		C312D2D02D7DC27700BB97A4 /* ReachabilityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C312D2912D7DC27700BB97A4 /* ReachabilityMonitor.swift */; };
 		C312D2D12D7DC27700BB97A4 /* CopyButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C312D23A2D7DC27700BB97A4 /* CopyButtonView.swift */; };
@@ -388,6 +392,8 @@
 		C3FACF6E2F9E025300886FAD /* MoonPayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3FACF6D2F9E025300886FAD /* MoonPayView.swift */; };
 		C3FACF702F9E026500886FAD /* SocialsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3FACF6F2F9E026500886FAD /* SocialsView.swift */; };
 		C74016995BF8E51D0570D4A3 /* VariableBlurView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D907D0CB963306B3055BAA1B /* VariableBlurView.swift */; };
+		D29C4F5F1895A294A38F82E2 /* MoonPayShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 325D4DE3ADFFE92807E19028 /* MoonPayShopView.swift */; };
+		EFA110E01F1679764979D190 /* ApiPeersRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07FB1DE3B41244F6174696A3 /* ApiPeersRepository.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -457,6 +463,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		07FB1DE3B41244F6174696A3 /* ApiPeersRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiPeersRepository.swift; sourceTree = "<group>"; };
+		0A28F107148974C3DA79A28D /* ExportTransactionsShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportTransactionsShopView.swift; sourceTree = "<group>"; };
 		22A9A95D1DF61FD0000F0016 /* PushKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PushKit.framework; path = System/Library/Frameworks/PushKit.framework; sourceTree = SDKROOT; };
 		22A9A95F1DF61FD8000F0016 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 		22A9A9611DF61FE0000F0016 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
@@ -564,7 +572,7 @@
 		247A7D0A2E95194F000DF8C0 /* TransactionHistoryBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionHistoryBentoView.swift; sourceTree = "<group>"; };
 		247A7D0C2E951CD7000DF8C0 /* TutorialsBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialsBentoView.swift; sourceTree = "<group>"; };
 		247A7D0E2E951D10000DF8C0 /* LTCPriceBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LTCPriceBentoView.swift; sourceTree = "<group>"; };
-		247A7D102E951D3F000DF8C0 /* ShopBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopBentoView.swift; sourceTree = "<group>"; };
+		247A7D102E951D3F000DF8C0 /* CardRefillShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardRefillShopView.swift; sourceTree = "<group>"; };
 		247A7D122E952864000DF8C0 /* GameHubBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameHubBentoView.swift; sourceTree = "<group>"; };
 		247A83892E9EFD2000B5DFD8 /* TransactionDetailBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionDetailBentoView.swift; sourceTree = "<group>"; };
 		247A838C2EA00CFB00B5DFD8 /* MetalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalView.swift; sourceTree = "<group>"; };
@@ -782,12 +790,15 @@
 		24F5BD572E04711E0010D340 /* CurrencyPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyPickerView.swift; sourceTree = "<group>"; };
 		24F64C1F2DAFBD94001DC9B6 /* WelcomeMojiDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeMojiDemoView.swift; sourceTree = "<group>"; };
 		24FBB8692E035E07002B5F84 /* SettingsHostingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsHostingController.swift; sourceTree = "<group>"; };
+		2704D4F33F889852BC347726 /* ShopBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopBentoView.swift; sourceTree = "<group>"; };
+		325D4DE3ADFFE92807E19028 /* MoonPayShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonPayShopView.swift; sourceTree = "<group>"; };
 		5C3F1465DCBE495A8993C1FD /* BalanceBentoReviewPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalanceBentoReviewPolicy.swift; sourceTree = "<group>"; };
 		755CD9D11DAA197C0075898E /* libBRCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libBRCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		75A2A7901DA5934300A983D8 /* Brainwallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Brainwallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		75A2A7F21DA5935F00A983D8 /* Messages.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Messages.framework; path = System/Library/Frameworks/Messages.framework; sourceTree = SDKROOT; };
 		75A2A8091DA5936F00A983D8 /* NotificationCenter.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = NotificationCenter.framework; path = System/Library/Frameworks/NotificationCenter.framework; sourceTree = SDKROOT; };
 		75FEFD1B1DAED56E00203D3A /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		85DC80EA889A42D51584490E /* ShopBentoPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopBentoPage.swift; sourceTree = "<group>"; };
 		907FE3B2FCD7C7D94FA7D2A7 /* SetTrustedNodeIPModalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetTrustedNodeIPModalView.swift; sourceTree = "<group>"; };
 		C30D099D2FC5AB720083EDE2 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		C312D06C2D7DC27700BB97A4 /* Async.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Async.swift; sourceTree = "<group>"; };
@@ -955,6 +966,7 @@
 		C3FACF6D2F9E025300886FAD /* MoonPayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonPayView.swift; sourceTree = "<group>"; };
 		C3FACF6F2F9E026500886FAD /* SocialsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialsView.swift; sourceTree = "<group>"; };
 		D907D0CB963306B3055BAA1B /* VariableBlurView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VariableBlurView.swift; sourceTree = "<group>"; };
+		F6E2596F7723757045B59661 /* TrustedNodeShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustedNodeShopView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1356,6 +1368,7 @@
 			isa = PBXGroup;
 			children = (
 				248E5C412DE7863C003F232F /* NetworkHelper.swift */,
+				07FB1DE3B41244F6174696A3 /* ApiPeersRepository.swift */,
 			);
 			path = Networking;
 			sourceTree = "<group>";
@@ -2109,7 +2122,12 @@
 				C33C4A192FC1C94B00C23DA7 /* ShopStructs.swift */,
 				C353E3B42FAE9F9000BFFB30 /* ShopBentoViewModel.swift */,
 				C3E18A9E2F9E656600966C74 /* ShopCardsView.swift */,
-				247A7D102E951D3F000DF8C0 /* ShopBentoView.swift */,
+				F6E2596F7723757045B59661 /* TrustedNodeShopView.swift */,
+				0A28F107148974C3DA79A28D /* ExportTransactionsShopView.swift */,
+				325D4DE3ADFFE92807E19028 /* MoonPayShopView.swift */,
+				85DC80EA889A42D51584490E /* ShopBentoPage.swift */,
+				2704D4F33F889852BC347726 /* ShopBentoView.swift */,
+				247A7D102E951D3F000DF8C0 /* CardRefillShopView.swift */,
 			);
 			path = "Shop Bentos";
 			sourceTree = "<group>";
@@ -2525,7 +2543,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
-			shellScript = "set -e\n\n# Skip the RoboVM framework build entirely on simulator — libGDX is device-only.\nif [ \"$PLATFORM_NAME\" = \"iphonesimulator\" ]; then\n    echo \"Simulator build — skipping RoboVM framework build\"\n    exit 0\nfi\nexport JAVA_HOME=\"$(/usr/libexec/java_home -v 17)\"\nexport PATH=\"$JAVA_HOME/bin:$PATH\"\ncd \"$SRCROOT\"\ngit submodule update --init --recursive Private/bw-gdlib\ncd Private/bw-gdlib\n./gradlew :ios:robovmInstall --no-daemon\n";
+			shellScript = "set -e\n\n# Skip the RoboVM framework build entirely on simulator — libGDX is device-only.\nif [ \"$PLATFORM_NAME\" = \"iphonesimulator\" ]; then\n    echo \"Simulator build — skipping RoboVM framework build\"\n    exit 0\nfi\n# No JDK 17 (Xcode Cloud images have no system Java): ci_scripts/ci_pre_xcodebuild.sh\n# has already built the framework with its own JDK, so use that build.\nFRAMEWORK=\"$SRCROOT/Private/bw-gdlib/ios/build/robovm/BWIOSGdx.xcframework\"\nif ! JAVA_HOME=\"$(/usr/libexec/java_home -v 17 2>/dev/null)\"; then\n    if [ -d \"$FRAMEWORK\" ]; then\n        echo \"No JDK 17 - using the prebuilt BWIOSGdx.xcframework (ci_pre_xcodebuild.sh)\"\n        exit 0\n    fi\n    echo \"error: No JDK 17 and no prebuilt BWIOSGdx.xcframework at $FRAMEWORK\"\n    exit 1\nfi\nexport JAVA_HOME\nexport PATH=\"$JAVA_HOME/bin:$PATH\"\ncd \"$SRCROOT\"\ngit submodule update --init --recursive Private/bw-gdlib\ncd Private/bw-gdlib\n./gradlew :ios:robovmInstall --no-daemon\n";
 		};
 		C35312F32FE1B5B100FC2840 /* Flatten+Sign+Relocate Asset Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2697,7 +2715,7 @@
 				C312D34F2D7DC27700BB97A4 /* DispatchQueue+Additions.swift in Sources */,
 				C312D3512D7DC27700BB97A4 /* DataValidation.swift in Sources */,
 				24126E082ECA7F8900F9A4BE /* ScanOverlayDataView.swift in Sources */,
-				247A7D112E951D3F000DF8C0 /* ShopBentoView.swift in Sources */,
+				247A7D112E951D3F000DF8C0 /* CardRefillShopView.swift in Sources */,
 				246A9A072DF5F54C002480CB /* Utility.swift in Sources */,
 				C312D3572D7DC27700BB97A4 /* ModalPresenter.swift in Sources */,
 				C312D3592D7DC27700BB97A4 /* StartViewModel.swift in Sources */,
@@ -2820,6 +2838,11 @@
 				243136FB2E0AFD1700BCBED1 /* SettingsHelpers.swift in Sources */,
 				2457DDE82EB7EC4400688B9A /* CoreModeView.swift in Sources */,
 				C3E18A9F2F9E657000966C74 /* ShopCardsView.swift in Sources */,
+				6D4EA7D8F2FDD08EA01D25F5 /* TrustedNodeShopView.swift in Sources */,
+				BE82BDEFA57849FE24D7A304 /* ExportTransactionsShopView.swift in Sources */,
+				D29C4F5F1895A294A38F82E2 /* MoonPayShopView.swift in Sources */,
+				310B8E368AD34CB3523590BF /* ShopBentoPage.swift in Sources */,
+				6C08E1F7FAC624699FE87227 /* ShopBentoView.swift in Sources */,
 				247A7D132E95286E000DF8C0 /* GameHubBentoView.swift in Sources */,
 				C312D3FC2D7DC27700BB97A4 /* UIView+InitAdditions.swift in Sources */,
 				C312D3FD2D7DC27700BB97A4 /* LocaleChangeViewModel.swift in Sources */,
@@ -2914,6 +2937,7 @@
 				24DB05EC2E06B5BB00C57FE9 /* SettingsExpandingCurrencyView.swift in Sources */,
 				C312D4872D7DC27700BB97A4 /* Transaction.swift in Sources */,
 				248E5C422DE78653003F232F /* NetworkHelper.swift in Sources */,
+				EFA110E01F1679764979D190 /* ApiPeersRepository.swift in Sources */,
 				C312D48B2D7DC27700BB97A4 /* CreateWalletView.swift in Sources */,
 				24BFAF922F4B875D00DC0521 /* EmojiPhraseView.swift in Sources */,
 				C312D48F2D7DC27700BB97A4 /* SimpleRedux.swift in Sources */,
@@ -3155,7 +3179,7 @@
 				CODE_SIGN_ENTITLEMENTS = brainwallet/brainwallet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2602332;
+				CURRENT_PROJECT_VERSION = 2602380;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEPLOYMENT_POSTPROCESSING = NO;
 				DEVELOPMENT_TEAM = U8WDVUDC2P;
@@ -3177,7 +3201,7 @@
 					"$(FRAMEWORK_SEARCH_PATHS)",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/bw-gdlib/<robovm-output-dir>";
-				MARKETING_VERSION = 3.11.0;
+				MARKETING_VERSION = 3.11.1;
 				ONLY_ACTIVE_ARCH = YES;
 				"OTHER_LDFLAGS[sdk=iphoneos*]" = (
 					"$(inherited)",
@@ -3357,7 +3381,7 @@
 				CODE_SIGN_ENTITLEMENTS = brainwallet/brainwallet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2602332;
+				CURRENT_PROJECT_VERSION = 2602380;
 				DEPLOYMENT_POSTPROCESSING = YES;
 				DEVELOPMENT_TEAM = U8WDVUDC2P;
 				DOCC_EXTRACT_SWIFT_INFO_FOR_OBJC_SYMBOLS = YES;
@@ -3378,7 +3402,7 @@
 					"$(FRAMEWORK_SEARCH_PATHS)",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/bw-gdlib/<robovm-output-dir>";
-				MARKETING_VERSION = 3.11.0;
+				MARKETING_VERSION = 3.11.1;
 				ONLY_ACTIVE_ARCH = YES;
 				"OTHER_LDFLAGS[arch=*]" = "-ObjC";
 				"OTHER_LDFLAGS[sdk=iphoneos*]" = (

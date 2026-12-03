@@ -26,13 +26,11 @@ class ShopBentoViewModel: ObservableObject {
     @Published
     var cardImagesVersion: Int = 0
 
-    @StateObject
-    private var loader = ImageLoader()
 
 
     init() {
         let key = RemoteConfigKeys.PATH_SHOP_CONTENT.rawValue
-        let shopJson = RemoteConfigHelper().getString(key: key)
+        let shopJson = RemoteConfigHelper.sharedInstance.getString(key: key)
         fetchShopConfig(from: shopJson)
     }
 
@@ -63,6 +61,8 @@ class ShopBentoViewModel: ObservableObject {
     // MARK: - Fetch
 
     func fetchShopConfig(from jsonString: String) {
+        // empty when Remote Config has no value (no plist defaults, or Firebase not configured)
+        guard !jsonString.isEmpty else { return }
         guard let jsonData = jsonString.data(using: .utf8) else {
             assertionFailure("ShopConfig: invalid UTF-8 string")
             return

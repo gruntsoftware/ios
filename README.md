@@ -41,14 +41,15 @@ Tired of watching charts? Take a break with the free mini-games in the Bento Gam
 
 ## Release Notes
 
-### v3.11.0
-- **Emojis for seed words 4–6**: after two games, a new step lets you pick emojis for seed words 4–6 too.
-- **Simpler onboarding**: the push-notification ask is gone, and the last step finishes with "Done".
-- **Easier-to-find Trusted Node**: the button is now "Set Trusted Node" and stands out in Settings.
-- **Translucent sheets restored on iOS 26+**: tutorials, send, receive and emoji setup sheets show the main view underneath again.
-- Polished nav bar icons and fixed the seed word drag grid layout.
-- Internal test builds no longer count toward production analytics.
-- Refreshed translations and updated the private framework.
+### v3.11.1
+- **Fresher Litecoin peers**: sync gets up-to-date peers from the Brainwallet nodes API, with a refreshed built-in peer list as backup.
+- **Confirmed sends**: a send only counts as done once the network relays it back, with "Sending…" progress and a clear error if it fails.
+- **Shop pager**: the Shop bento now rotates through MoonPay, Export Transactions, Trusted Node and Card Refill pages.
+- **Crash fixes**: a native peer-thread crash on disconnect, and a Remote Config crash. Live Remote Config updates now apply.
+- Transaction rows keep updating after a wallet wipe and restore in the same session.
+- Settings shows your saved fiat currency, and the price pulses while it loads.
+- Even bento spacing, polished tab icons, and a tidier Restore from seed screen.
+- Refreshed translations and core updated to v10.5.0.
 
 Full notes: [RELEASE_NOTES.md](RELEASE_NOTES.md)
 

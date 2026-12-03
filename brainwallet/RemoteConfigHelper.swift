@@ -1,3 +1,4 @@
+import FirebaseCore
 import FirebaseRemoteConfig
 import FirebaseAnalytics
 import Foundation
@@ -6,6 +7,7 @@ import UIKit
 
 enum RemoteConfigKeys: String {
 	case KEY_FEATURE_MENU_HIDDEN_EXAMPLE = "feature_menu_hidden_example"
+	case KEY_FEATURE_SELECTED_PEERS_ENABLED = "feature_selected_peers_enabled"
 	case KEY_API_BASEURL_PROD_NEW_ENABLED = "key_api_baseurl_prod_new_enabled"
 	case KEY_API_BASEURL_DEV_NEW_ENABLED = "key_api_baseurl_dev_new_enabled"
 	case KEY_KEYSTORE_MANAGER_ENABLED = "key_keystore_manager_enabled"
@@ -17,13 +19,16 @@ enum RemoteConfigKeys: String {
 class RemoteConfigHelper: NSObject {
 	static let sharedInstance = RemoteConfigHelper()
 
-	private var remoteConfig: RemoteConfig!
+
+	private var remoteConfig: RemoteConfig?
 	private let settings = RemoteConfigSettings()
 	private let keychainEnvironment = Keychain(service: "brainwallet.environment")
 	private let debugFetchInterval: TimeInterval = 0 // seconds
 	private let productionFetchInterval: TimeInterval = 60 * 180 // seconds; Fetch every 3 hours in production mode
 	override init() {
 		super.init()
+
+		guard FirebaseApp.app() != nil else { return }
 		remoteConfig = RemoteConfig.remoteConfig()
 		setupRemoteConfig()
 	}
@@ -35,6 +40,7 @@ class RemoteConfigHelper: NSObject {
 	}
 
 	private func setupRemoteConfig() {
+		guard let remoteConfig = remoteConfig else { return }
 		remoteConfig.setDefaults(fromPlist: "remote-config-defaults")
 		#if DEBUG
 			settings.minimumFetchInterval = debugFetchInterval
@@ -47,38 +53,38 @@ class RemoteConfigHelper: NSObject {
 		/// Call the first time
 		fetchAndActivateRemoteConfig()
 
-		/// Update based on remote changes
-		remoteConfig.addOnConfigUpdateListener { _, error in
-			guard error != nil else {
-				let errorDict: [String: String] = ["error": error?.localizedDescription ?? ""]
-                Analytics
-                    .logEvent("error_remote_config", parameters: errorDict)
-                return
+		/// Update based on remote changes, the listener has already fetched them
+		remoteConfig.addOnConfigUpdateListener { [weak self] _, error in
+			if let error = error {
+				Analytics.logEvent("error_remote_config", parameters: ["error": error.localizedDescription])
+				return
 			}
-
-			self.fetchAndActivateRemoteConfig()
+			self?.remoteConfig?.activate { _, _ in }
 		}
 	}
 
 	private func fetchAndActivateRemoteConfig() {
-		remoteConfig.fetch { status, error in
+		remoteConfig?.fetch { [weak self] status, _ in
 			if status == .success {
-				self.remoteConfig.activate { _, error in
-					guard error == nil else { return }
-				}
+				self?.remoteConfig?.activate { _, _ in }
 			}
 		}
 	}
 
 	func getString(key: String) -> String {
-		return remoteConfig[key].stringValue
+		return remoteConfig?[key].stringValue ?? ""
 	}
 
 	func getNumber(key: String) -> NSNumber {
-		return remoteConfig[key].numberValue
+		return remoteConfig?[key].numberValue ?? 0
 	}
 
 	func getBool(key: String) -> Bool {
-		return remoteConfig[key].boolValue
+		return remoteConfig?[key].boolValue ?? false
+	}
+
+	func getBool(key: String, defaultValue: Bool) -> Bool {
+		guard let value = remoteConfig?[key], value.source != .static else { return defaultValue }
+		return value.boolValue
 	}
 }

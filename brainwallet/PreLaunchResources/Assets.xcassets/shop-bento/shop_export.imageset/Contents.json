@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "shop_export.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

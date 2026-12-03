@@ -1,0 +1,2 @@
+Generated in Xcode Cloud by ci_scripts/what_to_test.py when TestFlight Build archives: a list of
+the PRs merged to develop since the previous daily build. Don't edit this file by hand.

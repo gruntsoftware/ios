@@ -27,6 +27,13 @@
 - [ ] Added more tests? How many?
 - [ ] Code coverage percentage of the codebase: __%
 
+## 🧑‍🔬 TestFlight What to Test (iOS PRs to develop)
+<!-- TestFlight Build runs once a day from develop. Its "What to Test" notes list every PR
+     merged since the previous build: the PR title, then a one- or two-sentence summary taken
+     from the squash commit (the first commit subjects, or the first sentences of the message).
+     Write a title QA can act on, and make the first commit subjects describe what changed. -->
+- [ ] PR title and first commit subjects describe the change for QA
+
 ## 📸 Screenshots/Videos
 <!-- Add screenshots or screen recordings of UI changes -->
 <!-- Use the format below for before/after comparisons -->
