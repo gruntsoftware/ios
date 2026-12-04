@@ -1,0 +1,70 @@
+name: ⏱️ Xcode Cloud usage guard
+
+# The Xcode Cloud plan gives 25 compute hours a month. On the 19th of each month this adds up the
+# compute time Xcode Cloud workflows used over the last month (see
+# .github/scripts/xcode_cloud_usage_guard.py). At 95% of the plan (23.75 hours) or more it
+# disables every Xcode Cloud workflow, so no new builds start, and triggers a CircleCI pipeline:
+# https://app.circleci.com/projects/github/gruntsoftware/ios
+# Builds already running aren't cancelled: the App Store Connect API can't do that.
+# Re-enable the workflows in Xcode or App Store Connect (Xcode Cloud > Manage Workflows).
+#
+# Scheduled runs use this file from the default branch (main), so the schedule starts once it
+# reaches main. Run it by hand from the Actions tab at any time; a manual run is a dry run unless
+# you untick "Dry run".
+#
+# Secrets:
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY  App Store Connect team API key. Reading usage needs
+#                                               the Developer role; disabling workflows needs a
+#                                               role that may edit Xcode Cloud (App Manager or Admin)
+#   CIRCLECI_TOKEN                              CircleCI personal API token that can trigger
+#                                               pipelines on gruntsoftware/ios
+
+on:
+  schedule:
+    - cron: "36 11 19 * *" # the 19th at 11:36 UTC: 11:36 London in winter, 12:36 in summer
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: report usage and what would happen, change nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xcode-cloud-usage-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyJWT
+        run: pip install "pyjwt[crypto]==2.10.1"
+
+      - name: Add up Xcode Cloud usage and act at 95%
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          extra=()
+          if [ "$DRY_RUN" = "true" ]; then extra+=(--dry-run); fi
+          python .github/scripts/xcode_cloud_usage_guard.py \
+            --app-id 6444157498 \
+            --limit-hours 25 \
+            --threshold 0.95 \
+            --circleci-project gh/gruntsoftware/ios \
+            --circleci-branch develop \
+            "${extra[@]}"
