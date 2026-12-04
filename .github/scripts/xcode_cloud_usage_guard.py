@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Add up the Xcode Cloud compute time used in the last month and act when it nears the plan limit.
+"""Add up the Xcode Cloud compute time used this billing cycle and act when it nears the plan limit.
 
 The plan gives 25 compute hours a month. This sums the duration of every Xcode Cloud build action
 (build, test, analyze, archive: each runs on its own machine, which is what Apple bills) for build
-runs created in the window: from the same day and time one month ago up to now. An action still
-running counts up to now. Post-actions (TestFlight distribution, notarization, notifications) use
+runs created in the current billing cycle: from 00:00 UTC on the most recent 19th (the day the
+plan's hours reset; --cycle-day) up to now. An action still running counts up to now. Post-actions (TestFlight distribution, notarization, notifications) use
 no build machine and are skipped: a TestFlight External Testing action stays open for days while
 the build waits for beta review. The API reports those as TEST actions too, so they're told apart
 by name.
@@ -12,9 +12,11 @@ by name.
 It acts at 95% of the plan (23.75 hours) less a safety buffer (40 minutes by default), so at
 23 h 05 m. The buffer covers what the API can't see: checked against Xcode Cloud's own usage page,
 this count ran about 0.5% low, and runs from deleted workflows drop out of the API entirely
-(38 minutes went missing that way in November 2026). When usage reaches that point it:
-  1. disables every enabled Xcode Cloud workflow of the app, so no new builds start, and
+(38 minutes went missing that way in November 2026). When usage reaches that point and any of the app's Xcode Cloud workflows is still enabled, it:
+  1. disables every enabled workflow, so no new builds start, and
   2. triggers a CircleCI pipeline for the repo, to carry on the CI work there.
+Once every workflow is disabled, later runs only report: CircleCI is triggered once per handoff, not
+on every run. If a workflow can't be disabled it stays enabled, so the next run tries again.
 Builds already running are not cancelled: the App Store Connect API can't cancel a build run.
 
 Needs:
@@ -25,7 +27,7 @@ Needs:
 
 Usage:
   python xcode_cloud_usage_guard.py --app-id 6444157498 [--limit-hours 25] [--threshold 0.95]
-      [--buffer-minutes 40]
+      [--buffer-minutes 40] [--cycle-day 19]
       [--circleci-project gh/gruntsoftware/ios] [--circleci-branch develop] [--dry-run]
 
 --dry-run reports usage and what it would do, and changes nothing.
@@ -95,10 +97,14 @@ def parse_date(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
 
 
-def one_month_before(t):
-    year, month = (t.year, t.month - 1) if t.month > 1 else (t.year - 1, 12)
-    day = min(t.day, calendar.monthrange(year, month)[1])
-    return t.replace(year=year, month=month, day=day)
+def cycle_start(now, day):
+    """00:00 UTC on the most recent `day` of the month (clamped to short months), up to today."""
+    def on(year, month):
+        return datetime(year, month, min(day, calendar.monthrange(year, month)[1]), tzinfo=timezone.utc)
+    start = on(now.year, now.month)
+    if start > now:
+        start = on(now.year - 1, 12) if now.month == 1 else on(now.year, now.month - 1)
+    return start
 
 
 def duration_hours(started, finished, now):
@@ -129,7 +135,8 @@ def usage(asc, product_id, since, now):
 
 
 def disable_workflows(asc, product_id, dry_run):
-    """Disable every enabled workflow. Returns the names disabled and any errors."""
+    """Disable every enabled workflow. Returns the names disabled (or, in a dry run, that would be)
+    and any errors."""
     disabled, errors = [], []
     for wf in asc.pages(f"/v1/ciProducts/{product_id}/workflows?limit=200"):
         name = wf["attributes"]["name"]
@@ -176,13 +183,14 @@ def main():
     ap.add_argument("--limit-hours", type=float, default=25.0)
     ap.add_argument("--threshold", type=float, default=0.95)
     ap.add_argument("--buffer-minutes", type=float, default=40.0)
+    ap.add_argument("--cycle-day", type=int, default=19)
     ap.add_argument("--circleci-project", default="gh/gruntsoftware/ios")
     ap.add_argument("--circleci-branch", default="develop")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
     now = datetime.now(timezone.utc)
-    since = one_month_before(now)
+    since = cycle_start(now, a.cycle_day)
     asc = ASC()
     product_id = asc.call(f"/v1/apps/{a.app_id}/ciProduct")["data"]["id"]
     hours, runs = usage(asc, product_id, since, now)
@@ -208,13 +216,20 @@ def main():
     else:
         prefix = "Would" if a.dry_run else "Did"
         disabled, errors = disable_workflows(asc, product_id, a.dry_run)
-        print(f"{prefix} disable Xcode Cloud workflows: {', '.join(disabled) or 'none enabled'}")
-        summary.append(f"**Over the threshold.** {prefix} disable Xcode Cloud workflows: "
-                       f"{', '.join(disabled) or 'none were enabled'}.")
         for err in errors:
             print(f"::error::Couldn't disable workflow {err}")
             summary.append(f"- Couldn't disable {err}")
             failed = True
+        if not disabled and not errors:
+            msg = ("Over the threshold, and every Xcode Cloud workflow is already disabled: "
+                   "already handed off to CircleCI, nothing to do.")
+            print(msg)
+            summary.append(f"**{msg}**")
+            write("GITHUB_STEP_SUMMARY", "\n".join(summary) + "\n")
+            return
+        print(f"{prefix} disable Xcode Cloud workflows: {', '.join(disabled) or 'none'}")
+        summary.append(f"**Over the threshold.** {prefix} disable Xcode Cloud workflows: "
+                       f"{', '.join(disabled) or 'none'}.")
         try:
             number = trigger_circleci(a.circleci_project, a.circleci_branch, a.dry_run)
             msg = (f"{prefix} trigger a CircleCI pipeline on {a.circleci_project} ({a.circleci_branch})"

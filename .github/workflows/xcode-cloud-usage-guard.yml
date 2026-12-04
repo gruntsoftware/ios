@@ -1,15 +1,19 @@
 name: ⏱️ Xcode Cloud usage guard
 
-# The Xcode Cloud plan gives 25 compute hours a month. On the 19th of each month this adds up the
-# compute time Xcode Cloud workflows used over the last month (see
+# The Xcode Cloud plan gives 25 compute hours a month, reset on the 19th. On every branch push
+# (so before a PR is opened and Xcode Cloud's PR build starts) and daily at 11:36 UTC as a backstop,
+# this adds up the compute time Xcode Cloud workflows used since the most recent 19th (see
 # .github/scripts/xcode_cloud_usage_guard.py). At 95% of the plan (23.75 hours) less a 40-minute
-# safety buffer, so at 23 h 05 m or more, it disables every Xcode Cloud workflow, so no new builds start, and triggers a CircleCI pipeline:
+# safety buffer, so at 23 h 05 m or more, it disables every Xcode Cloud workflow, so no new builds
+# start, and triggers a CircleCI pipeline:
 # https://app.circleci.com/projects/github/gruntsoftware/ios
+# That happens once: while every workflow stays disabled, later runs only report usage.
 # Builds already running aren't cancelled: the App Store Connect API can't do that.
 # Re-enable the workflows in Xcode or App Store Connect (Xcode Cloud > Manage Workflows).
 #
-# Scheduled runs use this file from the default branch (main), so the schedule starts once it
-# reaches main. Run it by hand from the Actions tab at any time; a manual run is a dry run unless
+# Pushes run this file from the pushed branch, so it covers branches made from develop once this is
+# merged. Scheduled runs use this file from the default branch (main), so the daily run starts once
+# it reaches main. Run it by hand from the Actions tab at any time; a manual run is a dry run unless
 # you untick "Dry run".
 #
 # Secrets:
@@ -20,8 +24,10 @@ name: ⏱️ Xcode Cloud usage guard
 #                                               pipelines on gruntsoftware/ios
 
 on:
+  push:
+    branches: ["**"] # every branch, no tags
   schedule:
-    - cron: "36 11 19 * *" # the 19th at 11:36 UTC: 11:36 London in winter, 12:36 in summer
+    - cron: "36 11 * * *" # daily 11:36 UTC: 11:36 London in winter, 12:36 in summer
   workflow_dispatch:
     inputs:
       dry_run:
@@ -66,6 +72,7 @@ jobs:
             --limit-hours 25 \
             --threshold 0.95 \
             --buffer-minutes 40 \
+            --cycle-day 19 \
             --circleci-project gh/gruntsoftware/ios \
             --circleci-branch develop \
             "${extra[@]}"
