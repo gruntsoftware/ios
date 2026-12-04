@@ -2,8 +2,8 @@ name: ⏱️ Xcode Cloud usage guard
 
 # The Xcode Cloud plan gives 25 compute hours a month. On the 19th of each month this adds up the
 # compute time Xcode Cloud workflows used over the last month (see
-# .github/scripts/xcode_cloud_usage_guard.py). At 95% of the plan (23.75 hours) or more it
-# disables every Xcode Cloud workflow, so no new builds start, and triggers a CircleCI pipeline:
+# .github/scripts/xcode_cloud_usage_guard.py). At 95% of the plan (23.75 hours) less a 40-minute
+# safety buffer, so at 23 h 05 m or more, it disables every Xcode Cloud workflow, so no new builds start, and triggers a CircleCI pipeline:
 # https://app.circleci.com/projects/github/gruntsoftware/ios
 # Builds already running aren't cancelled: the App Store Connect API can't do that.
 # Re-enable the workflows in Xcode or App Store Connect (Xcode Cloud > Manage Workflows).
@@ -51,7 +51,7 @@ jobs:
       - name: Install PyJWT
         run: pip install "pyjwt[crypto]==2.10.1"
 
-      - name: Add up Xcode Cloud usage and act at 95%
+      - name: Add up Xcode Cloud usage and act at 23 h 05 m
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -65,6 +65,7 @@ jobs:
             --app-id 6444157498 \
             --limit-hours 25 \
             --threshold 0.95 \
+            --buffer-minutes 40 \
             --circleci-project gh/gruntsoftware/ios \
             --circleci-branch develop \
             "${extra[@]}"

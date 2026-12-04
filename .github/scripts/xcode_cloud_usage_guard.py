@@ -9,7 +9,10 @@ no build machine and are skipped: a TestFlight External Testing action stays ope
 the build waits for beta review. The API reports those as TEST actions too, so they're told apart
 by name.
 
-When usage reaches the threshold (95%, 23.75 hours) it:
+It acts at 95% of the plan (23.75 hours) less a safety buffer (40 minutes by default), so at
+23 h 05 m. The buffer covers what the API can't see: checked against Xcode Cloud's own usage page,
+this count ran about 0.5% low, and runs from deleted workflows drop out of the API entirely
+(38 minutes went missing that way in November 2026). When usage reaches that point it:
   1. disables every enabled Xcode Cloud workflow of the app, so no new builds start, and
   2. triggers a CircleCI pipeline for the repo, to carry on the CI work there.
 Builds already running are not cancelled: the App Store Connect API can't cancel a build run.
@@ -22,6 +25,7 @@ Needs:
 
 Usage:
   python xcode_cloud_usage_guard.py --app-id 6444157498 [--limit-hours 25] [--threshold 0.95]
+      [--buffer-minutes 40]
       [--circleci-project gh/gruntsoftware/ios] [--circleci-branch develop] [--dry-run]
 
 --dry-run reports usage and what it would do, and changes nothing.
@@ -155,6 +159,10 @@ def trigger_circleci(project, branch, dry_run):
     return resp.get("number")
 
 
+def hm(hours):
+    return f"{int(hours)} h {round(hours % 1 * 60):02d} m"
+
+
 def write(path_var, text):
     path = os.environ.get(path_var)
     if path:
@@ -167,6 +175,7 @@ def main():
     ap.add_argument("--app-id", required=True)
     ap.add_argument("--limit-hours", type=float, default=25.0)
     ap.add_argument("--threshold", type=float, default=0.95)
+    ap.add_argument("--buffer-minutes", type=float, default=40.0)
     ap.add_argument("--circleci-project", default="gh/gruntsoftware/ios")
     ap.add_argument("--circleci-branch", default="develop")
     ap.add_argument("--dry-run", action="store_true")
@@ -177,19 +186,19 @@ def main():
     asc = ASC()
     product_id = asc.call(f"/v1/apps/{a.app_id}/ciProduct")["data"]["id"]
     hours, runs = usage(asc, product_id, since, now)
-    trigger_at = a.limit_hours * a.threshold
+    trigger_at = a.limit_hours * a.threshold - a.buffer_minutes / 60
     over = hours >= trigger_at
 
     print(f"Xcode Cloud usage {since:%Y-%m-%d %H:%M} to {now:%Y-%m-%d %H:%M} UTC: "
           f"{hours:.2f} h over {runs} build runs "
-          f"({hours / a.limit_hours:.1%} of {a.limit_hours:g} h; acts at {trigger_at:g} h)")
+          f"({hours / a.limit_hours:.1%} of {a.limit_hours:g} h; acts at {hm(trigger_at)}: {a.threshold:.0%} less {a.buffer_minutes:g} min buffer)")
     write("GITHUB_OUTPUT", f"hours={hours:.2f}\nlimit={a.limit_hours:g}\nover={str(over).lower()}\n")
     summary = [
         "## Xcode Cloud compute usage\n",
         "| Window (UTC) | Build runs | Hours used | Plan | Acts at |",
         "|---|---|---|---|---|",
         f"| {since:%Y-%m-%d %H:%M} to {now:%Y-%m-%d %H:%M} | {runs} | {hours:.2f} "
-        f"({hours / a.limit_hours:.1%}) | {a.limit_hours:g} h | {trigger_at:g} h |",
+        f"({hours / a.limit_hours:.1%}) | {a.limit_hours:g} h | {hm(trigger_at)} ({a.threshold:.0%} less {a.buffer_minutes:g} min) |",
         "",
     ]
 
