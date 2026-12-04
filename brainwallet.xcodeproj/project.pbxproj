@@ -140,6 +140,9 @@
 		247D74F32DA907FB00855B14 /* BRSet.c in Sources */ = {isa = PBXBuildFile; fileRef = 249C45972D936D5900E9C3B0 /* BRSet.c */; };
 		247D74F42DA907FB00855B14 /* BRTransaction.c in Sources */ = {isa = PBXBuildFile; fileRef = 249C45992D936D5900E9C3B0 /* BRTransaction.c */; };
 		247D74F52DA907FB00855B14 /* BRWallet.c in Sources */ = {isa = PBXBuildFile; fileRef = 249C459B2D936D5900E9C3B0 /* BRWallet.c */; };
+		24FC0C012F00000000000020 /* BWCompactBlockFilter.c in Sources */ = {isa = PBXBuildFile; fileRef = 24FC0C012F00000000000001 /* BWCompactBlockFilter.c */; };
+		24FC0C012F00000000000021 /* BWCompactFilterSync.c in Sources */ = {isa = PBXBuildFile; fileRef = 24FC0C012F00000000000003 /* BWCompactFilterSync.c */; };
+		24FC0C012F00000000000022 /* BWFullBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = 24FC0C012F00000000000005 /* BWFullBlock.c */; };
 		2480B5832DF2016300653403 /* PromptHostingCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2480B5822DF2015B00653403 /* PromptHostingCell.swift */; };
 		248E5C422DE78653003F232F /* NetworkHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248E5C412DE7863C003F232F /* NetworkHelper.swift */; };
 		2492829C2DAC22B00088528E /* BIP39Words.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2492829B2DAC22B00088528E /* BIP39Words.plist */; };
@@ -710,6 +713,12 @@
 		249C45992D936D5900E9C3B0 /* BRTransaction.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BRTransaction.c; sourceTree = "<group>"; };
 		249C459A2D936D5900E9C3B0 /* BRWallet.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BRWallet.h; sourceTree = "<group>"; };
 		249C459B2D936D5900E9C3B0 /* BRWallet.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BRWallet.c; sourceTree = "<group>"; };
+		24FC0C012F00000000000002 /* BWCompactBlockFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BWCompactBlockFilter.h; sourceTree = "<group>"; };
+		24FC0C012F00000000000001 /* BWCompactBlockFilter.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BWCompactBlockFilter.c; sourceTree = "<group>"; };
+		24FC0C012F00000000000004 /* BWCompactFilterSync.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BWCompactFilterSync.h; sourceTree = "<group>"; };
+		24FC0C012F00000000000003 /* BWCompactFilterSync.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BWCompactFilterSync.c; sourceTree = "<group>"; };
+		24FC0C012F00000000000006 /* BWFullBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BWFullBlock.h; sourceTree = "<group>"; };
+		24FC0C012F00000000000005 /* BWFullBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BWFullBlock.c; sourceTree = "<group>"; };
 		249C459C2D936D5900E9C3B0 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		249C459D2D936D5900E9C3B0 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		249C459E2D936D5900E9C3B0 /* test.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = test.c; sourceTree = "<group>"; };
@@ -1624,6 +1633,12 @@
 				249C45992D936D5900E9C3B0 /* BRTransaction.c */,
 				249C459A2D936D5900E9C3B0 /* BRWallet.h */,
 				249C459B2D936D5900E9C3B0 /* BRWallet.c */,
+				24FC0C012F00000000000002 /* BWCompactBlockFilter.h */,
+				24FC0C012F00000000000001 /* BWCompactBlockFilter.c */,
+				24FC0C012F00000000000004 /* BWCompactFilterSync.h */,
+				24FC0C012F00000000000003 /* BWCompactFilterSync.c */,
+				24FC0C012F00000000000006 /* BWFullBlock.h */,
+				24FC0C012F00000000000005 /* BWFullBlock.c */,
 				249C459C2D936D5900E9C3B0 /* LICENSE */,
 				249C459D2D936D5900E9C3B0 /* README.md */,
 				249C459E2D936D5900E9C3B0 /* test.c */,
@@ -2621,6 +2636,9 @@
 				247D74F32DA907FB00855B14 /* BRSet.c in Sources */,
 				247D74F42DA907FB00855B14 /* BRTransaction.c in Sources */,
 				247D74F52DA907FB00855B14 /* BRWallet.c in Sources */,
+				24FC0C012F00000000000020 /* BWCompactBlockFilter.c in Sources */,
+				24FC0C012F00000000000021 /* BWCompactFilterSync.c in Sources */,
+				24FC0C012F00000000000022 /* BWFullBlock.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
