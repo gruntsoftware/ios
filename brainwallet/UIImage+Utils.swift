@@ -3,10 +3,6 @@ import UIKit
 
 private let inputImageKey = "inputImage"
 
-/// One context for every QR code. Creating a `CIContext` is expensive and each one keeps its
-/// own render caches, and the receive screen makes a new QR image on every currency or
-/// rate update. Software rendering is forced for security (GPU rendering causes image
-/// artifacts on iOS 7 and is generally crashy).
 private let qrCodeContext = CIContext(options: [.useSoftwareRenderer: true])
 
 extension UIImage {
