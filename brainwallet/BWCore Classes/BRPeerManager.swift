@@ -65,9 +65,7 @@ class BRPeerManager {
 		                          },
 		                          nil) // threadCleanup
 
-		// called by core when it detects and recovers from unexpected internal state (e.g. a missing
-		// checkpoint block) instead of crashing. warning is a short, static, human-readable string with
-		// no dynamic/sensitive content. See BRPeerManagerSetIntegrityWarningCallback() in BRPeerManager.h.
+		// called by core when it detects and recovers from unexpected internal state
 		BRPeerManagerSetIntegrityWarningCallback(cPointer) { info, warning in
 			guard let info = info, let warning = warning else { return }
 			Unmanaged<BRPeerManager>.fromOpaque(info).takeUnretainedValue().listener.integrityWarning(String(cString: warning))
@@ -84,9 +82,7 @@ class BRPeerManager {
 		applyApiPeers()
 		BRPeerManagerConnect(cPointer)
 	}
-
-	// bloom filter api peers are used in bloom and both modes, compact filter api peers in compact and both modes.
-	// only the lists the current filter mode uses are fetched, the other is cleared
+ 
 	private func applyApiPeers() {
 		let useApiPeers = syncMode == .random_mainnet &&
 			RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.KEY_FEATURE_SELECTED_PEERS_ENABLED.rawValue,
@@ -120,7 +116,6 @@ class BRPeerManager {
 		return peers.withUnsafeBufferPointer { BRPeerManagerSetApiPeers(cPointer, $0.baseAddress, $0.count) }
 	}
 
-	// replaces core's compact filter api peers, returns how many it accepted. core ignores peers that don't
 	// advertise both NODE_NETWORK and NODE_COMPACT_FILTERS
 	@discardableResult
 	func setCompactFilterApiPeers(_ apiPeers: [ApiPeer]) -> Int {
@@ -148,50 +143,39 @@ class BRPeerManager {
 		guard inet_pton(AF_INET, ipAddress, &addr) == 1 else { return nil }
 		return Int(addr.s_addr)
 	}
-
-	// disconnect from litecoin peer-to-peer network
+ 
 	func disconnect() {
 		BRPeerManagerDisconnect(cPointer)
 	}
-
-	// rescans blocks and transactions after earliestKeyTime (a new random download peer is also selected due to the
-	// possibility that a malicious node might lie by omitting transactions that match the bloom filter)
+ 
 	func rescan() {
 		BRPeerManagerRescan(cPointer)
 	}
-
-	// current proof-of-work verified best block height
+ 
 	var lastBlockHeight: UInt32 {
 		return BRPeerManagerLastBlockHeight(cPointer)
 	}
-
-	// current proof-of-work verified best block timestamp (time interval since unix epoch)
+ 
 	var lastBlockTimestamp: UInt32 {
 		return BRPeerManagerLastBlockTimestamp(cPointer)
 	}
-
-	// the (unverified) best block height reported by connected peers
+ 
 	var estimatedBlockHeight: UInt32 {
 		return BRPeerManagerEstimatedBlockHeight(cPointer)
 	}
-
-	// current network sync progress from 0 to 1
-	// startHeight is the block height of the most recent fully completed sync
+ 
 	func syncProgress(fromStartHeight: UInt32) -> Double {
 		return BRPeerManagerSyncProgress(cPointer, fromStartHeight)
 	}
-
-	// the number of currently connected peers
+ 
 	var peerCount: Int {
 		return BRPeerManagerPeerCount(cPointer)
 	}
-
-	// description of the peer most recently used to sync blockchain data
+ 
 	var downloadPeerName: String {
 		return String(cString: BRPeerManagerDownloadPeerName(cPointer))
 	}
 
-	// publishes tx to litecoin network
 	func publishTx(_ tx: BRTxRef, completion: @escaping (Bool, BRPeerManagerError?) -> Void) {
 		BRPeerManagerPublishTx(cPointer, tx, Unmanaged.passRetained(CompletionWrapper(completion)).toOpaque()) { info, error in
 			guard let info = info else { return }
@@ -205,7 +189,6 @@ class BRPeerManager {
 		}
 	}
 
-	// number of connected peers that have relayed the given unconfirmed transaction
 	func relayCount(_ forTxHash: UInt256) -> Int {
 		return BRPeerManagerRelayCount(cPointer, forTxHash)
 	}
@@ -233,8 +216,7 @@ class BRPeerManager {
 			self.completion = completion
 		}
 	}
-
-	// hack to keep the swift compiler happy
+ 
 	let a = BRMainNetDNSSeeds
 	let b = BRMainNetCheckpoints
 	let c = BRMainNetVerifyDifficulty

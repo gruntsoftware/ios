@@ -20,11 +20,6 @@ struct Rate: Codable, Hashable {
 	}
 
 	/// The shortest symbol any locale uses for each currency code.
-	///
-	/// Building it asks every locale on the device (about 1,000) for its currency symbol.
-	/// Foundation keeps each of those locales, with the number formatters it made inside
-	/// them, for the life of the app: about 11 MB. So the map is built once per iOS
-	/// version and saved, and later launches load it instead.
 	static var symbolMap: [String: String] = {
 		let defaults = UserDefaults.standard
 		let osVersion = ProcessInfo.processInfo.operatingSystemVersionString
