@@ -19,7 +19,30 @@ struct Rate: Codable, Hashable {
 		}
 	}
 
+	/// The shortest symbol any locale uses for each currency code.
+	///
+	/// Building it asks every locale on the device (about 1,000) for its currency symbol.
+	/// Foundation keeps each of those locales, with the number formatters it made inside
+	/// them, for the life of the app: about 11 MB. So the map is built once per iOS
+	/// version and saved, and later launches load it instead.
 	static var symbolMap: [String: String] = {
+		let defaults = UserDefaults.standard
+		let osVersion = ProcessInfo.processInfo.operatingSystemVersionString
+		if defaults.string(forKey: symbolMapOSVersionKey) == osVersion,
+		   let saved = defaults.dictionary(forKey: symbolMapKey) as? [String: String],
+		   !saved.isEmpty {
+			return saved
+		}
+		let map = buildSymbolMap()
+		defaults.set(map, forKey: symbolMapKey)
+		defaults.set(osVersion, forKey: symbolMapOSVersionKey)
+		return map
+	}()
+
+	private static let symbolMapKey = "currencySymbolMap"
+	private static let symbolMapOSVersionKey = "currencySymbolMapOSVersion"
+
+	private static func buildSymbolMap() -> [String: String] {
 		var map = [String: String]()
 		for identifier in Locale.availableIdentifiers {
 			let locale = Locale(identifier: identifier)
@@ -34,7 +57,7 @@ struct Rate: Codable, Hashable {
 			}
 		}
 		return map
-	}()
+	}
 
 	var locale: Locale {
 		let components: [String: String] = [NSLocale.Key.currencyCode.rawValue: code]
