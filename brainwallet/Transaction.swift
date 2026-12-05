@@ -228,18 +228,18 @@ class Transaction : Hashable, Identifiable {
 	}
 
 	var _metaData: TxMetaData?
+	/// Set after the first KVStore lookup, found or not. Without it, a transaction with no
+	/// metadata (every old transaction in a restored wallet) is looked up again on each
+	/// access, and `==` reads `memoString`, so SwiftUI's list diffing read the KVStore
+	/// on the main thread for every row on every update. The app builds new `Transaction`
+	/// objects on each wallet update, so metadata saved later still shows up.
+	private var metaDataLookedUp = false
 	var metaData: TxMetaData? {
-		if _metaData != nil {
-			return _metaData
-		} else {
-			guard let kvStore = kvStore else { return nil }
-			if let data = TxMetaData(txKey: metaDataKey, store: kvStore) {
-				_metaData = data
-				return _metaData
-			} else {
-				return nil
-			}
-		}
+		if let metaData = _metaData { return metaData }
+		guard !metaDataLookedUp, let kvStore = kvStore else { return nil }
+		metaDataLookedUp = true
+		_metaData = TxMetaData(txKey: metaDataKey, store: kvStore)
+		return _metaData
 	}
 
 	private var balanceAfter: UInt64 {
@@ -355,7 +355,9 @@ class Transaction : Hashable, Identifiable {
 		                         feeRate: 0.0,
 		                         deviceId: UserDefaults.standard.deviceID)
 		do {
-			_ = try kvStore?.set(newData)
+			if try kvStore?.set(newData) != nil {
+				_metaData = newData
+			}
 		} catch {
 			debugPrint("::: ERROR could not update metadata: \(error)")
 		}
