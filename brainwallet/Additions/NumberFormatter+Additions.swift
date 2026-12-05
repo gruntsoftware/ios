@@ -1,11 +1,6 @@
 import Foundation
 
-/// Shares formatters instead of creating one on every call.
-///
-/// `NumberFormatter` and `DateFormatter` are expensive to create: each one loads ICU
-/// locale data, and the transaction list and balances ask for them many times per update.
-/// Formatting with a shared instance is thread-safe on iOS 7 and later. Callers must not
-/// change a formatter they get from here: ask for one with the configuration you need.
+/// Shares formatters instead of creating one on every call. 
 enum FormatterCache {
 	private static let lock = NSLock()
 	private static var numberFormatters: [String: NumberFormatter] = [:]

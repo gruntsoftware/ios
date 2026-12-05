@@ -1,8 +1,6 @@
 import BRCore
 import Foundation
 
-/// A peer from the nodes API (`GET v1/litecoin/nodes`), handed to core's `BRPeerManagerSetApiPeers`, or from the
-/// compact filter nodes API (`GET v1/litecoin/compact-filter-nodes`), handed to `BWPeerManagerSetCompactFilterApiPeers`.
 struct ApiPeer: Codable, Hashable {
 	/// IPv4 or IPv6 literal, without brackets
 	let host: String
@@ -91,7 +89,6 @@ struct ApiPeer: Codable, Hashable {
 	}
 }
 
-/// Response of `GET v1/litecoin/nodes` and `GET v1/litecoin/compact-filter-nodes`, keyed by `"host:port"` (IPv6 hosts in brackets).
 struct LitecoinNodesResponse: Decodable {
 	struct Node: Decodable {
 		let version: String?
@@ -120,8 +117,7 @@ struct LitecoinNodesResponse: Decodable {
 		init(from decoder: Decoder) throws { node = try? Node(from: decoder) }
 	}
 }
-
-/// Fetches the raw nodes API body. Calls back with nil on any network or HTTP error.
+ 
 protocol LitecoinNodesFetching {
 	func fetchNodes(timeout: TimeInterval, completion: @escaping (Data?) -> Void)
 }
@@ -129,10 +125,7 @@ protocol LitecoinNodesFetching {
 struct URLSessionLitecoinNodesFetcher: LitecoinNodesFetching {
 	static let nodesPath = "v1/litecoin/nodes"
 	static let compactFilterNodesPath = "v1/litecoin/compact-filter-nodes"
-
-	/// the endpoint, relative to `APIServer.baseUrl`
 	var path: String = Self.nodesPath
-
 	var url: URL? { URL(string: APIServer.baseUrl + path) }
 
 	func fetchNodes(timeout: TimeInterval, completion: @escaping (Data?) -> Void) {
@@ -151,13 +144,9 @@ struct URLSessionLitecoinNodesFetcher: LitecoinNodesFetching {
 		}.resume()
 	}
 }
-
-/// Current peers from a nodes API endpoint, cached for 6 hours. Falls back to the stale cache, then to no peers
-/// (core then uses its hardcoded peers). Concurrent callers share one request.
+ 
 final class ApiPeersRepository {
-	/// bloom filter (BIP37) peers from `v1/litecoin/nodes`
 	static let shared = ApiPeersRepository()
-	/// compact filter (BIP157/158) peers from `v1/litecoin/compact-filter-nodes`, cached apart from `shared`
 	static let compactFilter = ApiPeersRepository(
 		fetcher: URLSessionLitecoinNodesFetcher(path: URLSessionLitecoinNodesFetcher.compactFilterNodesPath),
 		peersKey: compactFilterPeersKey,
@@ -166,8 +155,6 @@ final class ApiPeersRepository {
 
 	static let cacheTTL: TimeInterval = 6 * 60 * 60
 	static let fetchTimeout: TimeInterval = 8
-	/// after a failed request, don't try again for this long (the API's own max-age), so repeated
-	/// connect() calls while it's down don't each wait for the timeout
 	static let retryDelay: TimeInterval = 5 * 60
 
 	static let peersKey = "api_peers"
@@ -194,8 +181,7 @@ final class ApiPeersRepository {
 		peersStorageKey = peersKey
 		cachedAtStorageKey = cachedAtKey
 	}
-
-	/// Blocks for up to `fetchTimeout` when the cache is stale. Don't call on the main thread.
+ 
 	func fetchPeers() -> [ApiPeer] {
 		lock.lock()
 		defer { lock.unlock() }
@@ -224,8 +210,7 @@ final class ApiPeersRepository {
 		debugPrint("::: ApiPeersRepository(\(peersStorageKey)): \(fetched.count) peers from the nodes api")
 		return fetched
 	}
-
-	/// Whatever is cached, without touching the network.
+ 
 	func cachedPeers() -> [ApiPeer] {
 		lock.lock()
 		defer { lock.unlock() }

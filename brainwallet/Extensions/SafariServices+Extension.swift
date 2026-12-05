@@ -23,12 +23,15 @@ struct WebView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> WKWebView {
         let contentController = WKUserContentController()
-        contentController.add(context.coordinator, name: BitrefillHandler.messageName)
+        contentController.add(context.coordinator,
+                              name: BitrefillHandler.messageName)
 
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
 
-        let webview = EmbeddedWebView(frame: CGRect.zero, configuration: config, didStartEditing: $didStartEditing)
+        let webview = EmbeddedWebView(frame: CGRect.zero,
+                                      configuration: config,
+                                      didStartEditing: $didStartEditing)
         webview.navigationDelegate = context.coordinator
         var request = URLRequest(url: url)
 
@@ -44,7 +47,8 @@ struct WebView: UIViewRepresentable {
 
         webview.endEditing(true)
         if scrollToSignup {
-            let point = CGPoint(x: 0, y: webview.scrollView.contentSize.height - webview.frame.size.height / 2)
+            let point = CGPoint(x: 0,
+                                y: webview.scrollView.contentSize.height - webview.frame.size.height / 2)
 
             webview.scrollView.setContentOffset(point, animated: true)
             DispatchQueue.main.async {
@@ -60,8 +64,6 @@ struct WebView: UIViewRepresentable {
 
         // MARK: - WKNavigationDelegate
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            // Forward every Bitrefill postMessage untouched, with the origin that sent it.
-            // Parsing and validation happen in BitrefillHandler (private library), not here.
             let messageScript = """
             (function() {
                 if (window.__bwBitrefillBridge) { return; }
