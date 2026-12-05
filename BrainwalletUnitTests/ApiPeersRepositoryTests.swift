@@ -171,6 +171,31 @@ final class ApiPeersRepositoryTests: XCTestCase {
 		XCTAssertEqual(repository.fetchPeers().map(\.host), ["1.2.3.4"])
 	}
 
+	func testCompactFilterPeersAreCachedApartFromBloomPeers() {
+		let compactFilterFetcher = StubFetcher()
+		let compactFilterRepository = ApiPeersRepository(defaults: defaults, fetcher: compactFilterFetcher,
+		                                                 now: { [unowned self] in self.clock },
+		                                                 peersKey: ApiPeersRepository.compactFilterPeersKey,
+		                                                 cachedAtKey: ApiPeersRepository.compactFilterCachedAtKey)
+		fetcher.responses = [Self.body(["1.2.3.4"])]
+		compactFilterFetcher.responses = [Self.body(["5.6.7.8"])]
+
+		XCTAssertEqual(repository.fetchPeers().map(\.host), ["1.2.3.4"])
+		XCTAssertEqual(compactFilterRepository.fetchPeers().map(\.host), ["5.6.7.8"])
+		XCTAssertNotNil(defaults.data(forKey: ApiPeersRepository.compactFilterPeersKey))
+		XCTAssertEqual(repository.cachedPeers().map(\.host), ["1.2.3.4"])
+		XCTAssertEqual(compactFilterRepository.cachedPeers().map(\.host), ["5.6.7.8"])
+		XCTAssertEqual(fetcher.calls, 1)
+		XCTAssertEqual(compactFilterFetcher.calls, 1)
+	}
+
+	func testFetcherPaths() {
+		XCTAssertEqual(URLSessionLitecoinNodesFetcher().url?.absoluteString,
+		               APIServer.baseUrl + "v1/litecoin/nodes")
+		XCTAssertEqual(URLSessionLitecoinNodesFetcher(path: URLSessionLitecoinNodesFetcher.compactFilterNodesPath).url?.absoluteString,
+		               APIServer.baseUrl + "v1/litecoin/compact-filter-nodes")
+	}
+
 	func testConcurrentCallersShareOneRequest() {
 		fetcher.responses = [Self.body(["1.2.3.4"])]
 		fetcher.delay = 0.2

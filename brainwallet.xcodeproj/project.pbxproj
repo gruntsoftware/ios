@@ -220,6 +220,9 @@
 		24F5BD582E04711E0010D340 /* CurrencyPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F5BD572E04711E0010D340 /* CurrencyPickerView.swift */; };
 		24F64C202DAFBDA4001DC9B6 /* WelcomeMojiDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F64C1F2DAFBD94001DC9B6 /* WelcomeMojiDemoView.swift */; };
 		24FBB86A2E035E10002B5F84 /* SettingsHostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FBB8692E035E07002B5F84 /* SettingsHostingController.swift */; };
+		24FC0C012F00000000000020 /* BWCompactBlockFilter.c in Sources */ = {isa = PBXBuildFile; fileRef = 24FC0C012F00000000000001 /* BWCompactBlockFilter.c */; };
+		24FC0C012F00000000000021 /* BWCompactFilterSync.c in Sources */ = {isa = PBXBuildFile; fileRef = 24FC0C012F00000000000003 /* BWCompactFilterSync.c */; };
+		24FC0C012F00000000000022 /* BWFullBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = 24FC0C012F00000000000005 /* BWFullBlock.c */; };
 		24FF3E6A2E898D4000FF43C5 /* BrainwalletiOSPrivateGeneralPurpose.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 246F97E72E846218001923A6 /* BrainwalletiOSPrivateGeneralPurpose.framework */; platformFilter = ios; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		310B8E368AD34CB3523590BF /* ShopBentoPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85DC80EA889A42D51584490E /* ShopBentoPage.swift */; };
 		6C08E1F7FAC624699FE87227 /* ShopBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2704D4F33F889852BC347726 /* ShopBentoView.swift */; };
@@ -790,6 +793,12 @@
 		24F5BD572E04711E0010D340 /* CurrencyPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyPickerView.swift; sourceTree = "<group>"; };
 		24F64C1F2DAFBD94001DC9B6 /* WelcomeMojiDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeMojiDemoView.swift; sourceTree = "<group>"; };
 		24FBB8692E035E07002B5F84 /* SettingsHostingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsHostingController.swift; sourceTree = "<group>"; };
+		24FC0C012F00000000000001 /* BWCompactBlockFilter.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BWCompactBlockFilter.c; sourceTree = "<group>"; };
+		24FC0C012F00000000000002 /* BWCompactBlockFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BWCompactBlockFilter.h; sourceTree = "<group>"; };
+		24FC0C012F00000000000003 /* BWCompactFilterSync.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BWCompactFilterSync.c; sourceTree = "<group>"; };
+		24FC0C012F00000000000004 /* BWCompactFilterSync.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BWCompactFilterSync.h; sourceTree = "<group>"; };
+		24FC0C012F00000000000005 /* BWFullBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BWFullBlock.c; sourceTree = "<group>"; };
+		24FC0C012F00000000000006 /* BWFullBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BWFullBlock.h; sourceTree = "<group>"; };
 		2704D4F33F889852BC347726 /* ShopBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopBentoView.swift; sourceTree = "<group>"; };
 		325D4DE3ADFFE92807E19028 /* MoonPayShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonPayShopView.swift; sourceTree = "<group>"; };
 		5C3F1465DCBE495A8993C1FD /* BalanceBentoReviewPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalanceBentoReviewPolicy.swift; sourceTree = "<group>"; };
@@ -1092,7 +1101,6 @@
 				2416CE5F2DA90D0D00FFBD10 /* BRCoding.swift */,
 				2416CE602DA90D0D00FFBD10 /* BRKeyExtension.swift */,
 				2416CE612DA90D0D00FFBD10 /* BRMasterKeyExtension.swift */,
-				2416CE622DA90D0D00FFBD10 /* BRPeerManager.swift */,
 				2416CE632DA90D0D00FFBD10 /* BRReplicatedKVStore.swift */,
 				2416CE642DA90D0D00FFBD10 /* BRSocketHelpers.h */,
 				2416CE652DA90D0D00FFBD10 /* BRSocketHelpers.c */,
@@ -1624,6 +1632,12 @@
 				249C45992D936D5900E9C3B0 /* BRTransaction.c */,
 				249C459A2D936D5900E9C3B0 /* BRWallet.h */,
 				249C459B2D936D5900E9C3B0 /* BRWallet.c */,
+				24FC0C012F00000000000002 /* BWCompactBlockFilter.h */,
+				24FC0C012F00000000000001 /* BWCompactBlockFilter.c */,
+				24FC0C012F00000000000004 /* BWCompactFilterSync.h */,
+				24FC0C012F00000000000003 /* BWCompactFilterSync.c */,
+				24FC0C012F00000000000006 /* BWFullBlock.h */,
+				24FC0C012F00000000000005 /* BWFullBlock.c */,
 				249C459C2D936D5900E9C3B0 /* LICENSE */,
 				249C459D2D936D5900E9C3B0 /* README.md */,
 				249C459E2D936D5900E9C3B0 /* test.c */,
@@ -1991,6 +2005,7 @@
 				24F64C1B2DAFB362001DC9B6 /* Start Welcome Classes */,
 				24B065252DC6121A00B5E000 /* Wallet Balance Classes */,
 				24B065332DC627D200B5E000 /* New Main Classes */,
+				C3982E3230C42F74006E254B /* BWCore Classes */,
 				2416CE552DA90C8B00FFBD10 /* Legacy_BW_BRClasses */,
 				24D034392E1AED0200AF81DF /* Geometric Effects */,
 				C312D0962D7DC27700BB97A4 /* Fonts */,
@@ -2113,6 +2128,14 @@
 				907FE3B2FCD7C7D94FA7D2A7 /* SetTrustedNodeIPModalView.swift */,
 			);
 			path = "TrustedNode Classes";
+			sourceTree = "<group>";
+		};
+		C3982E3230C42F74006E254B /* BWCore Classes */ = {
+			isa = PBXGroup;
+			children = (
+				2416CE622DA90D0D00FFBD10 /* BRPeerManager.swift */,
+			);
+			path = "BWCore Classes";
 			sourceTree = "<group>";
 		};
 		C3E18A982F9E5E7300966C74 /* Shop Bentos */ = {
@@ -2621,6 +2644,9 @@
 				247D74F32DA907FB00855B14 /* BRSet.c in Sources */,
 				247D74F42DA907FB00855B14 /* BRTransaction.c in Sources */,
 				247D74F52DA907FB00855B14 /* BRWallet.c in Sources */,
+				24FC0C012F00000000000020 /* BWCompactBlockFilter.c in Sources */,
+				24FC0C012F00000000000021 /* BWCompactFilterSync.c in Sources */,
+				24FC0C012F00000000000022 /* BWFullBlock.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

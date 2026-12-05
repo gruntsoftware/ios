@@ -7,6 +7,13 @@ enum PeerSyncMode: String {
     case trusted
 }
 
+enum PeerFilterMode: String {
+    case compact_filters
+    case multimode_filters
+    case bloom_filters
+    
+}
+
 class BRPeerManager {
 	let cPointer: OpaquePointer
 	let listener: BRPeerManagerListener
@@ -25,6 +32,8 @@ class BRPeerManager {
 		self.listener = listener
 		self.cPointer = cPointer
 		falsePositiveRate = fpRate
+
+		BWPeerManagerSetFilterMode(cPointer, BWFilterModeCompact)
 
 		BRPeerManagerSetCallbacks(cPointer, Unmanaged.passUnretained(self).toOpaque(),
 		                          { info in // syncStarted
@@ -76,15 +85,32 @@ class BRPeerManager {
 		BRPeerManagerConnect(cPointer)
 	}
 
+	// bloom filter api peers are used in bloom and both modes, compact filter api peers in compact and both modes.
+	// only the lists the current filter mode uses are fetched, the other is cleared
 	private func applyApiPeers() {
+		let useApiPeers = syncMode == .random_mainnet &&
+			RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.KEY_FEATURE_SELECTED_PEERS_ENABLED.rawValue,
+			                                          defaultValue: true)
+		let filterMode = BWPeerManagerFilterMode(cPointer)
+
 		var apiPeers: [ApiPeer] = []
-		if syncMode == .random_mainnet,
-		   RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.KEY_FEATURE_SELECTED_PEERS_ENABLED.rawValue,
-		                                              defaultValue: true) {
-			apiPeers = Thread.isMainThread ? ApiPeersRepository.shared.cachedPeers() : ApiPeersRepository.shared.fetchPeers()
+		if useApiPeers, filterMode != BWFilterModeCompact {
+			apiPeers = Self.peers(from: ApiPeersRepository.shared)
 		}
 		let accepted = setApiPeers(apiPeers)
 		debugPrint("::: applyApiPeers: core accepted \(accepted) of \(apiPeers.count) api peer(s)")
+
+		var compactFilterApiPeers: [ApiPeer] = []
+		if useApiPeers, filterMode != BWFilterModeBloom {
+			compactFilterApiPeers = Self.peers(from: ApiPeersRepository.compactFilter)
+		}
+		let acceptedCompactFilter = setCompactFilterApiPeers(compactFilterApiPeers)
+		debugPrint("::: applyApiPeers: core accepted \(acceptedCompactFilter) of \(compactFilterApiPeers.count) compact filter api peer(s)")
+	}
+
+	// the cache on the main thread, otherwise a fresh list (blocks while the cache is stale)
+	private static func peers(from repository: ApiPeersRepository) -> [ApiPeer] {
+		Thread.isMainThread ? repository.cachedPeers() : repository.fetchPeers()
 	}
 
 	// replaces core's api peers, returns how many it accepted
@@ -92,6 +118,14 @@ class BRPeerManager {
 	func setApiPeers(_ apiPeers: [ApiPeer]) -> Int {
 		let peers = apiPeers.compactMap(\.brPeer)
 		return peers.withUnsafeBufferPointer { BRPeerManagerSetApiPeers(cPointer, $0.baseAddress, $0.count) }
+	}
+
+	// replaces core's compact filter api peers, returns how many it accepted. core ignores peers that don't
+	// advertise both NODE_NETWORK and NODE_COMPACT_FILTERS
+	@discardableResult
+	func setCompactFilterApiPeers(_ apiPeers: [ApiPeer]) -> Int {
+		let peers = apiPeers.compactMap(\.brPeer)
+		return peers.withUnsafeBufferPointer { BWPeerManagerSetCompactFilterApiPeers(cPointer, $0.baseAddress, $0.count) }
 	}
 
 	private func applyTrustedNodePreference() {
