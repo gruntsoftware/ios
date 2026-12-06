@@ -105,6 +105,9 @@ class NewMainViewModel: ObservableObject, Subscriber {
     var shouldShowBuyReceive = false
     
     @Published
+    var shouldEncourageUpgrade = false
+    
+    @Published
     var didRegisterForNotifications: Bool = false
 
     @Published
@@ -260,6 +263,12 @@ class NewMainViewModel: ObservableObject, Subscriber {
                     self.setBalances()
                 })
         }
+         
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            guard let self else { return }
+            checkAppVersion()
+        }
 
         dateFormatter = DateFormatter()
         dateFormatter!.setLocalizedDateFormatFromTemplate("dd MMM hh:mm:ss a")
@@ -268,8 +277,6 @@ class NewMainViewModel: ObservableObject, Subscriber {
         fetchNetworkFees()
     }
 
-    /// Fetches the tiered fee-per-kb from the mobile-api (v1/fee-per-kb) and
-    /// publishes it as `currentFees` for the Settings network fee picker.
     private func fetchNetworkFees() {
         walletManager?.apiClient?.feePerKb { [weak self] fees, error in
             guard let self else { return }
@@ -278,6 +285,57 @@ class NewMainViewModel: ObservableObject, Subscriber {
                 return
             }
             self.currentFees = fees
+        }
+    }
+    /// The version live in the App Store for a storefront (two-letter country code), or nil if the app isn't listed there.
+    static func appStoreVersion(country: String, session: URLSession = .shared) async throws -> String? {
+        guard let url = URL(string: "https://itunes.apple.com/lookup?id=\(BrainwalletAppStore.adamIDString)&country=\(country)") else {
+            return nil
+        }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
+        request.timeoutInterval = 10
+        let (data, _) = try await session.data(for: request)
+        return try JSONDecoder().decode(LookupResponse.self, from: data).results.first?.version
+    }
+
+    /// Whether to tell the user about storeVersion: only when it's newer than the installed version, so builds newer than
+    /// the App Store's (TestFlight, Xcode) aren't prompted, and only once per App Store version, not on every launch.
+    static func shouldPromptUpgrade(installed: String, storeVersion: String, lastPrompted: String?) -> Bool {
+        return isVersion(installed, olderThan: storeVersion) && lastPrompted != storeVersion
+    }
+
+    /// Compares dot-separated versions number by number, so "3.9.1" < "3.12.0", and missing parts count as 0, so
+    /// "3.12" == "3.12.0" (a plain .numeric string compare treats "3.12" as older).
+    static func isVersion(_ version: String, olderThan other: String) -> Bool {
+        let lhs = version.split(separator: ".").map { Int($0) ?? 0 }
+        let rhs = other.split(separator: ".").map { Int($0) ?? 0 }
+        for index in 0 ..< max(lhs.count, rhs.count) {
+            let left = index < lhs.count ? lhs[index] : 0
+            let right = index < rhs.count ? rhs[index] : 0
+            if left != right { return left < right }
+        }
+        return false
+    }
+
+    private func checkAppVersion() {
+        guard let installed = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String else { return }
+        let country = Locale.current.region?.identifier.lowercased() ?? "us"
+
+        Task { [weak self] in
+            guard let self else { return }
+            // the user's storefront first, then the US one, where the app is always listed
+            var storeVersion = try? await Self.appStoreVersion(country: country)
+            if storeVersion == nil, country != "us" {
+                storeVersion = try? await Self.appStoreVersion(country: "us")
+            }
+            guard let storeVersion,
+                  Self.shouldPromptUpgrade(installed: installed, storeVersion: storeVersion,
+                                           lastPrompted: UserDefaults.lastPromptedAppStoreVersion) else { return }
+
+            await MainActor.run {
+                UserDefaults.lastPromptedAppStoreVersion = storeVersion
+                self.shouldEncourageUpgrade = true
+            }
         }
     }
 

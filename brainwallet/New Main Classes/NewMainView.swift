@@ -582,6 +582,17 @@ struct NewMainView: View {
                           dismissButton: .default(Text(String(localized: "Ok")),
                                                   action: { shouldShowPromptAlert = false }))
                 }
+                .alert(String(localized: "Update available"),
+                       isPresented: $newMainViewModel.shouldEncourageUpgrade) {
+                    Button(String(localized: "Update")) {
+                        if let url = URL(string: BrainwalletAppStore.appLink) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                    Button(String(localized: "Later"), role: .cancel) {}
+                } message: {
+                    Text(String(localized: "A new version of Brainwallet is in the App Store."))
+                }
                 .toast(isPresenting: $shouldCustomToast){
                     AlertToast(type: .regular, title: pasteXMessage)
                 }
