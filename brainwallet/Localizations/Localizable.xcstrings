@@ -7813,7 +7813,134 @@
       }
     },
     "Compact filters leverage multi-cores and high memory usage, Bloom is the legacy mode" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تستفيد المرشحات المضغوطة من معالجات متعددة واستخدام ذاكرة عالي، بينما Bloom هو الوضع القديم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompakte Filter nutzen Multi-Core-Prozessoren und hohen Speicherverbrauch, Bloom ist der ältere Modus"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los filtros compactos aprovechan múltiples núcleos y uso elevado de memoria, Bloom es el modo heredado"
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فیلترهای فشرده از چندهسته‌ای و استفادهٔ بالای حافظه بهره می‌برند، Bloom حالت قدیمی است"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les filtres compacts exploitent les multi-cœurs et utilisent beaucoup de mémoire, Bloom est le mode hérité"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कॉम्पैक्ट फिल्टर मल्टी-कोर और उच्च मेमोरी उपयोग का लाभ उठाते हैं, Bloom विरासत मोड है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter kompak memanfaatkan multi-core dan penggunaan memori tinggi, Bloom adalah mode warisan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I filtri compatti sfruttano più core e un elevato utilizzo di memoria, Bloom è la modalità legacy"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compactフィルタはマルチコアと高いメモリ使用量を活用し、Bloomはレガシーモードです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compact 필터는 멀티코어와 높은 메모리 사용량을 활용하며, Bloom은 레거시 모드입니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compacte filters maken gebruik van meerdere cores en veel geheugen, Bloom is de oudere modus"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compact filters ਮਲਟੀ-ਕੋਰਸ ਅਤੇ ਉੱਚ ਮੈਮੋਰੀ ਵਰਤੋਂ ਦਾ ਲਾਭ ਲੈਂਦੇ ਹਨ, Bloom ਪੁਰਾਣਾ ਮੋਡ ਹੈ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtry zwarte wykorzystują wiele rdzeni i dużo pamięci, Bloom to tryb starszy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtros compactos aproveitam múltiplos núcleos e alto uso de memória, Bloom é o modo legado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Компактные фильтры используют несколько ядер и большой объём памяти, Bloom — это устаревший режим"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompakta filter använder flera kärnor och högt minnesanvändning, Bloom är det gamla läget"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวกรอง Compact ใช้ประโยชน์จากหลายแกนและใช้หน่วยความจำสูง Bloom เป็นโหมดเดิม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compact filtreler çok çekirdekli işlemden ve yüksek bellek kullanımından yararlanır, Bloom eski moddur"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Компактні фільтри використовують багатоядерність та високе споживання пам'яті, Bloom — це застарілий режим"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compact filters 利用多核心和高内存使用率，Bloom 是旧版模式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compact filters 利用多核心和高記憶體使用量，Bloom 是舊版模式"
+          }
+        }
+      }
     },
     "Complete" : {
       "localizations" : {
@@ -13289,7 +13416,134 @@
       }
     },
     "Filter mode:" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وضع المرشح:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtermodus:"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de filtro:"
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالت فیلتر:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode de filtre :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिल्टर मोड:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode filter:"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità filtro:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィルタモード:"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "필터 모드:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtermodus:"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਫਿਲਟਰ ਮੋਡ:"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryb filtrowania:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de filtro:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим фильтрации:"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filterläge:"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหมดตัวกรอง:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtre modu:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим фільтрування:"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "过滤模式："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "篩選模式："
+          }
+        }
+      }
     },
     "Follow the easy steps to send LTC to someone else's wallet. They get it in seconds!" : {
       "comment" : "A description of the process of sending Litecoin to another person's wallet.",
@@ -16172,7 +16426,134 @@
       }
     },
     "If transactions are missing you can run a blockchain sync. This can take ~1 hour." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا كانت المعاملات ناقصة، يمكنك تشغيل مزامنة البلوك تشين. قد يستغرق هذا حوالي ساعة واحدة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falls Transaktionen fehlen, können Sie eine Blockchain-Synchronisierung durchführen. Dies kann etwa 1 Stunde dauern."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si faltan transacciones, puedes ejecutar una sincronización de blockchain. Esto puede tomar ~1 hora."
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اگر تراکنش‌ها گم شده باشند، می‌توانید همگام‌سازی بلاک‌چین را اجرا کنید. این کار حدود ۱ ساعت طول می‌کشد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si des transactions manquent, vous pouvez exécuter une synchronisation de la blockchain. Cela peut prendre environ 1 heure."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यदि लेनदेन गायब हैं तो आप ब्लॉकचेन सिंक चला सकते हैं। इसमें ~1 घंटा लग सकता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika transaksi hilang, Anda dapat menjalankan sinkronisasi blockchain. Ini dapat memakan waktu ~1 jam."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se mancano transazioni, puoi eseguire una sincronizzazione della blockchain. Questa operazione può richiedere circa 1 ora."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トランザクションが見つからない場合は、ブロックチェーン同期を実行できます。約1時間かかる可能性があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "거래가 누락된 경우 블록체인 동기화를 실행할 수 있습니다. 약 1시간이 소요될 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als transacties ontbreken, kun je een blockchain-synchronisatie uitvoeren. Dit kan ongeveer 1 uur duren."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜੇਕਰ ਲੇਣ-ਦੇਣ ਗੁੰਮ ਹਨ ਤਾਂ ਤੁਸੀਂ ਬਲਾਕਚੇਨ ਸਮਕਾਲੀ ਚਲਾ ਸਕਦੇ ਹੋ। ਇਹ ਲਗਭਗ 1 ਘੰਟਾ ਲੈ ਸਕਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli brakuje Ci transakcji, możesz uruchomić synchronizację blockchaina. Może to potrwać około 1 godziny."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se faltarem transações, você pode executar uma sincronização de blockchain. Isso pode levar ~1 hora."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если транзакции отсутствуют, вы можете запустить синхронизацию блокчейна. Это может занять ~1 час."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om transaktioner saknas kan du köra en blockkedjesynkronisering. Det kan ta ~1 timme."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากธุรกรรมหายไป คุณสามารถทำการซิงค์บล็อกเชนได้ ซึ่งอาจใช้เวลาประมาณ 1 ชั่วโมง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşlemler eksikse blockchain senkronizasyonu çalıştırabilirsiniz. Bu yaklaşık 1 saat sürebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо транзакції відсутні, ви можете запустити синхронізацію блокчейну. Це може тривати близько 1 години."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果交易丢失，您可以运行区块链同步。这可能需要约1小时。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果交易記錄遺失，您可以執行區塊鏈同步。這可能需要約 1 小時。"
+          }
+        }
+      }
     },
     "If you saved 12 word seed phrase on your phone or had it on Litewallet, you can restore your Brainwallet here." : {
       "extractionState" : "stale",
@@ -31160,7 +31541,134 @@
       }
     },
     "Syncing: %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ المزامنة: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird synchronisiert: %@"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizando: %@"
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همگام‌سازی: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisation : %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिंक हो रहा है: %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyinkronkan: %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizzazione: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期中: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동기화 중: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchroniseren: %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਮਕਾਲੀ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ: %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronizowanie: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizando: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронизация: %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synkroniserar: %@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังซิงค์: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senkronizasyon: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронізація: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步中：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步中：%@"
+          }
+        }
+      }
     },
     "Syncing..." : {
       "extractionState" : "stale",
