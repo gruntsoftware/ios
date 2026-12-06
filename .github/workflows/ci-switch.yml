@@ -1,0 +1,83 @@
+name: 🔀 Switch CI (Xcode Cloud / CircleCI)
+
+# Run by hand from the Actions tab to move CI between Xcode Cloud and CircleCI
+# (see .github/scripts/ci_switch.py):
+#   circleci     disables every Xcode Cloud workflow and triggers a CircleCI pipeline on the branch,
+#                with the run-unit-tests parameter when "Run unit tests" is ticked
+#   xcode-cloud  enables every Xcode Cloud workflow again
+# Ticked by default, "Dry run" reports what would happen and changes nothing.
+#
+# The Xcode Cloud usage guard (xcode-cloud-usage-guard.yml) still switches to CircleCI on its own
+# near the plan limit. After a switch to CircleCI, it only reports usage until this switches back.
+#
+# Secrets (the same as the usage guard):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY  App Store Connect team API key whose role may edit
+#                                               Xcode Cloud workflows (App Manager or Admin)
+#   CIRCLECI_TOKEN                              CircleCI personal API token that can trigger
+#                                               pipelines on gruntsoftware/ios
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Switch CI to"
+        type: choice
+        options:
+          - circleci
+          - xcode-cloud
+        default: circleci
+      branch:
+        description: "Branch for the CircleCI pipeline (circleci only)"
+        type: string
+        default: develop
+      run_unit_tests:
+        description: "Run the unit tests on CircleCI (circleci only)"
+        type: boolean
+        default: true
+      dry_run:
+        description: "Dry run: report what would happen, change nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# shares the usage guard's group, so the two never change the workflows at the same time
+concurrency:
+  group: xcode-cloud-usage-guard
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyJWT
+        run: pip install "pyjwt[crypto]==2.10.1"
+
+      - name: Switch CI to ${{ inputs.target }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
+          TARGET: ${{ inputs.target }}
+          BRANCH: ${{ inputs.branch }}
+          RUN_UNIT_TESTS: ${{ inputs.run_unit_tests }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          extra=()
+          if [ "$RUN_UNIT_TESTS" = "true" ]; then extra+=(--run-unit-tests); fi
+          if [ "$DRY_RUN" = "true" ]; then extra+=(--dry-run); fi
+          python .github/scripts/ci_switch.py \
+            --app-id 6444157498 \
+            --target "$TARGET" \
+            --branch "$BRANCH" \
+            "${extra[@]}"
