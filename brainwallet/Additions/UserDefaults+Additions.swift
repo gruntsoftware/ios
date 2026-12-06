@@ -18,6 +18,7 @@ private let didSeeTransactionCorruption = "DidSeeTransactionCorruption"
 private let hasLoggedInitialSyncDurationKey = "hasLoggedInitialSyncDurationKey"
 private let foregroundSyncDurationSecondsKey = "foregroundSyncDurationSecondsKey"
 private let pendingNotificationBadgeCountKey = "pendingNotificationBadgeCountKey"
+private let lastPromptedAppStoreVersionKey = "lastPromptedAppStoreVersionKey"
 
 private let trustedNodeKeychain = Keychain(service: "brainwallet.trustednode")
 private let userTrustedNodeIpAddressKey = "userTrustedNodeIpAddress"
@@ -278,6 +279,16 @@ extension UserDefaults {
 	static var hasPromptedShareData: Bool {
 		get { return defaults.bool(forKey: hasPromptedBiometricsKey) }
 		set { defaults.set(newValue, forKey: hasPromptedBiometricsKey) }
+	}
+}
+
+// MARK: - App Store Update Prompt
+
+extension UserDefaults {
+	/// The App Store version the user was last told about, so each new version is announced only once.
+	static var lastPromptedAppStoreVersion: String? {
+		get { return defaults.string(forKey: lastPromptedAppStoreVersionKey) }
+		set { defaults.set(newValue, forKey: lastPromptedAppStoreVersionKey) }
 	}
 }
 
