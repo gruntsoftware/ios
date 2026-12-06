@@ -1,0 +1,67 @@
+name: 🔁 CircleCI unit tests after Xcode Cloud
+
+# When Xcode Cloud's "brainwallet | Run Unit Tests per PR" finishes on a pull request's commit
+# (success, failure or error), this starts the CircleCI unit-test pipeline (.circleci/config.yml,
+# with run-unit-tests=true) on the pull request's branch. CircleCI then reports its own check,
+# "Run Unit Test per PR: Circle CI", on the pull request.
+#
+# Xcode Cloud reports a commit status, not a check run, so this listens for the status event.
+# GitHub runs status-event workflows from the default branch (main) only, so this starts working
+# once the file is on main.
+#
+# Skipped when the commit isn't the head of an open pull request (for example a newer commit was
+# pushed meanwhile; that commit gets its own run). While the Xcode Cloud usage guard or the CI
+# switch has disabled Xcode Cloud, no status arrives and nothing runs: start CircleCI with the
+# CI switch instead.
+#
+# Secrets:
+#   CIRCLECI_TOKEN  CircleCI personal API token that can trigger pipelines on gruntsoftware/ios
+
+on:
+  status:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: circleci-after-xcode-cloud-${{ github.event.sha }}
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    if: >-
+      github.event.context == 'brainwallet | Run Unit Tests per PR' &&
+      github.event.state != 'pending'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Find the pull request for this commit
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          branch=$(gh api "repos/$REPO/commits/$SHA/pulls" \
+            --jq "[.[] | select(.state == \"open\" and .head.sha == \"$SHA\" and .head.repo.full_name == \"$REPO\")][0].head.ref // empty")
+          if [ -z "$branch" ]; then
+            echo "No open pull request has $SHA as its head: nothing to do."
+          fi
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger the CircleCI unit tests
+        if: steps.pr.outputs.branch != ''
+        env:
+          CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
+          XC_STATE: ${{ github.event.state }}
+        run: |
+          body=$(jq -n --arg branch "$BRANCH" '{branch: $branch, parameters: {"run-unit-tests": true}}')
+          resp=$(curl -sS --fail-with-body -X POST \
+            "https://circleci.com/api/v2/project/gh/gruntsoftware/ios/pipeline" \
+            -H "Circle-Token: $CIRCLECI_TOKEN" -H "Content-Type: application/json" \
+            -d "$body")
+          number=$(echo "$resp" | jq -r '.number')
+          echo "Xcode Cloud finished ($XC_STATE): started CircleCI pipeline #$number on $BRANCH"
+          echo "Xcode Cloud unit tests finished (**$XC_STATE**). Started CircleCI pipeline #$number on \`$BRANCH\`: https://app.circleci.com/pipelines/gh/gruntsoftware/ios/$number" >> "$GITHUB_STEP_SUMMARY"
