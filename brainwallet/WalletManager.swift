@@ -402,6 +402,15 @@ class WalletManager: BRWalletListener, BRPeerManagerListener {
 		))
 	}
 
+	// a full sync rewinds core's chain in memory only, so the saved chain still ends at the old tip and a
+	// relaunch would load it and report the sync as complete. with no saved blocks, a relaunch starts from the
+	// same checkpoint the rescan does, then resumes from the blocks core saves as the rescan goes
+	func deleteSavedBlocks() {
+		DispatchQueue.walletQueue.async {
+			sqlite3_exec(self.db, "delete from ZBRMERKLEBLOCKENTITY", nil, nil, nil)
+		}
+	}
+
 	func saveBlocks(_ replace: Bool, _ blocks: [BRBlockRef?]) {
 		DispatchQueue.walletQueue.async {
 			var pk: Int32 = 0

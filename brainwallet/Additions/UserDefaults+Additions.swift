@@ -40,6 +40,7 @@ let userDidPreferDarkModeKey = "UserDidPreferDarkMode"
 let userCurrentLocaleMPApprovedKey = "UserCurrentLocaleMPApproved"
 let userSetPreferredNetworkFeeKey = "UserSetPreferredNetworkFeeKey"
 let userPrefersUsingTrustedNodeKey = "UserPrefersUsingTrustedNodeKey"
+let usingCompactFiltersKey = "UsingCompactFiltersKey"
 
 public extension NSNotification.Name {
     static let walletBalanceChangedNotification = NSNotification.Name("WalletBalanceChanged")
@@ -116,7 +117,18 @@ extension UserDefaults {
     static func wipeGameScoresKeychain() throws {
         try gameScoresKeychain.removeAll()
     }
-
+     
+    static var usingCompactFilters: Bool {
+        get {
+            guard defaults.object(forKey: usingCompactFiltersKey) != nil
+                    else {
+                return true
+            }
+            return defaults.bool(forKey: usingCompactFiltersKey)
+        }
+        set { defaults.set(newValue, forKey: usingCompactFiltersKey) }
+    }
+     
     static var userPrefersUsingTrustedNode: Bool {
         get {
             guard defaults.object(forKey: userPrefersUsingTrustedNodeKey) != nil

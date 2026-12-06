@@ -8,10 +8,17 @@ enum PeerSyncMode: String {
 }
 
 enum PeerFilterMode: String {
-    case compact_filters
-    case multimode_filters
-    case bloom_filters
+    case compact_filters = "Compact"
+    case bloom_filters = "Bloom"
     
+    /// true → .compact_filters, false → .bloom_filters
+    init(isCompact: Bool) {
+        self = isCompact ? .compact_filters : .bloom_filters
+    }
+    
+    var isCompact: Bool {
+        self == .compact_filters
+    }
 }
 
 class BRPeerManager {
@@ -32,8 +39,8 @@ class BRPeerManager {
 		self.listener = listener
 		self.cPointer = cPointer
 		falsePositiveRate = fpRate
-
-		BWPeerManagerSetFilterMode(cPointer, BWFilterModeCompact)
+        
+        applyFilterModePreference()
 
 		BRPeerManagerSetCallbacks(cPointer, Unmanaged.passUnretained(self).toOpaque(),
 		                          { info in // syncStarted
@@ -79,6 +86,7 @@ class BRPeerManager {
 
 	func connect() {
 		applyTrustedNodePreference()
+		applyFilterModePreference()
 		applyApiPeers()
 		BRPeerManagerConnect(cPointer)
 	}
@@ -121,6 +129,12 @@ class BRPeerManager {
 	func setCompactFilterApiPeers(_ apiPeers: [ApiPeer]) -> Int {
 		let peers = apiPeers.compactMap(\.brPeer)
 		return peers.withUnsafeBufferPointer { BWPeerManagerSetCompactFilterApiPeers(cPointer, $0.baseAddress, $0.count) }
+	}
+
+	private func applyFilterModePreference() {
+		BWPeerManagerSetFilterMode(cPointer,
+                                   UserDefaults.usingCompactFilters ?
+                                   BWFilterModeCompact : BWFilterModeBloom)
 	}
 
 	private func applyTrustedNodePreference() {
