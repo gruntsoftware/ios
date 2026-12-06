@@ -18,6 +18,7 @@ private let didSeeTransactionCorruption = "DidSeeTransactionCorruption"
 private let hasLoggedInitialSyncDurationKey = "hasLoggedInitialSyncDurationKey"
 private let foregroundSyncDurationSecondsKey = "foregroundSyncDurationSecondsKey"
 private let pendingNotificationBadgeCountKey = "pendingNotificationBadgeCountKey"
+private let lastPromptedAppStoreVersionKey = "lastPromptedAppStoreVersionKey"
 
 private let trustedNodeKeychain = Keychain(service: "brainwallet.trustednode")
 private let userTrustedNodeIpAddressKey = "userTrustedNodeIpAddress"
@@ -39,6 +40,7 @@ let userDidPreferDarkModeKey = "UserDidPreferDarkMode"
 let userCurrentLocaleMPApprovedKey = "UserCurrentLocaleMPApproved"
 let userSetPreferredNetworkFeeKey = "UserSetPreferredNetworkFeeKey"
 let userPrefersUsingTrustedNodeKey = "UserPrefersUsingTrustedNodeKey"
+let usingCompactFiltersKey = "UsingCompactFiltersKey"
 
 public extension NSNotification.Name {
     static let walletBalanceChangedNotification = NSNotification.Name("WalletBalanceChanged")
@@ -115,7 +117,18 @@ extension UserDefaults {
     static func wipeGameScoresKeychain() throws {
         try gameScoresKeychain.removeAll()
     }
-
+     
+    static var usingCompactFilters: Bool {
+        get {
+            guard defaults.object(forKey: usingCompactFiltersKey) != nil
+                    else {
+                return true
+            }
+            return defaults.bool(forKey: usingCompactFiltersKey)
+        }
+        set { defaults.set(newValue, forKey: usingCompactFiltersKey) }
+    }
+     
     static var userPrefersUsingTrustedNode: Bool {
         get {
             guard defaults.object(forKey: userPrefersUsingTrustedNodeKey) != nil
@@ -278,6 +291,16 @@ extension UserDefaults {
 	static var hasPromptedShareData: Bool {
 		get { return defaults.bool(forKey: hasPromptedBiometricsKey) }
 		set { defaults.set(newValue, forKey: hasPromptedBiometricsKey) }
+	}
+}
+
+// MARK: - App Store Update Prompt
+
+extension UserDefaults {
+	/// The App Store version the user was last told about, so each new version is announced only once.
+	static var lastPromptedAppStoreVersion: String? {
+		get { return defaults.string(forKey: lastPromptedAppStoreVersionKey) }
+		set { defaults.set(newValue, forKey: lastPromptedAppStoreVersionKey) }
 	}
 }
 

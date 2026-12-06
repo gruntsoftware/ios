@@ -3,6 +3,8 @@ import UIKit
 
 private let inputImageKey = "inputImage"
 
+private let qrCodeContext = CIContext(options: [.useSoftwareRenderer: true])
+
 extension UIImage {
     static func qrCode(data: Data, color: CIColor) -> UIImage? {
 		let qrFilter = CIFilter(name: "CIQRCodeGenerator")
@@ -25,8 +27,7 @@ extension UIImage {
 			filter = maskFilter
 		}
 
-		// force software rendering for security (GPU rendering causes image artifacts on iOS 7 and is generally crashy)
-		let context = CIContext(options: [.useSoftwareRenderer: true])
+		let context = qrCodeContext
 		objc_sync_enter(context)
 		defer { objc_sync_exit(context) }
 		guard let outputImage = filter?.outputImage else { assertionFailure("No qr output image"); return nil }

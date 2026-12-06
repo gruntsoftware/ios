@@ -106,9 +106,12 @@ class Transaction : Hashable, Identifiable {
 			let difference = (currentRate.rate - metaData.exchangeRate) / metaData.exchangeRate * 100.0
 			let prefix = difference > 0.0 ? "+" : "-"
 			let firstLine = direction == .sent ? "Exchange rate when sent:" : "Exchange rate when received:"
-			let nf = NumberFormatter()
-			nf.currencySymbol = currentRate.currencySymbol
-			nf.numberStyle = .currency
+			let nf = FormatterCache.number("rate|\(currentRate.currencySymbol)") {
+				let nf = NumberFormatter()
+				nf.currencySymbol = currentRate.currencySymbol
+				nf.numberStyle = .currency
+				return nf
+			}
 			if let rateString = nf.string(from: metaData.exchangeRate as NSNumber) {
 				let secondLine = "\(rateString)/LTC \(prefix)\(String(format: "%.2f", difference))%"
 				exchangeRateInfo = "\(firstLine)\n\(secondLine)"
@@ -137,9 +140,12 @@ class Transaction : Hashable, Identifiable {
 		if let metaData = metaData, let currentRate = rates.filter({ $0.code.lowercased() == metaData.exchangeRateCurrency.lowercased() }).first {
 			let difference = (currentRate.rate - metaData.exchangeRate) / metaData.exchangeRate * 100.0
 			let prefix = difference > 0.0 ? "+" : "-"
-			let nf = NumberFormatter()
-			nf.currencySymbol = currentRate.currencySymbol
-			nf.numberStyle = .currency
+			let nf = FormatterCache.number("rate|\(currentRate.currencySymbol)") {
+				let nf = NumberFormatter()
+				nf.currencySymbol = currentRate.currencySymbol
+				nf.numberStyle = .currency
+				return nf
+			}
 			if let rateString = nf.string(from: metaData.exchangeRate as NSNumber) {
 				// TODO: Decide the usefulness of the rate percentage or a better way to describe it
 				let secondLine = "\(rateString)/LTC \(prefix)\(String(format: "%.2f", difference))%"
@@ -228,18 +234,15 @@ class Transaction : Hashable, Identifiable {
 	}
 
 	var _metaData: TxMetaData?
+    
+	private var metaDataLookedUp = false
+    
 	var metaData: TxMetaData? {
-		if _metaData != nil {
-			return _metaData
-		} else {
-			guard let kvStore = kvStore else { return nil }
-			if let data = TxMetaData(txKey: metaDataKey, store: kvStore) {
-				_metaData = data
-				return _metaData
-			} else {
-				return nil
-			}
-		}
+		if let metaData = _metaData { return metaData }
+		guard !metaDataLookedUp, let kvStore = kvStore else { return nil }
+		metaDataLookedUp = true
+		_metaData = TxMetaData(txKey: metaDataKey, store: kvStore)
+		return _metaData
 	}
 
 	private var balanceAfter: UInt64 {
@@ -274,16 +277,14 @@ class Transaction : Hashable, Identifiable {
 		let now = Date()
 
 		if !now.hasEqualYear(then) {
-			let df = DateFormatter()
-			df.setLocalizedDateFormatFromTemplate("dd/MM/yy")
+			let df = FormatterCache.date(template: "dd/MM/yy")
 			result = (df.string(from: then), false)
 			timeSinceCache = result
 			return result
 		}
 
 		if !now.hasEqualMonth(then) {
-			let df = DateFormatter()
-			df.setLocalizedDateFormatFromTemplate("MMM dd")
+			let df = FormatterCache.date(template: "MMM dd")
 			result = (df.string(from: then), false)
 			timeSinceCache = result
 			return result
@@ -303,8 +304,7 @@ class Transaction : Hashable, Identifiable {
 		} else if difference < secondsInWeek {
 			result = (String(format: "%1$@ d" , "\(difference / secondsInDay)"), false)
 		} else {
-			let df = DateFormatter()
-			df.setLocalizedDateFormatFromTemplate("MMM dd")
+			let df = FormatterCache.date(template: "MMM dd")
 			result = (df.string(from: then), false)
 		}
 		if result.1 == false {
@@ -355,7 +355,9 @@ class Transaction : Hashable, Identifiable {
 		                         feeRate: 0.0,
 		                         deviceId: UserDefaults.standard.deviceID)
 		do {
-			_ = try kvStore?.set(newData)
+			if try kvStore?.set(newData) != nil {
+				_metaData = newData
+			}
 		} catch {
 			debugPrint("::: ERROR could not update metadata: \(error)")
 		}

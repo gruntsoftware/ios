@@ -4,6 +4,7 @@ import SwiftUI
 import UIKit
 import WebKit
 import FirebaseAnalytics
+import BrainwalletiOSPrivateGeneralPurpose
 
 struct WebView: UIViewRepresentable {
 
@@ -22,12 +23,15 @@ struct WebView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> WKWebView {
         let contentController = WKUserContentController()
-        contentController.add(context.coordinator, name: "BitrefillHandler")
+        contentController.add(context.coordinator,
+                              name: BitrefillHandler.messageName)
 
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
 
-        let webview = EmbeddedWebView(frame: CGRect.zero, configuration: config, didStartEditing: $didStartEditing)
+        let webview = EmbeddedWebView(frame: CGRect.zero,
+                                      configuration: config,
+                                      didStartEditing: $didStartEditing)
         webview.navigationDelegate = context.coordinator
         var request = URLRequest(url: url)
 
@@ -43,7 +47,8 @@ struct WebView: UIViewRepresentable {
 
         webview.endEditing(true)
         if scrollToSignup {
-            let point = CGPoint(x: 0, y: webview.scrollView.contentSize.height - webview.frame.size.height / 2)
+            let point = CGPoint(x: 0,
+                                y: webview.scrollView.contentSize.height - webview.frame.size.height / 2)
 
             webview.scrollView.setContentOffset(point, animated: true)
             DispatchQueue.main.async {
@@ -61,18 +66,19 @@ struct WebView: UIViewRepresentable {
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             let messageScript = """
             (function() {
-                function handleMessage(event) {
+                if (window.__bwBitrefillBridge) { return; }
+                window.__bwBitrefillBridge = true;
+                window.addEventListener('message', function(event) {
                     try {
+                        var host = new URL(event.origin).hostname;
+                        if (host !== 'bitrefill.com' && !host.endsWith('.bitrefill.com')) { return; }
                         var data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-                        if (data && data.event === 'invoice_created') {
-                            window.webkit.messageHandlers.BitrefillHandler.postMessage(JSON.stringify(data));
-                        }
-                    } catch(e) {
-                        console.log('parse error:', e);
+                        window.webkit.messageHandlers.\(BitrefillHandler.messageName).postMessage(
+                            JSON.stringify({ origin: event.origin, data: data }));
+                    } catch (e) {
+                        console.log('Bitrefill bridge: unreadable message', e);
                     }
-                }
-                window.addEventListener('message', handleMessage);
-                document.addEventListener('message', handleMessage);
+                });
             })();
             """
             webView.evaluateJavaScript(messageScript, completionHandler: nil)
@@ -80,19 +86,15 @@ struct WebView: UIViewRepresentable {
         // MARK: - WKScriptMessageHandler
         func userContentController(_ userContentController: WKUserContentController,
                                    didReceive message: WKScriptMessage) {
-            guard message.name == "BitrefillHandler",
-                  let bodyString = message.body as? String,
-                  let data = bodyString.data(using: .utf8),
-                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let invoiceId = json["invoiceId"] as? String,
-                  let paymentUri = json["paymentUri"] as? String else { return }
-            DispatchQueue.main.async {
-                if (!invoiceId.isEmpty && !paymentUri.isEmpty) {
-                    Analytics
-                        .logEvent("user_shop_invoice_created",
-                                  parameters: nil)
+            guard message.name == BitrefillHandler.messageName,
+                let bodyString = message.body as? String,
+                let payload = bodyString.data(using: .utf8) else { return }
+                let securityOrigin = message.frameInfo.securityOrigin
+                let frameOrigin = "\(securityOrigin.protocol)://\(securityOrigin.host)"
+                let event = BitrefillHandler.shared.shopData(payload, frameOrigin: frameOrigin)
+                if event == .invoiceCreated {
+                    Analytics.logEvent("user_shop_invoice_created", parameters: nil)
                 }
-            }
         }
     }
 }

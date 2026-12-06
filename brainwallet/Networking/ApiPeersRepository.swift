@@ -1,7 +1,6 @@
 import BRCore
 import Foundation
 
-/// A peer from the nodes API (`GET v1/litecoin/nodes`), handed to core's `BRPeerManagerSetApiPeers`.
 struct ApiPeer: Codable, Hashable {
 	/// IPv4 or IPv6 literal, without brackets
 	let host: String
@@ -90,7 +89,6 @@ struct ApiPeer: Codable, Hashable {
 	}
 }
 
-/// Response of `GET v1/litecoin/nodes`, keyed by `"host:port"` (IPv6 hosts in brackets).
 struct LitecoinNodesResponse: Decodable {
 	struct Node: Decodable {
 		let version: String?
@@ -119,15 +117,19 @@ struct LitecoinNodesResponse: Decodable {
 		init(from decoder: Decoder) throws { node = try? Node(from: decoder) }
 	}
 }
-
-/// Fetches the raw nodes API body. Calls back with nil on any network or HTTP error.
+ 
 protocol LitecoinNodesFetching {
 	func fetchNodes(timeout: TimeInterval, completion: @escaping (Data?) -> Void)
 }
 
 struct URLSessionLitecoinNodesFetcher: LitecoinNodesFetching {
+	static let nodesPath = "v1/litecoin/nodes"
+	static let compactFilterNodesPath = "v1/litecoin/compact-filter-nodes"
+	var path: String = Self.nodesPath
+	var url: URL? { URL(string: APIServer.baseUrl + path) }
+
 	func fetchNodes(timeout: TimeInterval, completion: @escaping (Data?) -> Void) {
-		guard let url = URL(string: APIServer.baseUrl + "v1/litecoin/nodes") else { return completion(nil) }
+		guard let url = url else { return completion(nil) }
 		var request = URLRequest(url: url)
 		#if targetEnvironment(simulator)
 			request.assumesHTTP3Capable = false
@@ -142,42 +144,50 @@ struct URLSessionLitecoinNodesFetcher: LitecoinNodesFetching {
 		}.resume()
 	}
 }
-
-/// Current peers from the nodes API, cached for 6 hours. Falls back to the stale cache, then to no peers
-/// (core then uses its hardcoded peers). Concurrent callers share one request.
+ 
 final class ApiPeersRepository {
 	static let shared = ApiPeersRepository()
+	static let compactFilter = ApiPeersRepository(
+		fetcher: URLSessionLitecoinNodesFetcher(path: URLSessionLitecoinNodesFetcher.compactFilterNodesPath),
+		peersKey: compactFilterPeersKey,
+		cachedAtKey: compactFilterCachedAtKey
+	)
 
 	static let cacheTTL: TimeInterval = 6 * 60 * 60
 	static let fetchTimeout: TimeInterval = 8
-	/// after a failed request, don't try again for this long (the API's own max-age), so repeated
-	/// connect() calls while it's down don't each wait for the timeout
 	static let retryDelay: TimeInterval = 5 * 60
 
 	static let peersKey = "api_peers"
 	static let cachedAtKey = "api_peers_cached_at"
+	static let compactFilterPeersKey = "compact_filter_api_peers"
+	static let compactFilterCachedAtKey = "compact_filter_api_peers_cached_at"
 
 	private let defaults: UserDefaults
 	private let fetcher: LitecoinNodesFetching
+	private let peersStorageKey: String
+	private let cachedAtStorageKey: String
 	private let now: () -> Date
 	private let lock = NSLock()
 	private var lastFailure: Date?
 
 	init(defaults: UserDefaults = .standard,
 	     fetcher: LitecoinNodesFetching = URLSessionLitecoinNodesFetcher(),
-	     now: @escaping () -> Date = Date.init) {
+	     now: @escaping () -> Date = Date.init,
+	     peersKey: String = ApiPeersRepository.peersKey,
+	     cachedAtKey: String = ApiPeersRepository.cachedAtKey) {
 		self.defaults = defaults
 		self.fetcher = fetcher
 		self.now = now
+		peersStorageKey = peersKey
+		cachedAtStorageKey = cachedAtKey
 	}
-
-	/// Blocks for up to `fetchTimeout` when the cache is stale. Don't call on the main thread.
+ 
 	func fetchPeers() -> [ApiPeer] {
 		lock.lock()
 		defer { lock.unlock() }
 
 		let cached = readCache()
-		if !cached.isEmpty, let cachedAt = defaults.object(forKey: Self.cachedAtKey) as? Double {
+		if !cached.isEmpty, let cachedAt = defaults.object(forKey: cachedAtStorageKey) as? Double {
 			let age = now().timeIntervalSince1970 - cachedAt
 			if age >= 0, age < Self.cacheTTL { return cached }
 		}
@@ -188,20 +198,19 @@ final class ApiPeersRepository {
 		let fetched = fetchBlocking()
 		guard let fetched = fetched, !fetched.isEmpty else {
 			lastFailure = now()
-			debugPrint("::: ApiPeersRepository: no fresh peers, using \(cached.count) cached")
+			debugPrint("::: ApiPeersRepository(\(peersStorageKey)): no fresh peers, using \(cached.count) cached")
 			return cached
 		}
 
 		lastFailure = nil
 		if let data = try? JSONEncoder().encode(fetched) {
-			defaults.set(data, forKey: Self.peersKey)
-			defaults.set(now().timeIntervalSince1970, forKey: Self.cachedAtKey)
+			defaults.set(data, forKey: peersStorageKey)
+			defaults.set(now().timeIntervalSince1970, forKey: cachedAtStorageKey)
 		}
-		debugPrint("::: ApiPeersRepository: \(fetched.count) peers from the nodes api")
+		debugPrint("::: ApiPeersRepository(\(peersStorageKey)): \(fetched.count) peers from the nodes api")
 		return fetched
 	}
-
-	/// Whatever is cached, without touching the network.
+ 
 	func cachedPeers() -> [ApiPeer] {
 		lock.lock()
 		defer { lock.unlock() }
@@ -220,7 +229,7 @@ final class ApiPeersRepository {
 	}
 
 	private func readCache() -> [ApiPeer] {
-		guard let data = defaults.data(forKey: Self.peersKey) else { return [] }
+		guard let data = defaults.data(forKey: peersStorageKey) else { return [] }
 		return (try? JSONDecoder().decode([ApiPeer].self, from: data)) ?? []
 	}
 
