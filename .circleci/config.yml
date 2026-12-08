@@ -71,7 +71,24 @@ jobs:
               -workspace BrainwalletHybrid.xcworkspace \
               -scheme brainwalletUnitTests \
               -derivedDataPath DerivedData \
-              -scmProvider system
+              -scmProvider system &
+            xcb=$!
+            # it went silent for 20 minutes after checking out every package: report what it's waiting on
+            for minute in $(seq 1 15); do
+              sleep 60
+              kill -0 "$xcb" 2>/dev/null || break
+              echo "--- still resolving after ${minute} min, xcodebuild's processes:"
+              ps -o pid,ppid,etime,%cpu,command -g "$(ps -o pgid= -p "$xcb" | tr -d ' ')" | cut -c1-220
+            done
+            if kill -0 "$xcb" 2>/dev/null; then
+              echo "--- still running after 15 min: sampling xcodebuild, then stopping it"
+              sample "$xcb" 5 -file /tmp/xcodebuild-sample.txt >/dev/null 2>&1 || true
+              grep -E "^ +[0-9]+ " /tmp/xcodebuild-sample.txt | sort -rn | head -40 | cut -c1-200 || true
+              lsof -nP -p "$xcb" -i 2>/dev/null | head -20 || true
+              kill "$xcb"
+              exit 1
+            fi
+            wait "$xcb"
 
       - run:
           name: Write config files (ci_post_clone.sh)
