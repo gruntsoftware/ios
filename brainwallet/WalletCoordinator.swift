@@ -43,6 +43,11 @@ class WalletCoordinator: Subscriber {
 	/// any. nil whenever we're not both syncing and in the foreground.
 	private var activeSyncSegmentStart: Date?
 
+	/// The highest sync progress shown since the sync began, main queue only. A restart mid-sync (a filter mode
+	/// switch, a lost download peer) makes core measure progress from the current height again, which would move
+	/// the bar backwards. Reset when the sync completes and when a rescan starts.
+	private var shownSyncProgress: Double = 0
+
 	init(walletManager: WalletManager, store: Store) {
 		self.walletManager = walletManager
 		self.store = store
@@ -69,7 +74,8 @@ class WalletCoordinator: Subscriber {
 			guard let progress = self.walletManager.peerManager?.syncProgress(fromStartHeight: self.lastBlockHeight),
                     let timestamp = self.walletManager.peerManager?.lastBlockTimestamp else { return }
 			DispatchQueue.main.async {
-				self.store.perform(action: WalletChange.setProgress(progress: progress, timestamp: timestamp))
+				self.shownSyncProgress = max(self.shownSyncProgress, progress)
+				self.store.perform(action: WalletChange.setProgress(progress: self.shownSyncProgress, timestamp: timestamp))
 				self.logSyncDurationIfNeeded(progress: progress)
 			}
 		}
@@ -115,6 +121,7 @@ class WalletCoordinator: Subscriber {
 		}
 		progressTimer?.invalidate()
 		progressTimer = nil
+		shownSyncProgress = 0
 		store.perform(action: WalletChange.setSyncingState(.success))
 		endActivity()
 	}
@@ -400,6 +407,7 @@ class WalletCoordinator: Subscriber {
 			// self.store.perform(action: WalletChange.setIsSyncing(false))
 			// progress is measured from the rewound chain, not the old tip
 			self?.lastBlockHeight = 0
+			self?.shownSyncProgress = 0
 			self?.walletManager.deleteSavedBlocks()
 			DispatchQueue.walletQueue.async {
 				self?.walletManager.peerManager?.rescan()
