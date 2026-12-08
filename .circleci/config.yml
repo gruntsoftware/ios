@@ -124,7 +124,7 @@ jobs:
               -workspace BrainwalletHybrid.xcworkspace \
               -scheme brainwalletUnitTests \
               -testPlan brainwalletUnitTests \
-              -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max,OS=latest' \
+              -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
               -derivedDataPath DerivedData \
               -resultBundlePath test_output/brainwalletUnitTests.xcresult \
               | xcbeautify --report junit --report-path test_output
