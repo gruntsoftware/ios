@@ -54,6 +54,9 @@ jobs:
             git submodule sync
             git submodule update --init --recursive --depth 1 Modules/core
             git submodule update --init Private/general-purpose
+            # The Xcode project's "submodules" target runs `git submodule init && git submodule update` during
+            # the build. Keep that from cloning the game repo mid-build: git skips submodules set to update=none
+            git config submodule.Private/bw-gdlib.update none
 
       - restore_cache:
           name: Restore Swift packages
