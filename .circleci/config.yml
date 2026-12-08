@@ -34,7 +34,7 @@ parameters:
 jobs:
   run-unit-tests:
     macos:
-      xcode: 26.3.1
+      xcode: "27.2" # must be an image CircleCI lists for Apple silicon (circleci.com/docs/guides/execute/using-macos), matches local Xcode 27.2
     resource_class: macos.m4pro.medium
     environment:
       HOMEBREW_NO_AUTO_UPDATE: 1
