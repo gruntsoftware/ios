@@ -9,6 +9,10 @@ import SwiftUI
 import FirebaseAnalytics
 import BrainwalletiOSPrivateGeneralPurpose
 
+
+
+
+
 struct SettingsLitecoinDetailView: View {
     
     @EnvironmentObject
@@ -22,6 +26,9 @@ struct SettingsLitecoinDetailView: View {
 
     @State
     private var userPrefersMainnetVsTrusted: Bool = UserDefaults.userPrefersUsingTrustedNode
+    
+    @State
+    private var usingCompactFilters: Bool = UserDefaults.usingCompactFilters
 
     let fees: Fees
     
@@ -72,10 +79,6 @@ struct SettingsLitecoinDetailView: View {
         }
     }
 
-    /// Re-applies the trusted-node/mainnet preference to the running SPV sync so a toggle
-    /// flip takes effect immediately rather than on next launch. `setFixedPeer` (called from
-    /// `connect()`) disconnects any currently-connected peers before pinning/clearing the
-    /// fixed peer, so this alone is enough to force a clean switch.
     private func reconnectPeerManager() {
         guard let walletManager = viewModel.walletManager else { return }
         DispatchQueue.walletQueue.async {
@@ -83,21 +86,15 @@ struct SettingsLitecoinDetailView: View {
         }
     }
 
-    /// Litoshis (fee-per-kb) for the currently selected Picker tag (0 = economy, 1 = regular, 2 = luxury).
-    /// Fee tier math lives in `NetworkFeeTier` (FeeManager.swift) so it's unit-testable on its own.
     private func feeInLitoshis(forTag tag: Int) -> UInt64 {
         (NetworkFeeTier(rawValue: tag) ?? .regular).litoshis(from: fees)
     }
 
-    /// Converts the selected fee from litoshis to fiat and persists it as the user's
-    /// preferred network fee.
     private func updateFeesPerFiat(litoshis: UInt64) {
         feesPerFiat = NetworkFeeTier.formattedFiatAmount(litoshis: litoshis, rate: rate)
         UserDefaults.userSetPreferredNetworkFee = Int(litoshis)
     }
 
-    /// Finds which of the 3 fee tiers (economy/regular/luxury -> 0/1/2) is numerically
-    /// closest to a previously stored litoshi fee value.
     private func closestFeeIndex(toLitoshis storedFee: Int) -> Int {
         NetworkFeeTier.closest(to: storedFee, in: fees).rawValue
     }
@@ -177,7 +174,7 @@ struct SettingsLitecoinDetailView: View {
                                     .foregroundColor(BrainwalletColor.content)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                 
-                                Text(String(localized: "If transactions are missing you can run a blockchain sync. This can take >3 hours."))
+                                Text(String(localized: "If transactions are missing you can run a blockchain sync. This can take ~1 hour."))
                                     .modifier(BWIPSRegular(size: 14.0, lineLimit: 3))
                                     .foregroundColor(BrainwalletColor.content)
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -206,7 +203,47 @@ struct SettingsLitecoinDetailView: View {
                         .frame(height: 44.0)
                         .buttonStyle(.plain)
                     }
-                    .padding(.top, 4.0)
+                    .padding(.top, 8.0)
+                    
+                    HStack(alignment: .center) {
+                        GeometryReader { geo in
+                            VStack(alignment: .center, spacing: 12.0) {
+                                Text(String(localized: "Filter mode:"))
+                                    .modifier(BWIPSSemiBold(size: 15.0))
+                                    .foregroundColor(BrainwalletColor.content)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                
+                                Text(String(localized: "Compact filters leverage multi-cores and high memory usage, Bloom is the legacy mode"))
+                                    .modifier(BWIPSRegular(size: 14.0, lineLimit: 3))
+                                    .foregroundColor(BrainwalletColor.content)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        }
+                        .frame(height: 90.0)
+                        .padding(.top, 2.0)
+                        
+                        VStack(alignment: .center, spacing: 4.0) {
+                            Text("\(PeerFilterMode(isCompact: usingCompactFilters).rawValue)")
+                                .modifier(BWIPSSemiBold(size: 13.0))
+                                .foregroundColor(BrainwalletColor.content)
+                            
+                            Toggle(isOn: $usingCompactFilters) {
+                                
+                            }
+                            .labelsHidden()
+                            .toggleStyle(.switch)
+                            .fixedSize()
+                            .onChange(of: usingCompactFilters) { _, newValue in
+                                UserDefaults.usingCompactFilters = newValue
+                                Analytics
+                                    .logEvent("did_change_filter_mode",
+                                              parameters: ["is_compact_filter_mode": usingCompactFilters])
+                                reconnectPeerManager()
+                            }
+                        }
+                        .frame(width: syncButtonWidth)
+                    }
+                    .padding(.top, 8.0)
                 }
                 
                 // MARK: - Network fee

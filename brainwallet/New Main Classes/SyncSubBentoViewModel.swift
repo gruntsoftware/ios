@@ -51,6 +51,8 @@ class SyncSubBentoViewModel: ObservableObject, Subscriber {
 
     @Published
     var syncStateMessageColor: Color = BrainwalletColor.content
+    
+    var filterModeLabel = UserDefaults.usingCompactFilters ? "Compact" : "Bloom"
 
     @Published
     var syncState: SyncState = .success {
@@ -60,7 +62,7 @@ class SyncSubBentoViewModel: ObservableObject, Subscriber {
                   syncStateMessage = String(localized: "Connecting...")
                   syncStateMessageColor = BrainwalletColor.warn
                 case .syncing:
-                  syncStateMessage = String(localized: "Syncing...")
+                      syncStateMessage = String(localized: "Syncing: \(filterModeLabel)")
                   syncStateMessageColor = BrainwalletColor.content
                         case .success:
                   syncStateMessage = ""
@@ -133,23 +135,6 @@ class SyncSubBentoViewModel: ObservableObject, Subscriber {
         let types = PromptType.defaultOrder
         if let type = types.first(where: { $0.shouldPrompt(walletManager: walletManager, state: store.state) }) {
             currentPromptType = type
-
-//            switch type {
-//            case .biometrics:
-//
-//            case .shareData:
-//
-//            case .paperKey:
-//                <#code#>
-//            case .noPasscode:
-//                <#code#>
-//            case .upgradePin:
-//                <#code#>
-//            case .recommendRescan:
-//                <#code#>
-//            case .noPrompt:
-//                <#code#>
-//            }
 
             if type == .biometrics {
                 UserDefaults.hasPromptedBiometrics = true

@@ -34,6 +34,7 @@ final class FirebaseAnalyticsEventCatalogTests: XCTestCase {
         AnalyticsEventRecord(eventName: "wallet_manager_error", sourceFile: "New Main Classes/NewMainViewModel.swift"),
         AnalyticsEventRecord(eventName: "wallet_creation_error", sourceFile: "Start Welcome Classes/StartView.swift"),
         AnalyticsEventRecord(eventName: "did_start_resync", sourceFile: "Settings Classes/SettingsLitecoinDetailView.swift"),
+        AnalyticsEventRecord(eventName: "did_change_filter_mode", sourceFile: "Settings Classes/SettingsLitecoinDetailView.swift"),
         AnalyticsEventRecord(eventName: "user_did_tap_buyreceive_sheet", sourceFile: "New Receive Classes/BuyReceiveView.swift"),
         AnalyticsEventRecord(eventName: "did_unlock", sourceFile: "New Lock Screen Classes/LockScreenHostingController.swift"),
         AnalyticsEventRecord(eventName: "user_did_tap_send_sheet", sourceFile: "New Send Classes/Send Views/BentoSendViews/BentoSendModalView.swift"),
@@ -48,10 +49,10 @@ final class FirebaseAnalyticsEventCatalogTests: XCTestCase {
     /// Expected number of *call sites* (tracked separately from the distinct-name count
     /// below in case a future event ends up logged from more than one place). Update
     /// alongside `knownEvents`.
-    private static let expectedCallSiteCount = 16
+    private static let expectedCallSiteCount = 17
 
     /// Expected number of *distinct* Firebase event names sent to Analytics.
-    private static let expectedUniqueEventCount = 16
+    private static let expectedUniqueEventCount = 17
 
     // MARK: - Informational catalog
 

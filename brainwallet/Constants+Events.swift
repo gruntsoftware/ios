@@ -23,6 +23,7 @@ struct BrainwalletSupport {
 struct BrainwalletAppStore {
     static let adamIDString = "6444157498"
     static let reviewLink = "https://apps.apple.com/us/app/brainwallet/id6444157498?action=write-review"
+    static let appLink = "itms-apps://apps.apple.com/app/id6444157498"
 }
 
 struct BrainwalletSocials {
@@ -157,3 +158,11 @@ enum FalsePositiveRates: Double {
 	case semiPrivate = 0.00008
 	case anonymous = 0.0005
 }
+
+// https://itunes.apple.com/lookup?id=6444157498&country=us
+struct LookupResponse: Decodable {
+    struct Result: Decodable { let version: String; let trackViewUrl: String }
+    let results: [Result]
+}
+
+

@@ -1,0 +1,114 @@
+# .circleci/config.yml
+#
+# Run Unit Test per PR: Circle CI
+#
+# CircleCI copy of the Xcode Cloud workflow "Run Unit Tests per PR", so a developer can run
+# the unit tests on CircleCI instead of spending Xcode Cloud compute. It mirrors that workflow:
+#   workspace  BrainwalletHybrid.xcworkspace
+#   scheme     brainwalletUnitTests, test plan brainwalletUnitTests
+#   simulator  iPhone 16 Pro Max, latest iOS of the selected Xcode (Xcode Cloud: iOS 26.3)
+#
+# Secrets (put them in the bw-ios-test context), the same base64 values as in Xcode Cloud:
+#   GOOGLE_SERVICES_PLIST, REMOTE_CONFIG_DEFAULTS, DEBUG_SERVICE_DATA,
+#   BRAINWALLET_IOS_STOREKIT_V1_0_FILE, AF_CONFIG_PLIST (optional: AppsFlyer is off without it)
+#   GH_TOKEN  read access to the private submodule gruntsoftware/ios-private-general-purpose
+#
+# Manual only: it never runs on push or pull request, so a developer can run the unit tests
+# without spending Xcode Cloud compute. Start it from CircleCI:
+#   Project -> Trigger Pipeline -> pick the branch -> Add parameter
+#   (boolean) run-unit-tests = true
+# or from the API:
+#   curl -X POST https://circleci.com/api/v2/project/gh/gruntsoftware/ios/pipeline \
+#     -H "Circle-Token: $CIRCLECI_TOKEN" -H "Content-Type: application/json" \
+#     -d '{"branch":"<branch>","parameters":{"run-unit-tests":true}}'
+# A pipeline started without the parameter (a push, or the Xcode Cloud usage guard) runs
+# no workflow from this file.
+
+version: 2.1
+
+parameters:
+  run-unit-tests:
+    type: boolean
+    default: false
+
+jobs:
+  run-unit-tests:
+    macos:
+      xcode: 26.3.1
+    resource_class: macos.m4pro.medium
+    environment:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    shell: /bin/bash --login -eo pipefail
+    steps:
+      - checkout
+
+      - run:
+          name: Check out submodules
+          command: |
+            # Simulator builds need core and the private library, not bw-gdlib (the game is
+            # device-only: see ci_scripts/ci_pre_xcodebuild.sh).
+            if [ -n "${GH_TOKEN:-}" ]; then
+              git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
+            fi
+            git submodule sync
+            git submodule update --init --recursive --depth 1 Modules/core
+            git submodule update --init Private/general-purpose
+
+      - restore_cache:
+          name: Restore Swift packages
+          keys:
+            - spm-v1-{{ checksum "BrainwalletHybrid.xcworkspace/xcshareddata/swiftpm/Package.resolved" }}
+            - spm-v1-
+
+      - run:
+          name: Write config files and resolve packages (ci_post_clone.sh)
+          command: |
+            # Same script as Xcode Cloud, so the two set up the build the same way.
+            export CI_PRIMARY_REPOSITORY_PATH="$PWD"
+            export CI_DERIVED_DATA_PATH="$PWD/DerivedData"
+            ci_scripts/ci_post_clone.sh
+
+      - save_cache:
+          name: Save Swift packages
+          key: spm-v1-{{ checksum "BrainwalletHybrid.xcworkspace/xcshareddata/swiftpm/Package.resolved" }}
+          paths:
+            - DerivedData/SourcePackages
+
+      - run:
+          name: brainwalletUnitTests - iOS
+          command: |
+            command -v xcbeautify >/dev/null || brew install xcbeautify
+            mkdir -p test_output
+            xcodebuild test \
+              -workspace BrainwalletHybrid.xcworkspace \
+              -scheme brainwalletUnitTests \
+              -testPlan brainwalletUnitTests \
+              -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max,OS=latest' \
+              -derivedDataPath DerivedData \
+              -resultBundlePath test_output/brainwalletUnitTests.xcresult \
+              | xcbeautify --report junit --report-path test_output
+
+      - run:
+          name: Compress result bundle
+          when: always
+          command: |
+            if [ -d test_output/brainwalletUnitTests.xcresult ]; then
+              ditto -c -k --keepParent test_output/brainwalletUnitTests.xcresult test_output/brainwalletUnitTests.xcresult.zip
+            fi
+
+      - store_test_results:
+          path: test_output
+
+      - store_artifacts:
+          path: test_output/brainwalletUnitTests.xcresult.zip
+          destination: brainwalletUnitTests.xcresult.zip
+
+workflows:
+  run-unit-test-per-pr-circle-ci:
+    when: << pipeline.parameters.run-unit-tests >>
+    jobs:
+      - run-unit-tests:
+          name: "Run Unit Test per PR: Circle CI"
+          context:
+            - bw-ios-test

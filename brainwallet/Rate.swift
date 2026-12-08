@@ -19,7 +19,25 @@ struct Rate: Codable, Hashable {
 		}
 	}
 
+	/// The shortest symbol any locale uses for each currency code.
 	static var symbolMap: [String: String] = {
+		let defaults = UserDefaults.standard
+		let osVersion = ProcessInfo.processInfo.operatingSystemVersionString
+		if defaults.string(forKey: symbolMapOSVersionKey) == osVersion,
+		   let saved = defaults.dictionary(forKey: symbolMapKey) as? [String: String],
+		   !saved.isEmpty {
+			return saved
+		}
+		let map = buildSymbolMap()
+		defaults.set(map, forKey: symbolMapKey)
+		defaults.set(osVersion, forKey: symbolMapOSVersionKey)
+		return map
+	}()
+
+	private static let symbolMapKey = "currencySymbolMap"
+	private static let symbolMapOSVersionKey = "currencySymbolMapOSVersion"
+
+	private static func buildSymbolMap() -> [String: String] {
 		var map = [String: String]()
 		for identifier in Locale.availableIdentifiers {
 			let locale = Locale(identifier: identifier)
@@ -34,7 +52,7 @@ struct Rate: Codable, Hashable {
 			}
 		}
 		return map
-	}()
+	}
 
 	var locale: Locale {
 		let components: [String: String] = [NSLocale.Key.currencyCode.rawValue: code]

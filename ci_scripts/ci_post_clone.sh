@@ -6,6 +6,15 @@
 # Exit on error
 set -e
 
+# Stop the scheduled weekly build when develop has nothing new since the last successful
+# build (see skip_if_unchanged.py). Exit code 3 means "unchanged"; any other outcome builds.
+skip_status=0
+python3 -I "$CI_PRIMARY_REPOSITORY_PATH/ci_scripts/skip_if_unchanged.py" || skip_status=$?
+if [ "$skip_status" -eq 3 ]; then
+  echo "🛑 Weekly build stopped: no new commits since the last build. Set FORCE_BUILD=1 or start a manual build to build anyway."
+  exit 1
+fi
+
 RESOURCES_DIR="$CI_PRIMARY_REPOSITORY_PATH/brainwallet/PreLaunchResources"
 
 # Write the files to the correct location.
@@ -42,18 +51,30 @@ if [ ! -s "$RESOURCES_DIR/Brainwallet-StoreKit-v1.storekit" ] || ! python3 -m js
 fi
 
 # AppsFlyer dev key lives in the private framework's gitignored AFConfig.plist.
-# The submodule's script writes it from AF_DEV_KEY (a secret in Xcode Cloud's
-# environment variable settings); without the key it writes a placeholder and
-# AppsFlyer stays off.
-AF_CONFIG_SCRIPT="$CI_PRIMARY_REPOSITORY_PATH/Private/general-purpose/scripts/write-af-config.sh"
-if [ ! -x "$AF_CONFIG_SCRIPT" ]; then
-  echo "❌ ERROR: $AF_CONFIG_SCRIPT not found -- is the Private/general-purpose submodule checked out at v1.4.0 or later?"
-  exit 1
+# Preferred: AF_CONFIG_PLIST, the whole plist base64-encoded (a secret in Xcode
+# Cloud's environment variable settings), decoded straight into the submodule.
+# Fallback: the submodule's script writes it from a raw AF_DEV_KEY; with neither
+# set it writes a placeholder and AppsFlyer stays off.
+AF_CONFIG_TARGET="$CI_PRIMARY_REPOSITORY_PATH/Private/general-purpose/BrainwalletiOSPrivateGeneralPurpose/AppsFlyer/AFConfig.plist"
+if [ -n "$AF_CONFIG_PLIST" ]; then
+  echo "$AF_CONFIG_PLIST" | base64 --decode > "$AF_CONFIG_TARGET"
+  check_plist "AF_CONFIG_PLIST -> AFConfig.plist" "$AF_CONFIG_TARGET"
+  if grep -q REPLACE_WITH_APPSFLYER_DEV_KEY "$AF_CONFIG_TARGET"; then
+    echo "❌ ERROR: AF_CONFIG_PLIST still holds the placeholder dev key -- check its value in Xcode Cloud's environment variables (App Store Connect)"
+    exit 1
+  fi
+  echo "✅ AFConfig.plist written from AF_CONFIG_PLIST"
+else
+  AF_CONFIG_SCRIPT="$CI_PRIMARY_REPOSITORY_PATH/Private/general-purpose/scripts/write-af-config.sh"
+  if [ ! -x "$AF_CONFIG_SCRIPT" ]; then
+    echo "❌ ERROR: $AF_CONFIG_SCRIPT not found -- is the Private/general-purpose submodule checked out at v1.4.0 or later?"
+    exit 1
+  fi
+  if [ -z "$AF_DEV_KEY" ]; then
+    echo "⚠️ WARNING: neither AF_CONFIG_PLIST nor AF_DEV_KEY is set -- AppsFlyer will be disabled in this build"
+  fi
+  AF_DEV_KEY="$AF_DEV_KEY" "$AF_CONFIG_SCRIPT"
 fi
-if [ -z "$AF_DEV_KEY" ]; then
-  echo "⚠️ WARNING: AF_DEV_KEY is not set -- AppsFlyer will be disabled in this build"
-fi
-AF_DEV_KEY="$AF_DEV_KEY" "$AF_CONFIG_SCRIPT"
 
 echo "✅ GoogleService-Info.plist written"
 echo "🕹️ Remote Config written"

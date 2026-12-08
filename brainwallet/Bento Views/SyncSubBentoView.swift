@@ -51,7 +51,7 @@ struct SyncSubBentoView: View {
                                     .padding(.leading, 12)
 
                                 Text(viewModel.syncStateMessage)
-                                    .modifier(BWIPSSemiBold(size: 11.0))
+                                    .modifier(BWIPSRegular(size: 11.0))
                                     .frame(alignment: .trailing)
                                     .foregroundColor(.white)
                             }

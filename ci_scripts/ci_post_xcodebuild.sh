@@ -9,7 +9,7 @@ set -e
 
 # --- TestFlight "What to Test" -----------------------------------------------------------
 # Xcode Cloud uses TestFlight/WhatToTest.<locale>.txt (next to ci_scripts) as the build's
-# "What to Test" when the TestFlight post-actions run. TestFlight Build runs once a day, so a
+# "What to Test" when the TestFlight post-actions run. TestFlight Build runs once a week (Mondays), so a
 # build can hold several merged PRs: what_to_test.py lists each PR merged since the previous
 # scheduled build (title plus a one- or two-sentence summary from its merge commit), capped
 # at 3,000 characters, and adds the build number and commit so QA can tell builds apart.
