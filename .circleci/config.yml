@@ -48,7 +48,8 @@ jobs:
             # Simulator builds need core and the private library, not bw-gdlib (the game is
             # device-only: see ci_scripts/ci_pre_xcodebuild.sh).
             if [ -n "${GH_TOKEN:-}" ]; then
-              git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
+              # only the org's private repos: public package downloads go without credentials
+              git config --global url."https://x-access-token:${GH_TOKEN}@github.com/gruntsoftware/".insteadOf "https://github.com/gruntsoftware/"
             fi
             git submodule sync
             git submodule update --init --recursive --depth 1 Modules/core
@@ -61,12 +62,22 @@ jobs:
             - spm-v1-
 
       - run:
-          name: Write config files and resolve packages (ci_post_clone.sh)
-          # resolving prints nothing until it finishes (the script pipes it through tail), and with an
-          # empty package cache it clones firebase-ios-sdk and the rest, which takes over 10 minutes
-          no_output_timeout: 30m
+          name: Resolve Swift packages
+          # with an empty package cache this clones firebase-ios-sdk and the rest. Its output is shown here
+          # (ci_post_clone.sh hides it), and the system git is used, which follows the git config above
+          no_output_timeout: 20m
           command: |
-            # Same script as Xcode Cloud, so the two set up the build the same way.
+            xcodebuild -resolvePackageDependencies \
+              -workspace BrainwalletHybrid.xcworkspace \
+              -scheme brainwalletUnitTests \
+              -derivedDataPath DerivedData \
+              -scmProvider system
+
+      - run:
+          name: Write config files (ci_post_clone.sh)
+          command: |
+            # Same script as Xcode Cloud, so the two set up the build the same way. Packages were resolved above
+            export SKIP_PACKAGE_RESOLVE=1
             export CI_PRIMARY_REPOSITORY_PATH="$PWD"
             export CI_DERIVED_DATA_PATH="$PWD/DerivedData"
             ci_scripts/ci_post_clone.sh

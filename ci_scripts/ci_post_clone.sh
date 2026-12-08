@@ -81,12 +81,17 @@ echo "🕹️ Remote Config written"
 echo "💽 Service Data written"
 echo "🛍️ StoreKit config written"
 
-echo "Pre-resolving Swift Package dependencies..."
-xcodebuild \
-  -resolvePackageDependencies \
-  -workspace "$CI_PRIMARY_REPOSITORY_PATH/BrainwalletHybrid.xcworkspace" \
-  -scheme brainwalletUITests \
-  -derivedDataPath "$CI_DERIVED_DATA_PATH" \
-  2>&1 | tail -20
+# CircleCI resolves the packages in its own step, with the output shown, and sets SKIP_PACKAGE_RESOLVE
+if [ "${SKIP_PACKAGE_RESOLVE:-}" = "1" ]; then
+  echo "ℹ️ SKIP_PACKAGE_RESOLVE=1 -- packages were resolved before this script"
+else
+  echo "Pre-resolving Swift Package dependencies..."
+  xcodebuild \
+    -resolvePackageDependencies \
+    -workspace "$CI_PRIMARY_REPOSITORY_PATH/BrainwalletHybrid.xcworkspace" \
+    -scheme brainwalletUITests \
+    -derivedDataPath "$CI_DERIVED_DATA_PATH" \
+    2>&1 | tail -20
 
-echo "✅ Package resolution complete"
+  echo "✅ Package resolution complete"
+fi
