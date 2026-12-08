@@ -1,6 +1,6 @@
 # Brainwallet iOS v3.12.0
 
-Release candidate, cut from `develop` at `91ff0cf` on `release/v3.12.0` (PR #269). The project's build number is 2602393; the App Store build will be filled in once it's chosen.
+Released from `main` at `9817296`, merged from `release/v3.12.0` (PR #269), cut from `develop` at `91ff0cf`. Tag: `v3.12.0`. The project's build number is 2602393; the App Store build will be filled in once it's chosen.
 
 ## Highlights
 
@@ -70,4 +70,4 @@ Uploaded to App Store Connect for en-US and 22 other locales.
 ## Comparison basis
 Changes are listed against `v3.11.1` (`04810c9`), the last App Store release. For what changed from v3.11.0 to v3.11.1, see the v3.11.1 notes in the README.
 
-Full changelog: https://github.com/gruntsoftware/ios/compare/v3.11.1...release/v3.12.0
+Full changelog: https://github.com/gruntsoftware/ios/compare/v3.11.1...v3.12.0
