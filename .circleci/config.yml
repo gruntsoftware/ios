@@ -34,8 +34,7 @@ parameters:
 jobs:
   run-unit-tests:
     macos:
-      xcode: "27.2" # must be an image CircleCI lists for Apple silicon (circleci.com/docs/guides/execute/using-macos), matches local Xcode 27.2
-    resource_class: macos.m4pro.medium
+      xcode: 27.1.0 # as in the project that runs on this plan, with no resource_class so CircleCI picks the plan's default
     environment:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
