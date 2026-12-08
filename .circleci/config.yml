@@ -67,6 +67,14 @@ jobs:
           # (ci_post_clone.sh hides it), and the system git is used, which follows the git config above
           no_output_timeout: 20m
           command: |
+            # SwiftPM looks up credentials in the keychain before downloading binary frameworks
+            # (Firebase, abseil, gRPC, AppsFlyer). A locked keychain on a headless Mac can block that
+            # lookup forever, so use an unlocked throwaway keychain with an empty password and no items
+            security create-keychain -p "" ci-build.keychain
+            security set-keychain-settings ci-build.keychain
+            security unlock-keychain -p "" ci-build.keychain
+            security default-keychain -s ci-build.keychain
+            security list-keychains -d user -s ci-build.keychain
             xcodebuild -resolvePackageDependencies \
               -workspace BrainwalletHybrid.xcworkspace \
               -scheme brainwalletUnitTests \
@@ -79,12 +87,13 @@ jobs:
               kill -0 "$xcb" 2>/dev/null || break
               echo "--- still resolving after ${minute} min, xcodebuild's processes:"
               ps -o pid,ppid,etime,%cpu,command -g "$(ps -o pgid= -p "$xcb" | tr -d ' ')" | cut -c1-220
+              echo "    binary artifacts so far:"; ls DerivedData/SourcePackages/artifacts 2>/dev/null | tr '\n' ' '; echo
+              echo "    xcodebuild sockets:"; lsof -a -nP -p "$xcb" -i 2>/dev/null | tail -n +2 | cut -c1-160
             done
             if kill -0 "$xcb" 2>/dev/null; then
               echo "--- still running after 15 min: sampling xcodebuild, then stopping it"
               sample "$xcb" 5 -file /tmp/xcodebuild-sample.txt >/dev/null 2>&1 || true
-              grep -E "^ +[0-9]+ " /tmp/xcodebuild-sample.txt | sort -rn | head -40 | cut -c1-200 || true
-              lsof -nP -p "$xcb" -i 2>/dev/null | head -20 || true
+              sed -n '/main-thread/,/^ *[0-9]* Thread_/p' /tmp/xcodebuild-sample.txt | head -60 | cut -c1-200 || true
               kill "$xcb"
               exit 1
             fi
