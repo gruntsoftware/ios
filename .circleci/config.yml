@@ -120,11 +120,26 @@ jobs:
           command: |
             command -v xcbeautify >/dev/null || brew install xcbeautify
             mkdir -p test_output
+            # Pick the simulator from what the image has: the newest iOS runtime with an iPhone, preferring a
+            # Pro Max. A fixed name breaks when CircleCI updates the image (OS:latest may only have new models)
+            SIM_ID=$(xcrun simctl list devices available -j | python3 -c '
+            import json, re, sys
+            devices = json.load(sys.stdin)["devices"]
+            def version(runtime):
+                return [int(n) for n in re.search(r"SimRuntime\.iOS-([0-9]+(?:-[0-9]+)*)", runtime).group(1).split("-")]
+            runtimes = sorted((r for r in devices if re.search(r"SimRuntime\.iOS-[0-9]", r)), key=version, reverse=True)
+            phones = [(d, r) for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")]
+            pick = next(((d, r) for d, r in phones if "Pro Max" in d["name"]), phones[0] if phones else None)
+            if pick:
+                print(pick[0]["udid"])
+                sys.stderr.write("Testing on %s (%s)\n" % (pick[0]["name"], pick[1].rsplit(".", 1)[-1]))
+            ')
+            [ -n "$SIM_ID" ] || { echo "No iPhone simulator on this image"; exit 1; }
             xcodebuild test \
               -workspace BrainwalletHybrid.xcworkspace \
               -scheme brainwalletUnitTests \
               -testPlan brainwalletUnitTests \
-              -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
+              -destination "platform=iOS Simulator,id=$SIM_ID" \
               -derivedDataPath DerivedData \
               -resultBundlePath test_output/brainwalletUnitTests.xcresult \
               | xcbeautify --report junit --report-path test_output
