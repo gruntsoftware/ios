@@ -28,6 +28,11 @@ class BRPeerManager {
 	var falsePositiveRate: Double
     var syncMode: PeerSyncMode = .random_mainnet
 
+	// the fixed peer last given to core, nil before the first connect(). BRPeerManagerSetFixedPeer() disconnects every
+	// peer, so connect() only calls it when this changes: a disconnect while the last connect's peers are still opening
+	// their sockets could block the wallet queue, and it restarts a running sync for nothing
+	private var appliedFixedPeer: (address: Int, port: Int)?
+
 	init?(wallet: BRWallet,
 	      earliestKeyTime: TimeInterval,
 	      blocks: [BRBlockRef?], peers: [BRPeer],
@@ -142,13 +147,19 @@ class BRPeerManager {
 		      let ipAddress = UserDefaults.userTrustedNodeIpAddress,
 		      let packedAddress = BRPeerManager.packedIPv4Address(ipAddress)
 		else {
-			setFixedPeer(address: 0, port: 0)
+			setFixedPeerIfChanged(address: 0, port: 0)
             syncMode = .random_mainnet
 			return
 		}
         syncMode = .trusted
 		let port = UserDefaults.userTrustedNodePort.flatMap(Int.init) ?? C.standardPort
-		setFixedPeer(address: packedAddress, port: port)
+		setFixedPeerIfChanged(address: packedAddress, port: port)
+	}
+
+	private func setFixedPeerIfChanged(address: Int, port: Int) {
+		if let applied = appliedFixedPeer, applied == (address, port) { return }
+		setFixedPeer(address: address, port: port)
+		appliedFixedPeer = (address, port)
 	}
 
 	// packs a dotted-quad IPv4 string into the network-byte-order integer setFixedPeer expects
