@@ -93,6 +93,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Used to scan barcodes and QR Codes for LTC Addresses</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Brainwallet never uses the microphone. If a partner web page asks for it, you can tap Don’t Allow.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Used to Unlock app &amp; Authorize payments</string>
 	<key>NSLocationAlwaysUsageDescription</key>
