@@ -2,20 +2,18 @@ import BRCore
 import UIKit
 import SwiftUI
 
-
-class Transaction : Hashable, Identifiable {
+/// Transaction
+/// A snapshot of a wallet transaction.
+struct Transaction : Hashable, Identifiable {
 	// MARK: - Public
-
-	private let opsAddressSet: Set<String> = Partner.walletOpsSet()
 
 	init?(_ tx: BRTxRef, walletManager: WalletManager, kvStore: BRReplicatedKVStore?, rate: Rate?) {
 
 		guard let wallet = walletManager.wallet,
               let peerManager = walletManager.peerManager else { return nil }
 
-		self.tx = tx
-		self.wallet = wallet
-		self.kvStore = kvStore
+		let opsAddressSet: Set<String> = Partner.walletOpsSet()
+		self.hasKvStore = kvStore != nil
 		let fee = wallet.feeForTx(tx) ?? UInt64(0)
 
 		var outputAddresses = Set<String>()
@@ -63,11 +61,15 @@ class Transaction : Hashable, Identifiable {
 		status = makeStatus(tx, wallet: wallet, peerManager: peerManager, confirms: confirms, direction: direction)
 
 		hash = tx.pointee.txHash.description
-		metaDataKey = tx.pointee.txHash.txKey
 
-		if let rate = rate, confirms < 6, direction == .received {
-			attemptCreateMetaData(tx: tx, rate: rate)
+		toAddress = Transaction.makeToAddress(tx, wallet: wallet, opsAddressSet: opsAddressSet, direction: direction)
+		balanceAfter = wallet.balanceAfterTx(tx)
+
+		var metaData = kvStore.flatMap { TxMetaData(txKey: tx.pointee.txHash.txKey, store: $0) }
+		if metaData == nil, let kvStore = kvStore, let rate = rate, confirms < 6, direction == .received {
+			metaData = Transaction.createMetaData(tx: tx, rate: rate, kvStore: kvStore)
 		}
+		self.metaData = metaData
 	}
 
 	func amountDescription(isLTCValueShown: Bool, rate: Rate, maxDigits: Int) -> String {
@@ -161,29 +163,29 @@ class Transaction : Hashable, Identifiable {
 	let isValid: Bool
 	let blockHeight: String
     let id = UUID()
+	let toAddress: String?
+	let hasKvStore: Bool
+	let metaData: TxMetaData?
 	private let confirms: Int
-	private let metaDataKey: String
 
 	// MARK: - Private
 
-	private let tx: BRTxRef
-	private let wallet: BRWallet
 	private let satoshis: UInt64
-	private var kvStore: BRReplicatedKVStore?
+	private let balanceAfter: UInt64
 
-	lazy var toAddress: String? = {
+	private static func makeToAddress(_ tx: BRTxRef, wallet: BRWallet, opsAddressSet: Set<String>, direction: TransactionDirection) -> String {
 		var outputAddresses = Set<String>()
 		for (_, output) in tx.outputs.enumerated() {
 			outputAddresses.insert(output.updatedSwiftAddress)
 		}
 		let usedOpsAddress = outputAddresses.intersection(opsAddressSet).first
-		let nonOpsAddressesSet = self.tx.outputs.filter { $0.updatedSwiftAddress != usedOpsAddress }
+		let nonOpsAddressesSet = tx.outputs.filter { $0.updatedSwiftAddress != usedOpsAddress }
 
-		switch self.direction {
+		switch direction {
 		case .sent:
 
 			let toAddressOutput = nonOpsAddressesSet.filter { output in
-				!self.wallet.containsAddress(output.updatedSwiftAddress)
+				!wallet.containsAddress(output.updatedSwiftAddress)
 			}.first
 
 			guard let toAddress = toAddressOutput?.updatedSwiftAddress else {
@@ -194,7 +196,7 @@ class Transaction : Hashable, Identifiable {
 		case .received:
 
 			let toAddressOutput = nonOpsAddressesSet.filter { output in
-				self.wallet.containsAddress(output.updatedSwiftAddress)
+				wallet.containsAddress(output.updatedSwiftAddress)
 			}.first
 
 			guard let fromAddress = toAddressOutput?.updatedSwiftAddress else {
@@ -203,14 +205,14 @@ class Transaction : Hashable, Identifiable {
 			return fromAddress
 
 		case .moved:
-			guard let output = self.tx.outputs.filter({ output in
-				self.wallet.containsAddress(output.updatedSwiftAddress)
+			guard let output = tx.outputs.filter({ output in
+				wallet.containsAddress(output.updatedSwiftAddress)
 			}).first else {
 				return "---ERROR---"
 			}
 			return output.updatedSwiftAddress
 		}
-	}()
+	}
 
 	var exchangeRate: Double? {
 		return metaData?.exchangeRate
@@ -227,66 +229,37 @@ class Transaction : Hashable, Identifiable {
         return Int(satoshis)
     }
 
-	var hasKvStore: Bool {
-		return kvStore != nil
-	}
-
-	var _metaData: TxMetaData?
-    
-	private var metaDataLookedUp = false
-    
-	var metaData: TxMetaData? {
-		if let metaData = _metaData { return metaData }
-		guard !metaDataLookedUp, let kvStore = kvStore else { return nil }
-		metaDataLookedUp = true
-		_metaData = TxMetaData(txKey: metaDataKey, store: kvStore)
-		return _metaData
-	}
-
-	private var balanceAfter: UInt64 {
-		return wallet.balanceAfterTx(tx)
-	}
-
-	private lazy var startingBalance: UInt64 = {
-		switch self.direction {
+	private var startingBalance: UInt64 {
+		switch direction {
 		case .received:
 			return
-				self.balanceAfter.subtractingReportingOverflow(self.satoshis).0.subtractingReportingOverflow(self.fee).0
+				balanceAfter.subtractingReportingOverflow(satoshis).0.subtractingReportingOverflow(fee).0
 		case .sent:
-			return self.balanceAfter.addingReportingOverflow(self.satoshis).0.addingReportingOverflow(self.fee).0
+			return balanceAfter.addingReportingOverflow(satoshis).0.addingReportingOverflow(fee).0
 		case .moved:
-			return self.balanceAfter.addingReportingOverflow(self.fee).0
+			return balanceAfter.addingReportingOverflow(fee).0
 		}
-	}()
+	}
 
 	var timeSince: (String, Bool) {
-		if let cached = timeSinceCache {
-			return cached
-		}
-
-		let result: (String, Bool)
 		guard timestamp > 0
 		else {
-			result = ("just now" , false)
-			timeSinceCache = result
-			return result
+			return ("just now" , false)
 		}
 		let then = Date(timeIntervalSince1970: TimeInterval(timestamp))
 		let now = Date()
 
 		if !now.hasEqualYear(then) {
 			let df = FormatterCache.date(template: "dd/MM/yy")
-			result = (df.string(from: then), false)
-			timeSinceCache = result
-			return result
+			return (df.string(from: then), false)
 		}
 
 		if !now.hasEqualMonth(then) {
 			let df = FormatterCache.date(template: "MMM dd")
-			result = (df.string(from: then), false)
-			timeSinceCache = result
-			return result
+			return (df.string(from: then), false)
 		}
+
+		let result: (String, Bool)
 
 		let difference = Int(Date().timeIntervalSince1970) - timestamp
 		let secondsInMinute = 60
@@ -305,13 +278,8 @@ class Transaction : Hashable, Identifiable {
 			let df = FormatterCache.date(template: "MMM dd")
 			result = (df.string(from: then), false)
 		}
-		if result.1 == false {
-			timeSinceCache = result
-		}
 		return result
 	}
-
-	private var timeSinceCache: (String, Bool)?
 
 	var longTimestamp: String {
 		guard timestamp > 0 else { return isValid ? "just now"  : "" }
@@ -323,10 +291,6 @@ class Transaction : Hashable, Identifiable {
 		guard timestamp > 0 else { return isValid ? "just now"  : "" }
 		let date = Date(timeIntervalSince1970: Double(timestamp))
 		return Transaction.shortDateFormatter.string(from: date)
-	}
-
-	var rawTransaction: BRTransaction {
-		return tx.pointee
 	}
 
 	var isPending: Bool {
@@ -345,19 +309,18 @@ class Transaction : Hashable, Identifiable {
 		return df
 	}()
 
-	private func attemptCreateMetaData(tx: BRTxRef, rate: Rate) {
-		guard metaData == nil else { return }
+	private static func createMetaData(tx: BRTxRef, rate: Rate, kvStore: BRReplicatedKVStore) -> TxMetaData? {
 		let newData = TxMetaData(transaction: tx.pointee,
 		                         exchangeRate: rate.rate,
 		                         exchangeRateCurrency: rate.code,
 		                         feeRate: 0.0,
 		                         deviceId: UserDefaults.standard.deviceID)
 		do {
-			if try kvStore?.set(newData) != nil {
-				_metaData = newData
-			}
+			_ = try kvStore.set(newData)
+			return newData
 		} catch {
 			debugPrint("::: ERROR could not update metadata: \(error)")
+			return nil
 		}
 	}
 
