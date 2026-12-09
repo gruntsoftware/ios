@@ -7,10 +7,7 @@ import SwiftUI
 struct Transaction : Hashable, Identifiable {
 	// MARK: - Public
 
-	init?(_ tx: BRTxRef, walletManager: WalletManager, kvStore: BRReplicatedKVStore?, rate: Rate?) {
-
-		guard let wallet = walletManager.wallet,
-              let peerManager = walletManager.peerManager else { return nil }
+	init(_ tx: BRTxRef, wallet: BRWallet, peerManager: BRPeerManager, kvStore: BRReplicatedKVStore?, rate: Rate?) {
 
 		let opsAddressSet: Set<String> = Partner.walletOpsSet()
 		self.hasKvStore = kvStore != nil
