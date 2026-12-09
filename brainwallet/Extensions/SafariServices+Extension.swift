@@ -28,11 +28,14 @@ struct WebView: UIViewRepresentable {
 
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
+        // MoonPay's widget needs inline media for its camera steps
+        config.allowsInlineMediaPlayback = true
 
         let webview = EmbeddedWebView(frame: CGRect.zero,
                                       configuration: config,
                                       didStartEditing: $didStartEditing)
         webview.navigationDelegate = context.coordinator
+        webview.uiDelegate = context.coordinator
         var request = URLRequest(url: url)
 
         #if targetEnvironment(simulator)
@@ -59,7 +62,19 @@ struct WebView: UIViewRepresentable {
 
 
     // MARK: - Coordinator
-    class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
+    class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler, WKUIDelegate {
+
+        // MARK: - WKUIDelegate
+        // Brainwallet never uses the microphone, so no page gets it: refuse microphone requests
+        // (alone or with the camera) here, before iOS is asked. A camera-only request goes ahead
+        // as normal, for MoonPay's document and selfie steps.
+        func webView(_ webView: WKWebView,
+                     requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                     initiatedByFrame frame: WKFrameInfo,
+                     type: WKMediaCaptureType,
+                     decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+            decisionHandler(type == .camera ? .prompt : .deny)
+        }
 
 
         // MARK: - WKNavigationDelegate
