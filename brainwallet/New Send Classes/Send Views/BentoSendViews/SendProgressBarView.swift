@@ -120,9 +120,6 @@ struct SendProgressBarView: View {
              .onAppear {
                  backgroundColor = userPrefersDarkTheme ? BentoColor.tutorialGreen2 : BentoColor.purple4
              }
-             .onChange(of: stepIndex) { oldValue, newValue in
-                 debugPrint("::: stepIndex \(stepIndex)")
-             }
         }
     }
 }
