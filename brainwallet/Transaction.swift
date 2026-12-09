@@ -2,8 +2,6 @@ import BRCore
 import UIKit
 import SwiftUI
 
-// Ideally this would be a struct, but it needs to be a class to allow
-// for lazy variables
 
 class Transaction : Hashable, Identifiable {
 	// MARK: - Public
@@ -316,13 +314,13 @@ class Transaction : Hashable, Identifiable {
 	private var timeSinceCache: (String, Bool)?
 
 	var longTimestamp: String {
-		guard timestamp > 0 else { return wallet.transactionIsValid(tx) ? "just now"  : "" }
+		guard timestamp > 0 else { return isValid ? "just now"  : "" }
 		let date = Date(timeIntervalSince1970: Double(timestamp))
 		return Transaction.longDateFormatter.string(from: date)
 	}
 
 	var shortTimestamp: String {
-		guard timestamp > 0 else { return wallet.transactionIsValid(tx) ? "just now"  : "" }
+		guard timestamp > 0 else { return isValid ? "just now"  : "" }
 		let date = Date(timeIntervalSince1970: Double(timestamp))
 		return Transaction.shortDateFormatter.string(from: date)
 	}

@@ -69,7 +69,7 @@ struct TransactionHistoryBentoView: View {
                         ZStack {
                             ScrollView(.vertical) {
                                 LazyVStack {
-                                    ForEach($filteredTransactions, id: \.self) { transaction in
+                                    ForEach(filteredTransactions, id: \.self) { transaction in
 
                                         TransactionRowView(userPrefersDarkTheme:$userPrefersDarkTheme,
                                                                transaction: transaction,
