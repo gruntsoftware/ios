@@ -6,10 +6,10 @@
 //  Copyright © 2025 Grunt Software, LTD. All rights reserved.
 //
 
-import SwiftUI
-import FirebaseAnalytics
 import AlertToast
 import BrainwalletiOSPrivateGeneralPurpose
+import FirebaseAnalytics
+import SwiftUI
 
 struct NewMainView: View {
 
@@ -95,7 +95,7 @@ struct NewMainView: View {
 
     private let bottomTabIconSize: CGFloat = 19.0
 
-    private let bottomTabIconWeight: Font.Weight = .bold
+    private let bottomTabIconWeight: Font.Weight = .regular
 
     private let bottomBarHeight: CGFloat = 72.0
 
@@ -104,9 +104,9 @@ struct NewMainView: View {
     private let noSendTitle = String(localized: "Send is Disabled")
 
     private let noSendMessage = """
-                                While syncing, send is disabled the \
-                                database catchs up to the latest block.\nPlease try again later.
-                                """
+    While syncing, send is disabled the \
+    database catchs up to the latest block.\nPlease try again later.
+    """
 
     private let pasteXMessage = String(localized: "Copied! Paste your score to X.")
 
@@ -209,13 +209,13 @@ struct NewMainView: View {
                 ZStack(alignment: .bottom) {
 
                     if userPrefersDarkTheme {
-                            LinearGradient(gradient: Gradient(colors: mainGradientStyle.maskGradientStops),
-                                                     startPoint: .top, endPoint: .bottom)
-                                .edgesIgnoringSafeArea(.all)
-                                .offset(x: 0, y: -20)
-                                .transition(.opacity)
+                        LinearGradient(gradient: Gradient(colors: mainGradientStyle.maskGradientStops),
+                                       startPoint: .top, endPoint: .bottom)
+                            .edgesIgnoringSafeArea(.all)
+                            .offset(x: 0, y: -20)
+                            .transition(.opacity)
                     } else {
-                        Color.init(#colorLiteral(red: 0.9725490196, green: 0.9803921569, blue: 0.9843137255, alpha: 1))
+                        Color(#colorLiteral(red: 0.9725490196, green: 0.9803921569, blue: 0.9843137255, alpha: 1))
                             .edgesIgnoringSafeArea(.all)
                             .offset(x: 0, y: -20)
                     }
@@ -223,32 +223,32 @@ struct NewMainView: View {
                     VStack(spacing: bentoStackSpacing) {
                         BalanceBentoView(viewModel: newMainViewModel,
                                          userPrefersDarkTheme: $userPrefersDarkTheme)
-                        .frame(height:  balanceBentoHeight, alignment: .top)
-                        .padding(.top, 10)
-                        .accessibilityIdentifier("balanceBentoView")
+                            .frame(height: balanceBentoHeight, alignment: .top)
+                            .padding(.top, 10)
+                            .accessibilityIdentifier("balanceBentoView")
 
                         if shouldShowTransactionDetail {
                             TransactionDetailBentoView(viewModel: newMainViewModel,
-                                                       userPrefersDarkTheme:  $userPrefersDarkTheme)
-                            .frame(maxHeight: 320, alignment: .top)
-                            .scaleEffect(x: 1.0, y: shouldShowTransactionDetail ? 1.0 : 0.0, anchor: .top)
-                            .transition(.scale)
-                            .accessibilityIdentifier("transactionDetailBentoView")
+                                                       userPrefersDarkTheme: $userPrefersDarkTheme)
+                                .frame(maxHeight: 320, alignment: .top)
+                                .scaleEffect(x: 1.0, y: shouldShowTransactionDetail ? 1.0 : 0.0, anchor: .top)
+                                .transition(.scale)
+                                .accessibilityIdentifier("transactionDetailBentoView")
                             Spacer()
                         }
                         TransactionHistoryBentoView(viewModel: newMainViewModel,
                                                     detailIsShowing: $shouldShowTransactionDetail,
                                                     userPrefersDarkTheme: $userPrefersDarkTheme)
-                        .frame(height: transactionsBentoHeight, alignment: .bottom)
-                        .accessibilityIdentifier("transactionHistoryBentoView")
+                            .frame(height: transactionsBentoHeight, alignment: .bottom)
+                            .accessibilityIdentifier("transactionHistoryBentoView")
 
                         if !shouldShowTransactionDetail {
                             Group {
                                 HStack(spacing: bentoStackSpacing) {
                                     TutorialsBentoView(viewModel: newMainViewModel,
                                                        userPrefersDarkTheme: $userPrefersDarkTheme)
-                                    .frame(maxHeight: midBentoHeight * 0.9, alignment: .top)
-                                    .accessibilityIdentifier("tutorialsBentoView")
+                                        .frame(maxHeight: midBentoHeight * 0.9, alignment: .top)
+                                        .accessibilityIdentifier("tutorialsBentoView")
 
                                     GeometryReader { geo in
 
@@ -256,13 +256,14 @@ struct NewMainView: View {
                                         VStack(spacing: bentoStackSpacing) {
                                             LTCPriceBentoView(viewModel: newMainViewModel,
                                                               userPrefersDarkTheme: $userPrefersDarkTheme)
-                                            .frame(maxHeight: heightPadded * 0.7)
-                                            .accessibilityIdentifier("ltcPriceBentoView")
+                                                .frame(maxHeight: heightPadded * 0.7)
+                                                .accessibilityIdentifier("ltcPriceBentoView")
                                             ShopBentoView(shopBentoViewModel: shopViewModel,
                                                           newMViewModel: newMainViewModel,
                                                           userPrefersDarkTheme: $userPrefersDarkTheme,
                                                           onExportTransactionsTap: {
-                                                              // nothing to export yet, as with the export button in the transaction detail
+                                                              // nothing to export yet, as with the export
+                                                              // button in the transaction detail
                                                               guard !(newMainViewModel.transactions ?? []).isEmpty else { return }
                                                               shouldShowExportSheet = true
                                                           },
@@ -273,8 +274,8 @@ struct NewMainView: View {
                                                                   shouldShowShopTrustedNodeSheet = true
                                                               }
                                                           })
-                                            .frame(maxHeight: heightPadded * 0.3)
-                                            .accessibilityIdentifier("shopBentoView")
+                                                          .frame(maxHeight: heightPadded * 0.3)
+                                                          .accessibilityIdentifier("shopBentoView")
                                         }
                                     }
                                 }
@@ -283,10 +284,10 @@ struct NewMainView: View {
                                                          userPrefersDarkTheme: $userPrefersDarkTheme,
                                                          shouldShowGameSDK: $newMainViewModel.shouldShowGameSDK,
                                                          onGameHubTap: saveEmojisOrLaunchGame)
-                                .frame(idealHeight: balanceBentoHeight * 0.9,
-                                       maxHeight: balanceBentoHeight,
-                                       alignment: .top)
-                                .accessibilityIdentifier("gameHubCarouselBentoView")
+                                    .frame(idealHeight: balanceBentoHeight * 0.9,
+                                           maxHeight: balanceBentoHeight,
+                                           alignment: .top)
+                                    .accessibilityIdentifier("gameHubCarouselBentoView")
                             }
                             .scaleEffect(x: 1.0, y: shouldShowTransactionDetail ? 0.0 : 1.0, anchor: .bottom)
                             .transition(.scale)
@@ -306,8 +307,8 @@ struct NewMainView: View {
                                 newMainViewModel.updateTheme(shouldBeDark: userPrefersDarkTheme)
                             }) {
 
-                                    Image(systemName: userPrefersDarkTheme ?
-                                          "sun.max" : "moon.stars")
+                                Image(systemName: userPrefersDarkTheme ?
+                                    "sun.max" : "moon.stars")
                                     .font(.system(size: navTabIconSize, weight: navTabIconWeight))
                                     .frame(width: navTabIconSize, height: navTabIconSize)
                                     .foregroundColor(content)
@@ -319,15 +320,15 @@ struct NewMainView: View {
 
                             Button(action: {
 
-                                    shouldAnimateLock = true
+                                shouldAnimateLock = true
                                 delay(0.6) {
-                                        newMainViewModel.lockBrainwallet()
-                                    }
+                                    newMainViewModel.lockBrainwallet()
+                                }
                             }) {
                                 Image(systemName: shouldAnimateLock ? "lock" : "lock.open")
-                                        .font(.system(size: navTabIconSize, weight: navTabIconWeight))
-                                        .frame(width: navTabIconSize, height: navTabIconSize)
-                                        .foregroundColor(content)
+                                    .font(.system(size: navTabIconSize, weight: navTabIconWeight))
+                                    .frame(width: navTabIconSize, height: navTabIconSize)
+                                    .foregroundColor(content)
 
                             }
                             .sensoryFeedback(.success, trigger: userPrefersDarkTheme)
@@ -344,10 +345,10 @@ struct NewMainView: View {
                             newMainViewModel.userDidTapTheSettingsButton()
                         }) {
 
-                                Image(systemName: "line.3.horizontal")
-                                    .font(.system(size: navTabIconSize, weight: navTabIconWeight))
-                                    .frame(width: navTabIconSize, height: navTabIconSize)
-                                    .foregroundColor(content)
+                            Image(systemName: "line.3.horizontal")
+                                .font(.system(size: navTabIconSize, weight: navTabIconWeight))
+                                .frame(width: navTabIconSize, height: navTabIconSize)
+                                .foregroundColor(content)
                         }
                         .accessibilityIdentifier("settingsButton")
                         .padding(6)
@@ -397,7 +398,7 @@ struct NewMainView: View {
                                 icon: Image(systemName: historyIconName),
                                 title: shouldShowTransactionDetail ? " Home " : "History"
                             )
-                                .animation(.easeInOut, value: shouldShowTransactionDetail)
+                            .animation(.easeInOut, value: shouldShowTransactionDetail)
                         })
                         .disabled(disableTransactionDetail)
                         .accessibilityIdentifier("historyHubTabBarItem")
@@ -413,60 +414,58 @@ struct NewMainView: View {
                     walletIsSyncing = newMainViewModel.walletIsSyncing
                     gameHubViewModel.walletManager = newMainViewModel.walletManager
                 }
-                .onChange(of: newMainViewModel.filteredTransactions) { _,_ in
+                .onChange(of: newMainViewModel.filteredTransactions) { _, _ in
                     disableTransactionDetail = newMainViewModel.filteredTransactions.isEmpty
                 }
-                .onChange(of: newMainViewModel.userPrefersDarkMode) { _,_ in
-                    userPrefersDarkTheme =  newMainViewModel.userPrefersDarkMode
+                .onChange(of: newMainViewModel.userPrefersDarkMode) { _, _ in
+                    userPrefersDarkTheme = newMainViewModel.userPrefersDarkMode
                     mainGradientStyle = userPrefersDarkTheme ? .darkStyle : .lightStyle
                 }
-                .onChange(of: newMainViewModel.walletIsSyncing) { _,newState in
+                .onChange(of: newMainViewModel.walletIsSyncing) { _, newState in
                     walletIsSyncing = newState
                 }
-                .onChange(of: newMainViewModel.userWantsToTopUp) { _,newState in
+                .onChange(of: newMainViewModel.userWantsToTopUp) { _, newState in
                     if newState {
                         userDidTapBuyReceive.toggle()
                     }
                 }
-                .onChange(of: newMainViewModel.gameExitUpdated) { _,_ in
+                .onChange(of: newMainViewModel.gameExitUpdated) { _, _ in
 
                     if newMainViewModel.gameExitUpdated {
-                            let gameExitDictionary = newMainViewModel.gameExitDictionary
-                            let payload = gameExitDictionary["jsonString"] as? String
-                            guard let payload = payload,
-                                  let data = payload.data(using: .utf8) else {
-                                return
-                            }
-                            guard let screenShotData = gameExitDictionary["screenshotdata"] as? Data else { return }
+                        let gameExitDictionary = newMainViewModel.gameExitDictionary
+                        let payload = gameExitDictionary["jsonString"] as? String
+                        guard let payload = payload,
+                              let data = payload.data(using: .utf8),
+                              let screenShotData = gameExitDictionary["screenshotdata"] as? Data else { return }
 
-                            do {
-                                let decodedPayload = try JSONDecoder().decode(GameExitPayload.self, from: data)
-                                let decodedObject = decodedPayload.exitData
-                                let socialNetwork: String = decodedObject.socialNetwork
-                                let social = SocialPostViewModel()
-                                guard let image = social.image(from: screenShotData) else { return }
+                        do {
+                            let decodedPayload = try JSONDecoder().decode(GameExitPayload.self, from: data)
+                            let decodedObject = decodedPayload.exitData
+                            let socialNetwork: String = decodedObject.socialNetwork
+                            let social = SocialPostViewModel()
+                            guard let image = social.image(from: screenShotData) else { return }
 
-                                Analytics
-                                    .logEvent("user_may_post_score_to_social",
-                                              parameters: [
-                                                "social_network": socialNetwork
-                                              ])
-                                if socialNetwork == "twitter" {
+                            Analytics
+                                .logEvent("user_may_post_score_to_social",
+                                          parameters: [
+                                              "social_network": socialNetwork
+                                          ])
+                            if socialNetwork == "twitter" {
+                                shouldCustomToast.toggle()
+                                delay(3) {
+                                    social.shareToX(image: image)
                                     shouldCustomToast.toggle()
-                                    delay(3) {
-                                        social.shareToX(image: image)
-                                        shouldCustomToast.toggle()
-                                    }
-                                } else if socialNetwork == "instagram" {
-                                    social.shareToInstagramStories(image: image)
                                 }
-                                newMainViewModel.gameExitUpdated = false
-
-                            } catch {
-                                print("Failed to decode payload: \(error)")
+                            } else if socialNetwork == "instagram" {
+                                social.shareToInstagramStories(image: image)
                             }
+                            newMainViewModel.gameExitUpdated = false
+
+                        } catch {
+                            print("Failed to decode payload: \(error)")
+                        }
                     }
-                 }
+                }
                 .translucentSheet(isPresented: $userDidTapSend,
                                   height: .height(walletIsSyncing ? height * 0.4 : sheetContentHeight),
                                   background: .ultraThickMaterial) {
@@ -496,10 +495,10 @@ struct NewMainView: View {
                                    isModalMode: true)
                 }
                 .translucentSheet(isPresented: $userDidTapShare,
-                    height: .fraction(0.75),
-                    background: .ultraThinMaterial,
-                    showsDragIndicator: true) {
-                        ShareView()
+                                  height: .fraction(0.75),
+                                  background: .ultraThinMaterial,
+                                  showsDragIndicator: true) {
+                    ShareView()
                 }
                 .translucentSheet(isPresented: $newMainViewModel.shouldShowBuyReceive,
                                   background: .ultraThinMaterial,
@@ -515,20 +514,23 @@ struct NewMainView: View {
                         .padding(8.0)
                 }
                 .sheet(isPresented: $newMainViewModel.shouldShowShop) {
-                    WebView(url: updateWidgetTheme(url: shopViewModel.widgetURL), scrollToSignup: .constant(false))
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .cornerRadius(8.0)
-                        .padding(.top, 12.0)
-                        .padding(8.0)
+                    WebView(
+                        url: updateWidgetTheme(url: shopViewModel.widgetURL),
+                        scrollToSignup: .constant(false)
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .cornerRadius(8.0)
+                    .padding(.top, 12.0)
+                    .padding(8.0)
                 }
                 .sheet(isPresented: $shouldShowExportSheet) {
                     ExportTransactionsModalView(userPrefersDarkTheme: userPrefersDarkTheme,
                                                 data: exportTransactionData())
-                    .cornerRadius(bentoCornerRadius)
-                    .presentationDetents([.medium])
-                    .presentationBackground(BrainwalletColor
-                        .modalBackground(userPrefersDarkTheme: userPrefersDarkTheme))
-                    .presentationDragIndicator(.visible)
+                        .cornerRadius(bentoCornerRadius)
+                        .presentationDetents([.medium])
+                        .presentationBackground(BrainwalletColor
+                            .modalBackground(userPrefersDarkTheme: userPrefersDarkTheme))
+                        .presentationDragIndicator(.visible)
                 }
                 .sheet(isPresented: $shouldShowShopTrustedNodeSheet) {
                     TrustedNodeProductsModalView(userPrefersDarkTheme: userPrefersDarkTheme) { didPurchase in
@@ -551,15 +553,15 @@ struct NewMainView: View {
                 .sheet(isPresented: $shouldShowShopTrustedNodeIPSheet) {
                     SetTrustedNodeIPModalView(shouldPresent: $shouldShowShopTrustedNodeIPSheet,
                                               userPrefersDarkTheme: userPrefersDarkTheme)
-                    .padding(.bottom, 4)
-                    .presentationDetents([.medium])
-                    .presentationBackground(BrainwalletColor
-                        .modalBackground(userPrefersDarkTheme: userPrefersDarkTheme))
-                    .presentationDragIndicator(.visible)
+                        .padding(.bottom, 4)
+                        .presentationDetents([.medium])
+                        .presentationBackground(BrainwalletColor
+                            .modalBackground(userPrefersDarkTheme: userPrefersDarkTheme))
+                        .presentationDragIndicator(.visible)
                 }
                 .translucentSheet(isPresented: $newMainViewModel.shouldShowGameSDK,
                                   background: .ultraThinMaterial) {
-                    if (!gameHubViewModel.userEmojisAreSet) {
+                    if !gameHubViewModel.userEmojisAreSet {
                         EmojiSetPagerView(gameHubViewModel: gameHubViewModel,
                                           viewModel: newMainViewModel)
                     } else {
@@ -567,11 +569,11 @@ struct NewMainView: View {
 
                         // The sheet only opens for 3 emojis, every other count launches the game on tap
                         switch emojiCount {
-                            case 3:
-                                SetSixthEmojiView(gameHubViewModel: gameHubViewModel,
-                                                  viewModel: newMainViewModel)
-                            default:
-                                EmptyView()
+                        case 3:
+                            SetSixthEmojiView(gameHubViewModel: gameHubViewModel,
+                                              viewModel: newMainViewModel)
+                        default:
+                            EmptyView()
                         }
                     }
                 }

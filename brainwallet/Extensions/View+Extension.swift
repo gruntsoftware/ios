@@ -20,9 +20,9 @@ extension View {
 	///   - width: CGFloat
 	///   - cornerRadius: CGFloat
 	/// - Returns: ShapeStyle
-	public func addBorder<S>(_ content: S,
-	                         width: CGFloat = 1,
-	                         cornerRadius: CGFloat) -> some View where S: ShapeStyle {
+	public func addBorder<S: ShapeStyle>(_ content: S,
+	                                     width: CGFloat = 1,
+	                                     cornerRadius: CGFloat) -> some View {
 		let roundedRect = RoundedRectangle(cornerRadius: cornerRadius)
 		return clipShape(roundedRect)
 			.overlay(roundedRect.strokeBorder(content, lineWidth: width))
