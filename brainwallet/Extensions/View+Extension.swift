@@ -53,6 +53,8 @@ enum TranslucentSheetHeight {
 	case medium
 	/// A fixed height in points, like `.height(_:)`.
 	case height(CGFloat)
+	/// A share of the screen height, like `.fraction(_:)`.
+	case fraction(CGFloat)
 }
 
 extension View {
@@ -149,6 +151,8 @@ private struct TranslucentSheetModifier<SheetContent: View>: ViewModifier {
 		case .large: return geometry.size.height - 8.0
 		case .medium: return (geometry.size.height + geometry.safeAreaInsets.top) * 0.5
 		case let .height(points): return min(points, geometry.size.height)
+		case let .fraction(share):
+			return min((geometry.size.height + geometry.safeAreaInsets.top) * share, geometry.size.height)
 		}
 	}
 

@@ -34,9 +34,12 @@ struct ShareView: View {
     @FocusState
     private var keyboardFocused: Bool
 
-    private let modalCorner: CGFloat = 55.0
     private let buttonCorner: CGFloat = 26.0
     private let buttonHeight: CGFloat = 52.0
+
+    private var noMessagingAppTitle: String {
+        String(localized: "No messaging app found. Use Copy instead.")
+    }
 
     private var messageIsBlank: Bool {
         message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -44,99 +47,83 @@ struct ShareView: View {
 
     var body: some View {
 
-        GeometryReader { geometry in
+        /// Fills the sheet's card edge to edge, so the card's own rounded mask is the only corner.
+        VStack(spacing: 16.0) {
 
-            let width = geometry.size.width
-            let containerWidth = width * 0.9
+            /// Header Group
+            Text(String(localized: "Share").uppercased())
+                .font(.ibmPlexSansSemiBold(size: 16.0))
+                .foregroundColor(BrainwalletColor.content)
+                .frame(maxWidth: .infinity, alignment: .center)
+                .padding(.top, 24.0)
+                .padding(.bottom, 8.0)
 
-            ZStack {
+            /// Editable invite message
+            TextEditor(text: $message)
+                .font(.ibmPlexSansRegular(size: 17.0))
+                .foregroundColor(BrainwalletColor.content)
+                .scrollContentBackground(.hidden)
+                .focused($keyboardFocused)
+                .padding(12.0)
+                .frame(minHeight: 140.0, maxHeight: 200.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16.0)
+                        .stroke(BrainwalletColor.content.opacity(keyboardFocused ? 1.0 : 0.5), lineWidth: 1.0)
+                )
+                .accessibilityIdentifier("shareMessage")
 
-                VariableBlurView(intensity: 0.01)
-                    .edgesIgnoringSafeArea(Edge.Set.all)
-                    .onTapGesture { keyboardFocused = false }
-
-                VStack(spacing: 16.0) {
-
-                    /// Header Group
-                    Text(String(localized: "Share").uppercased())
-                        .font(.ibmPlexSansSemiBold(size: 16.0))
-                        .foregroundColor(BrainwalletColor.content)
-                        .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.vertical, 20.0)
-
-                    /// Editable invite message
-                    TextEditor(text: $message)
-                        .font(.ibmPlexSansRegular(size: 17.0))
-                        .foregroundColor(BrainwalletColor.content)
-                        .scrollContentBackground(.hidden)
-                        .focused($keyboardFocused)
-                        .padding(12.0)
-                        .frame(minHeight: 140.0, maxHeight: 200.0)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 16.0)
-                                .stroke(BrainwalletColor.content.opacity(keyboardFocused ? 1.0 : 0.5),
-                                        lineWidth: 1.0)
-                        )
-                        .accessibilityIdentifier("shareMessage")
-
-                    /// Copy
-                    Button(action: copyMessage) {
-                        HStack {
-                            Image(systemName: "doc.on.doc")
-                            Text(String(localized: "Copy"))
-                                .font(.ibmPlexSansSemiBold(size: 17.0))
-                        }
-                        .foregroundColor(BrainwalletColor.content)
-                        .frame(maxWidth: .infinity, minHeight: buttonHeight)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: buttonCorner)
-                                .stroke(BrainwalletColor.content, lineWidth: 1.0)
-                        )
-                    }
-                    .disabled(messageIsBlank)
-                    .opacity(messageIsBlank ? 0.4 : 1.0)
-                    .accessibilityIdentifier("buttonCopy")
-
-                    /// Messages / WhatsApp
-                    HStack(spacing: 16.0) {
-                        shareAppButton(title: "Messages",
-                                       identifier: "buttonMessages",
-                                       action: openMessages)
-
-                        if isWhatsAppInstalled {
-                            shareAppButton(title: "WhatsApp",
-                                           identifier: "buttonWhatsApp",
-                                           action: openWhatsApp)
-                        }
-                    }
-
-                    Spacer()
+            /// Copy
+            Button(action: copyMessage) {
+                HStack {
+                    Image(systemName: "doc.on.doc")
+                    Text(String(localized: "Copy"))
+                        .font(.ibmPlexSansSemiBold(size: 17.0))
                 }
-                .frame(width: containerWidth, alignment: .top)
-                .padding(.all, 16.0)
-                .opacity(isExpanded ? 1.0 : 0.0)
-                .background(BrainwalletColor.surface)
-                .cornerRadius(modalCorner / 2)
-                .onAppear {
-                    isWhatsAppInstalled = ShareInvite.isWhatsAppInstalled(canOpenURL: UIApplication.shared.canOpenURL)
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        isExpanded = true
-                    }
+                .foregroundColor(BrainwalletColor.content)
+                .frame(maxWidth: .infinity, minHeight: buttonHeight)
+                .overlay(
+                    RoundedRectangle(cornerRadius: buttonCorner)
+                        .stroke(BrainwalletColor.content, lineWidth: 1.0)
+                )
+            }
+            .disabled(messageIsBlank)
+            .opacity(messageIsBlank ? 0.4 : 1.0)
+            .accessibilityIdentifier("buttonCopy")
+
+            /// Messages / WhatsApp
+            HStack(spacing: 16.0) {
+                shareAppButton(title: "Messages", identifier: "buttonMessages", action: openMessages)
+
+                if isWhatsAppInstalled {
+                    shareAppButton(title: "WhatsApp", identifier: "buttonWhatsApp", action: openWhatsApp)
                 }
             }
-            .alert(String(localized: "Copied to clipboard."), isPresented: $didCopyMessage) {
-                Button(String(localized: "Ok"), role: .cancel) {}
+
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 20.0)
+        .opacity(isExpanded ? 1.0 : 0.0)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(BrainwalletColor.surface)
+        .contentShape(Rectangle())
+        .onTapGesture { keyboardFocused = false }
+        .onAppear {
+            isWhatsAppInstalled = ShareInvite.isWhatsAppInstalled(canOpenURL: UIApplication.shared.canOpenURL)
+            withAnimation(.easeInOut(duration: 0.2)) {
+                isExpanded = true
             }
-            .alert(String(localized: "No messaging app found. Use Copy instead."),
-                   isPresented: $shouldShowNoMessagingApp) {
-                Button(String(localized: "Ok"), role: .cancel) {}
+        }
+        .alert(String(localized: "Copied to clipboard."), isPresented: $didCopyMessage) {
+            Button(String(localized: "Ok"), role: .cancel) {}
+        }
+        .alert(noMessagingAppTitle, isPresented: $shouldShowNoMessagingApp) {
+            Button(String(localized: "Ok"), role: .cancel) {}
+        }
+        .sheet(isPresented: $shouldShowMessageComposer) {
+            MessageComposeView(body: message) {
+                shouldShowMessageComposer = false
             }
-            .sheet(isPresented: $shouldShowMessageComposer) {
-                MessageComposeView(body: message) {
-                    shouldShowMessageComposer = false
-                }
-                .ignoresSafeArea()
-            }
+            .ignoresSafeArea()
         }
     }
 

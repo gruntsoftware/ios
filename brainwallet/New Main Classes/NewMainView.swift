@@ -496,6 +496,7 @@ struct NewMainView: View {
                                    isModalMode: true)
                 }
                 .translucentSheet(isPresented: $userDidTapShare,
+                    height: .fraction(0.75),
                     background: .ultraThinMaterial,
                     showsDragIndicator: true) {
                         ShareView()
