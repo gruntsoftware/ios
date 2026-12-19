@@ -47,6 +47,9 @@ struct NewMainView: View {
     private var userDidTapBuyReceive: Bool = false
 
     @State
+    private var userDidTapShare: Bool = false
+
+    @State
     private var userBalanceIsEmpty: Bool = true
 
     @State
@@ -75,7 +78,7 @@ struct NewMainView: View {
 
     @State
     private var shouldRing: Bool = false
-    
+
     @State
     private var shouldAnimateLock: Bool = false
 
@@ -271,21 +274,20 @@ struct NewMainView: View {
                                 userPrefersDarkTheme.toggle()
                                 newMainViewModel.updateTheme(shouldBeDark: userPrefersDarkTheme)
                             }) {
-                                
-                               
+
                                     Image(systemName: userPrefersDarkTheme ?
                                           "sun.max" : "moon.stars")
                                     .font(.system(size: navTabIconSize, weight: navTabIconWeight))
                                     .frame(width: navTabIconSize, height: navTabIconSize)
                                     .foregroundColor(content)
-                                
+
                             }
                             .sensoryFeedback(.success, trigger: userPrefersDarkTheme)
                             .accessibilityIdentifier("themePreferenceButton")
                             .padding(.horizontal, 8)
-                            
+
                             Button(action: {
-                                
+
                                     shouldAnimateLock = true
                                 delay(0.6) {
                                         newMainViewModel.lockBrainwallet()
@@ -295,7 +297,7 @@ struct NewMainView: View {
                                         .font(.system(size: navTabIconSize, weight: navTabIconWeight))
                                         .frame(width: navTabIconSize, height: navTabIconSize)
                                         .foregroundColor(content)
-                                
+
                             }
                             .sensoryFeedback(.success, trigger: userPrefersDarkTheme)
                             .accessibilityIdentifier("themePreferenceButton")
@@ -359,6 +361,25 @@ struct NewMainView: View {
                                 }
                             })
                             .accessibilityIdentifier("buyReceiveTabBarItem")
+
+                            Spacer()
+
+                            Button(action: {
+                                userDidTapShare.toggle()
+                            }, label: {
+                                VStack(spacing: 0) {
+                                    Image(systemName: "message")
+                                        .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
+                                        .frame(width: bottomTabIconSize, height: bottomTabIconSize)
+                                        .foregroundColor(content)
+                                        .padding(5)
+
+                                    Text("Share")
+                                        .modifier(BWIPSSemiBold(size: 18.0))
+                                        .foregroundStyle(content)
+                                }
+                            })
+                            .accessibilityIdentifier("shareBarItem")
 
                             Spacer()
 
@@ -497,6 +518,11 @@ struct NewMainView: View {
                     BuyReceiveView(viewModel: newReceiveViewModel,
                                    isModalMode: true)
                 }
+                .translucentSheet(isPresented: $userDidTapShare,
+                    background: .ultraThinMaterial,
+                    showsDragIndicator: true) {
+                        ShareView()
+                }
                 .translucentSheet(isPresented: $newMainViewModel.shouldShowBuyReceive,
                                   background: .ultraThinMaterial,
                                   showsDragIndicator: true) {
@@ -593,7 +619,7 @@ struct NewMainView: View {
                 } message: {
                     Text(String(localized: "A new version of Brainwallet is in the App Store."))
                 }
-                .toast(isPresenting: $shouldCustomToast){
+                .toast(isPresenting: $shouldCustomToast) {
                     AlertToast(type: .regular, title: pasteXMessage)
                 }
             }

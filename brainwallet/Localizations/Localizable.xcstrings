@@ -8854,6 +8854,136 @@
         }
       }
     },
+    "Copied to clipboard." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم النسخ إلى الحافظة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In die Zwischenablage kopiert."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiado en el portapapeles."
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "کپی شده به کلیپ‌بورد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copié dans le presse-papier."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लिपबोर्ड पर कॉपी किया गया."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disalin ke papan klip."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiato negli appunti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "クリップボードにコピーされました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "클립보드에 복사되었습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gekopieerd naar klembord."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "کلپ بورڈ وچ نقل کیتا گیا۔"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skopiowano do schowka."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiado para a área de transferência."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скопировано в буфер обмена."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopierade till urklipp."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "คัดลอกไปยังคลิปบอร์ดแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Panoya kopyalandı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скопійовано в буфер обміну."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已复制到剪贴板。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已複製至剪貼簿。"
+          }
+        }
+      }
+    },
     "Copied! Paste your score to X." : {
       "localizations" : {
         "ar" : {
@@ -15244,6 +15374,136 @@
         }
       }
     },
+    "Hey! I'm using Brainwallet to send and receive Litecoin in minutes. Get it here: %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا! أستخدم Brainwallet لإرسال Litecoin واستلامه، ولاحقًا يمكننا أن نرسل Litecoin لبعضنا في دقائق. يمكنك تنزيله من هنا: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hey! Ich nutze Brainwallet, um Litecoin zu senden und zu empfangen. Du kannst es hier herunterladen: %@. Dann können wir uns in wenigen Minuten gegenseitig Litecoin schicken."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola! Uso Brainwallet para enviar y recibir Litecoin. Puedes descargarlo aquí: %@. Luego podremos enviarnos Litecoin en minutos."
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سلام! از Brainwallet برای ارسال و دریافت Litecoin استفاده می‌کنم و بعدش می‌توانیم در چند دقیقه برای هم Litecoin بفرستیم. از اینجا دانلودش کن: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salut ! J'utilise Brainwallet pour envoyer et recevoir des Litecoin. Tu peux le télécharger ici : %@. Ensuite, on pourra s'envoyer des Litecoin en quelques minutes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नमस्ते! Litecoin भेजने और पाने के लिए Brainwallet मेरा वॉलेट है। आप इसे यहाँ से डाउनलोड कर सकते हैं: %@ फिर हम कुछ ही मिनटों में एक-दूसरे को Litecoin भेज सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hai! Aku pakai Brainwallet untuk kirim dan terima Litecoin. Kamu bisa unduh di sini: %@. Nanti kita bisa saling kirim Litecoin dalam hitungan menit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ciao! Uso Brainwallet per inviare e ricevere Litecoin. Puoi scaricarlo qui: %@. Poi potremo inviarci Litecoin in pochi minuti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "やあ！LitecoinのやりとりにBrainwalletを使っています。数分でお互いにLitecoinを送り合えるので、ここからダウンロードしてね: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "안녕하세요! Litecoin을 주고받을 때 Brainwallet을 쓰고 있어요. 여기서 다운로드할 수 있어요: %@. 그러면 몇 분 만에 서로 Litecoin을 보낼 수 있어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoi! Ik gebruik Brainwallet om Litecoin te versturen en te ontvangen. Je kunt het hier downloaden: %@. Dan kunnen we elkaar binnen een paar minuten Litecoin sturen."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سلام! Litecoin بھیجن تے لین لئی میرے کول Brainwallet اے، فیر اسی کجھ منٹاں وچ اک دوجے نوں Litecoin بھیج سکدے آں۔ ایتھوں ڈاؤن لوڈ کرو: %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hej! Używam Brainwallet do wysyłania i odbierania Litecoin. Możesz go pobrać tutaj: %@. Potem prześlemy sobie Litecoin w kilka minut."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oi! Estou usando o Brainwallet para enviar e receber Litecoin. Você pode baixar aqui: %@. Depois a gente pode enviar Litecoin um para o outro em minutos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Привет! Я пользуюсь Brainwallet, чтобы отправлять и получать Litecoin. Скачать можно здесь: %@. Потом сможем отправлять друг другу Litecoin за минуты."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hej! Jag använder Brainwallet för att skicka och ta emot Litecoin. Du kan ladda ner den här: %@. Sen kan vi skicka Litecoin till varandra på några minuter."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "สวัสดี! เราใช้ Brainwallet ส่งและรับ Litecoin ดาวน์โหลดได้ที่นี่: %@ แล้วเราจะส่ง Litecoin ให้กันได้ในไม่กี่นาที"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selam! Litecoin göndermek ve almak için Brainwallet kullanıyorum. Buradan indirebilirsin: %@. Sonra birbirimize dakikalar içinde Litecoin gönderebiliriz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Привіт! Я користуюся Brainwallet, щоб надсилати й отримувати Litecoin. Завантажити можна тут: %@. Потім зможемо надсилати одне одному Litecoin за лічені хвилини."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "嘿！我在用 Brainwallet 收发 Litecoin，之后我们几分钟内就能互相转 Litecoin。下载地址：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "嘿！我在用 Brainwallet 收發 Litecoin，之後我們幾分鐘內就能互相轉 Litecoin。下載連結：%@"
+          }
+        }
+      }
+    },
     "Hey? Aren't you the expert." : {
       "comment" : "Guide detail for the third emoji triplet guide.",
       "isCommentAutoGenerated" : true,
@@ -17332,6 +17592,266 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "專為你準備。\n\n這是讓你發送訊息的私鑰嗎？"
+          }
+        }
+      }
+    },
+    "No messaging app found. Use Copy instead." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يتم العثور على تطبيق مراسلة. استخدم «نسخ» بدلاً من ذلك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine Messaging-App gefunden. Nutze stattdessen „Kopieren“."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se encontró ninguna app de mensajería. Usa Copiar en su lugar."
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هیچ برنامه پیام‌رسانی پیدا نشد. به‌جای آن از «کپی» استفاده کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucune app de messagerie trouvée. Utilisez plutôt Copier."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कोई मैसेजिंग ऐप नहीं मिला। इसके बजाय कॉपी का उपयोग करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikasi pesan tidak ditemukan. Gunakan Salin saja."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessuna app di messaggistica trovata. Usa Copia."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "メッセージアプリが見つかりません。代わりにコピーを使ってください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "메시지 앱을 찾을 수 없습니다. 대신 복사를 사용하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geen berichtenapp gevonden. Gebruik in plaats daarvan Kopiëren."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "کوئی میسجنگ ایپ نہیں لبھی۔ ایہدی تھاں کاپی ورتو۔"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie znaleziono aplikacji do wiadomości. Użyj przycisku Kopia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhum app de mensagens encontrado. Use Copiar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение для сообщений не найдено. Используйте «Копировать»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingen meddelandeapp hittades. Använd Kopiera i stället."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ไม่พบแอปส่งข้อความ ใช้คัดลอกแทน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mesajlaşma uygulaması bulunamadı. Bunun yerine Kopyala'yı kullan."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не знайдено застосунку для повідомлень. Скористайтеся кнопкою «Копія»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未找到消息应用，请改用“拷贝”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "找不到訊息應用程式，請改用「複製」。"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مشاركة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teilen"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compartir"
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اشتراک‌گذاری"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Partager"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "शेयर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bagikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Condividi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "シェア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "공유"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delen"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شیئر"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Udostępnij"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compartilhar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поделиться"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dela"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "แชร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paylaş"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поділитися"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "分享"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "分享"
           }
         }
       }
