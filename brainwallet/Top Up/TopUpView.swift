@@ -6,7 +6,7 @@
 //  Copyright © 2025 Grunt Software, LTD. All rights reserved.
 //
 
-import SwiftUI 
+import SwiftUI
 
 struct TopUpView: View {
 
@@ -59,8 +59,7 @@ struct TopUpView: View {
                             }) {
                                 HStack {
                                     Image(systemName: "arrow.backward")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: squareImageSize,
                                                height: squareImageSize,
                                                alignment: .center)
@@ -99,8 +98,7 @@ struct TopUpView: View {
                                 Spacer()
                                 HStack {
                                     Image(systemName: "arrow.down.right")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .modifier(BWIPSLight(size: 35.0))
                                         .frame(width: arrowSize,
                                                alignment: .leading)
@@ -148,7 +146,7 @@ struct TopUpView: View {
 
                         Button(action: {
                             path.removeAll()
-                            
+
                         }) {
                             ZStack {
                                 Text("Maybe later (Skip)")

@@ -29,7 +29,7 @@ struct CoreModeView: View {
 
     }
     var body: some View {
-        GeometryReader { geometry in
+        GeometryReader { _ in
 
             NewMainView(viewModel: newMainViewModel, receiveViewModel: newReceiveViewModel)
         }

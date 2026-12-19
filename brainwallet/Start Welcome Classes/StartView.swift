@@ -77,8 +77,7 @@ struct StartView: View {
 
                     VStack {
                         Image("bw-logotype")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .padding(16.0)
                             .frame(width: width * 0.7,
                                    alignment: .center)
@@ -102,8 +101,7 @@ struct StartView: View {
                                 ZStack {
                                     Image(systemName: userPrefersDarkMode ?
                                         "moon.stars" : "sun.max")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: themeButtonSize,
                                                height: themeButtonSize,
                                                alignment: .center)

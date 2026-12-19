@@ -53,8 +53,7 @@ struct SendStep3View: View {
                         Spacer()
 
                         Image("tutorial-send-set")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: width * 0.4)
                             .clipShape(RoundedRectangle(cornerRadius: 8.0,
                                                         style: .continuous))

@@ -1,7 +1,6 @@
 import BRCore
 import Foundation
 
-
 enum PeerSyncMode: String {
     case random_mainnet
     case trusted
@@ -10,12 +9,12 @@ enum PeerSyncMode: String {
 enum PeerFilterMode: String {
     case compact_filters = "Compact"
     case bloom_filters = "Bloom"
-    
+
     /// true → .compact_filters, false → .bloom_filters
     init(isCompact: Bool) {
         self = isCompact ? .compact_filters : .bloom_filters
     }
-    
+
     var isCompact: Bool {
         self == .compact_filters
     }
@@ -44,7 +43,7 @@ class BRPeerManager {
 		self.listener = listener
 		self.cPointer = cPointer
 		falsePositiveRate = fpRate
-        
+
         applyFilterModePreference()
 
 		BRPeerManagerSetCallbacks(cPointer, Unmanaged.passUnretained(self).toOpaque(),
@@ -95,10 +94,10 @@ class BRPeerManager {
 		applyApiPeers()
 		BRPeerManagerConnect(cPointer)
 	}
- 
+
 	private func applyApiPeers() {
 		let useApiPeers = syncMode == .random_mainnet &&
-			RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.KEY_FEATURE_SELECTED_PEERS_ENABLED.rawValue,
+			RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.keyFeatureSelectedPeersEnabled.rawValue,
 			                                          defaultValue: true)
 		let filterMode = BWPeerManagerFilterMode(cPointer)
 
@@ -168,35 +167,35 @@ class BRPeerManager {
 		guard inet_pton(AF_INET, ipAddress, &addr) == 1 else { return nil }
 		return Int(addr.s_addr)
 	}
- 
+
 	func disconnect() {
 		BRPeerManagerDisconnect(cPointer)
 	}
- 
+
 	func rescan() {
 		BRPeerManagerRescan(cPointer)
 	}
- 
+
 	var lastBlockHeight: UInt32 {
 		return BRPeerManagerLastBlockHeight(cPointer)
 	}
- 
+
 	var lastBlockTimestamp: UInt32 {
 		return BRPeerManagerLastBlockTimestamp(cPointer)
 	}
- 
+
 	var estimatedBlockHeight: UInt32 {
 		return BRPeerManagerEstimatedBlockHeight(cPointer)
 	}
- 
+
 	func syncProgress(fromStartHeight: UInt32) -> Double {
 		return BRPeerManagerSyncProgress(cPointer, fromStartHeight)
 	}
- 
+
 	var peerCount: Int {
 		return BRPeerManagerPeerCount(cPointer)
 	}
- 
+
 	var downloadPeerName: String {
 		return String(cString: BRPeerManagerDownloadPeerName(cPointer))
 	}
@@ -241,7 +240,7 @@ class BRPeerManager {
 			self.completion = completion
 		}
 	}
- 
+
 	let a = BRMainNetDNSSeeds
 	let b = BRMainNetCheckpoints
 	let c = BRMainNetVerifyDifficulty

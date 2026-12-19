@@ -24,12 +24,11 @@ struct SettingsExpandingCurrencyView: View {
     private var pickedCurrency: GlobalCurrency = .USD
 
     private var title: String
-    
+
     /// Height of the detail panel when expanded; total expanded row = closedRowHeight + this.
     private let detailExpandedHeight: CGFloat = 120.0
-    
-    //let pickerViewHeight: CGFloat = 160.0
 
+    // let pickerViewHeight: CGFloat = 160.0
 
     init(title: String, viewModel: NewMainViewModel, shouldExpandCurrency: Binding <Bool>) {
         self.title = title
@@ -56,8 +55,7 @@ struct SettingsExpandingCurrencyView: View {
                         impactMed.impactOccurred()
                     }) {
                         Image(systemName: "chevron.down")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: expandArrowSize, height: expandArrowSize)
                             .foregroundColor(BrainwalletColor.content)
                             .rotationEffect(Angle(degrees: shouldExpandCurrency ? 180 : 0))
@@ -65,7 +63,7 @@ struct SettingsExpandingCurrencyView: View {
                     .frame(width: 30.0, height: 30.0)
                     .contentShape(Rectangle())
                 }
-            
+
             CurrencyPickerView(viewModel: viewModel, pickedCurrency: $pickedCurrency)
                 .transition(.opacity)
                 .animation(.easeInOut(duration: 0.3), value: shouldExpandCurrency)
@@ -73,7 +71,7 @@ struct SettingsExpandingCurrencyView: View {
                 .opacity(shouldExpandCurrency ? 1.0 : 0.0)
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
-        .fixedSize(horizontal: false, vertical: true) 
+        .fixedSize(horizontal: false, vertical: true)
         .onAppear {
             pickedCurrency = viewModel.currentGlobalFiat
         }

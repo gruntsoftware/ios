@@ -45,13 +45,13 @@ class SyncSubBentoViewModel: ObservableObject, Subscriber {
 
     @Published
     var syncStateMessage = ""
-    
+
     @Published
     var peerSyncMode: PeerSyncMode = .random_mainnet
 
     @Published
     var syncStateMessageColor: Color = BrainwalletColor.content
-    
+
     var filterModeLabel = UserDefaults.usingCompactFilters ? "Compact" : "Bloom"
 
     @Published

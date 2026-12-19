@@ -64,18 +64,18 @@ public extension NSNotification.Name {
 }
 
 extension UserDefaults {
-    
+
     // MARK: - Trusted Node
     static var userTrustedNodeIpAddress: String? {
         get { trustedNodeKeychain[userTrustedNodeIpAddressKey] }
         set { trustedNodeKeychain[userTrustedNodeIpAddressKey] = newValue }
     }
-    
+
     static var userTrustedNodePort: String? {
         get { trustedNodeKeychain[userTrustedNodePortKey] }
         set { trustedNodeKeychain[userTrustedNodePortKey] = newValue }
     }
-    
+
     static var userTrustedNodePurchased: Bool? {
         get {
             guard let value = trustedNodeKeychain[userPurchasedTrustedNodeKey] else { return nil }
@@ -117,7 +117,7 @@ extension UserDefaults {
     static func wipeGameScoresKeychain() throws {
         try gameScoresKeychain.removeAll()
     }
-     
+
     static var usingCompactFilters: Bool {
         get {
             guard defaults.object(forKey: usingCompactFiltersKey) != nil
@@ -128,7 +128,7 @@ extension UserDefaults {
         }
         set { defaults.set(newValue, forKey: usingCompactFiltersKey) }
     }
-     
+
     static var userPrefersUsingTrustedNode: Bool {
         get {
             guard defaults.object(forKey: userPrefersUsingTrustedNodeKey) != nil
@@ -139,7 +139,7 @@ extension UserDefaults {
         }
         set { defaults.set(newValue, forKey: userPrefersUsingTrustedNodeKey) }
     }
-    
+
     static var userSetPreferredNetworkFee: Int {
         get {
             guard defaults.object(forKey: userSetPreferredNetworkFeeKey) != nil
@@ -150,7 +150,7 @@ extension UserDefaults {
         }
         set { defaults.set(newValue, forKey: userSetPreferredNetworkFeeKey) }
     }
-     
+
     static var userCanBuyInCurrentLocale: Bool {
         get {
             guard defaults.object(forKey: userCurrentLocaleMPApprovedKey) != nil

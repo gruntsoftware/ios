@@ -39,7 +39,7 @@ struct TransactionRowView: View {
 
             ZStack {
                 BentoBackgroundView(userPrefersDarkTheme: $userPrefersDarkTheme).edgesIgnoringSafeArea(.all)
-                
+
                 // DEV: Spacer for next release
                 //                HStack  {
                 //

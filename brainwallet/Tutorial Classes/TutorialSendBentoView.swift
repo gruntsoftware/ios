@@ -70,8 +70,7 @@ struct TutorialSendBentoView: View {
                     Spacer()
                     HStack {
                         Image("tutorial-send-art")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: width, alignment: .leading)
                             .accessibilityIdentifier("tutorialSendBentoViewImage")
                         Spacer()

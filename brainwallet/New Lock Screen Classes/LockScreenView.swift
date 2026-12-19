@@ -62,8 +62,7 @@ struct LockScreenView: View {
                 VStack {
 
                     Image("bw-logotype")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                        .resizable().scaledToFit()
                         .padding(16.0)
                         .frame(width: width * 0.7,
                                alignment: .top)

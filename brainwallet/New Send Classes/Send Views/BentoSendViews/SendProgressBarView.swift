@@ -56,8 +56,7 @@ struct SendProgressBarView: View {
                                         .frame(width: dotSize,
                                                height: dotSize)
                                     Image(systemName: "checkmark")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .foregroundStyle(.white)
                                         .frame(width: dotSize * 0.6,
                                                height: dotSize * 0.6)
@@ -78,8 +77,7 @@ struct SendProgressBarView: View {
                                         .frame(width: dotSize,
                                                height: dotSize)
                                     Image(systemName: "checkmark")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .foregroundStyle(.white)
                                         .frame(width: dotSize * 0.6,
                                                height: dotSize * 0.6)
@@ -98,8 +96,7 @@ struct SendProgressBarView: View {
                                         .frame(width: dotSize,
                                                height: dotSize)
                                     Image(systemName: "checkmark")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .foregroundStyle(.white)
                                         .frame(width: dotSize * 0.6,
                                                height: dotSize * 0.6)

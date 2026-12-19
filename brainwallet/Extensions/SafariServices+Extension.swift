@@ -60,7 +60,6 @@ struct WebView: UIViewRepresentable {
         }
     }
 
-
     // MARK: - Coordinator
     class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler, WKUIDelegate {
 
@@ -75,7 +74,6 @@ struct WebView: UIViewRepresentable {
                      decisionHandler: @escaping (WKPermissionDecision) -> Void) {
             decisionHandler(type == .camera ? .prompt : .deny)
         }
-
 
         // MARK: - WKNavigationDelegate
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {

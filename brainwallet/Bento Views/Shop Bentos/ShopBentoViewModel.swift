@@ -26,10 +26,8 @@ class ShopBentoViewModel: ObservableObject {
     @Published
     var cardImagesVersion: Int = 0
 
-
-
     init() {
-        let key = RemoteConfigKeys.PATH_SHOP_CONTENT.rawValue
+        let key = RemoteConfigKeys.pathShopContent.rawValue
         let shopJson = RemoteConfigHelper.sharedInstance.getString(key: key)
         fetchShopConfig(from: shopJson)
     }
@@ -85,4 +83,3 @@ class ShopBentoViewModel: ObservableObject {
         }
     }
 }
-

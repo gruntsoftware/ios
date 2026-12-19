@@ -82,8 +82,7 @@ struct WalletBalanceView: View {
                             shouldShowBalance.toggle()
                         }) {
                             Image(systemName: shouldShowBalance ? "eye.slash" : "eye")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .resizable().scaledToFit()
                                 .frame(width: 30.0, height: 30.0,
                                        alignment: .center)
                                 .foregroundColor(BrainwalletColor.content)

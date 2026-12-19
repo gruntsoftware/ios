@@ -42,20 +42,19 @@ struct BrainwalletColor {
     static let blue = Color(#colorLiteral(red: 0.1607843137, green: 0.4078431373, blue: 0.9490196078, alpha: 1))
     static let nearBlack = Color(#colorLiteral(red: 0.08235294118, green: 0.08235294118, blue: 0.08235294118, alpha: 1))
     static let lightgray = Color(#colorLiteral(red: 0.8352941176, green: 0.8352941176, blue: 0.8352941176, alpha: 1))
-    
-    
+
 }
 extension BrainwalletColor {
     /// Modal sheet background: midnight for dark theme, lavender for light.
     static func modalBackground(userPrefersDarkTheme: Bool) -> Color {
         userPrefersDarkTheme ? midnight : lavender
     }
-    
+
     /// Modal primary (title/product name) text color.
     static func modalPrimaryText(userPrefersDarkTheme: Bool) -> Color {
         userPrefersDarkTheme ? .white : nearBlack
     }
-    
+
     /// Modal secondary (description/divider) text color.
     static func modalSecondaryText(userPrefersDarkTheme: Bool) -> Color {
         userPrefersDarkTheme ? Color.white.opacity(0.7) : nearBlack.opacity(0.7)
@@ -95,7 +94,6 @@ struct BrainwalletUIColor {
 
 /// Brainwallet Bento Colors
 ///
- 
 
 struct BentoColor {
     /// purple1 - #C8B3EE
@@ -194,17 +192,17 @@ struct BentoColor {
     static let sendBottomPurple = Color(red: 0.1568627450980392,
                                       green: 0.0196078431372549,
                                       blue: 0.5372549019607843)
-    
+
     /// nearNearBlack - #2D2D2D
     static let nearNearBlack = Color(red: 0.17647058823529413,
                                      green: 0.17647058823529413,
                                      blue: 0.17647058823529413)
-    
+
     /// 14134C - #14134C
     static let color14134C = Color(red: 0.0784313725490196,
                                      green: 0.07450980392156863,
                                      blue: 0.2980392156862745)
-    
+
     /// 5827E2 - #5827E2
     static let color5827E2 = Color(red: 0.34509803921568627,
                                    green: 0.15294117647058825,
@@ -212,21 +210,21 @@ struct BentoColor {
 
     /// middleBlue - #475A96
     static let middleBlue = Color(red: 0.27843, green: 0.3529, blue: 0.5882)
-    
+
     /// outerBlue - #1F263F
     static let outerBlue = Color(red: 0.1215,
                                  green: 0.1490,
                                  blue: 0.24705)
-    
+
     /// middleGray - #575971
     static let middleGray = Color(hex: "575971")
-    
+
     /// outerGray - #1E202D
     static let outerGray = Color(hex: "1E202D")
-    
+
     /// middleOrange - #FB6E36
     static let middleOrange = Color(hex: "FB6E36")
-    
+
     /// outerOrange - #D43603
     static let outerOrange = Color(hex: "D43603")
     /// darkMode - Linear Gradient 1
@@ -242,7 +240,7 @@ struct BentoColor {
 }
 
 struct BrainwalletGradient {
-    
+
     static let blueCard = RadialGradient(stops: [Gradient.Stop(color: BentoColor.middleBlue, location: 0.0),
                                                  Gradient.Stop(color: BentoColor.outerBlue, location: 0.950)
                                                 ], center: .center, startRadius: 0.0, endRadius: 200.0)

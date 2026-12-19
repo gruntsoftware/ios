@@ -50,8 +50,7 @@ struct SettingsExpandingSecurityView: View {
                         impactMed.impactOccurred()
                     }) {
                         Image(systemName: "chevron.down")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: expandArrowSize, height: expandArrowSize)
                             .foregroundColor(BrainwalletColor.content)
                             .rotationEffect(Angle(degrees: shouldExpandSecurity ? 180 : 0))
