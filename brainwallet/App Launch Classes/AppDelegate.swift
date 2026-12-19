@@ -55,7 +55,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, MessagingDelegate {
         if FirebaseApp.app() == nil {
             self.setFirebaseConfiguration()
         }
-        
+
         // Firebase Remote Config
         self.remoteConfigurationHelper = RemoteConfigHelper.sharedInstance
 
@@ -70,7 +70,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, MessagingDelegate {
         config.delegateClass = SceneDelegate.self
         return config
     }
-     
+
     func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         // Receved FCM Token
         let dataDict: [String: String] = ["token" : fcmToken ?? ""]
@@ -163,7 +163,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, MessagingDelegate {
             options.apiKey = "AIzaSy00000000000000000000000000000000"
             options.bundleID = Bundle.main.bundleIdentifier ?? "co.brainwallet.test"
             FirebaseApp.configure(options: options)
-            
+
             // Stub config — disable everything that uses GoogleDataTransport upload,
             // or GDT fails to create its path and crashes on the fake project.
             Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(false)
@@ -209,7 +209,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
             }
             completion(false)
             if error != nil {
-                debugPrint("Error messaging registration from topics: \(String(describing: error))") 
+                debugPrint("Error messaging registration from topics: \(String(describing: error))")
             }
         }
     }

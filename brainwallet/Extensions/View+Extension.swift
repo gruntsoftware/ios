@@ -43,7 +43,6 @@ struct RoundedCorner: Shape {
 	}
 }
 
-
 // MARK: - Translucent sheet
 
 /// How tall a `translucentSheet` card is, mirroring the `.sheet` detents it replaces.

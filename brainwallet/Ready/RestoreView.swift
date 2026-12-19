@@ -45,8 +45,7 @@ struct RestoreView: View {
                             }) {
                                 HStack {
                                     Image(systemName: "arrow.backward")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: squareImageSize,
                                                height: squareImageSize,
                                                alignment: .center)
@@ -63,8 +62,7 @@ struct RestoreView: View {
                         Spacer()
                         HStack {
                             Image(systemName: "arrow.down.right")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .resizable().scaledToFit()
                                 .modifier(BWIPSLight(size: 35.0))
                                 .frame(width: arrowSize,
                                        alignment: .center)

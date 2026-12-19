@@ -285,11 +285,11 @@ extension WalletManager: WalletAuthenticator {
             return nil
         }
     }
-    
+
     // returns the emoji array string
     func emojiStringResult() -> String? {
          var emojiStringResult = ""
-        
+
         do {
             let fetchedEmojiString: String? = try keychainItem(key: KeychainKey.emoji)
             if let emojiString = fetchedEmojiString {
@@ -382,7 +382,7 @@ extension WalletManager: WalletAuthenticator {
         }
         return false
     }
-    
+
     // Wipes all emojis
     func clearEmojiString() {
         do {
@@ -490,25 +490,25 @@ extension WalletManager: WalletAuthenticator {
 	// wipe the existing wallet from the keychain
 	func wipeWallet(pin: String = "forceWipe") -> Bool {
 		guard pin == "forceWipe" || authenticate(pin: pin) else { return false }
- 
+
         // Disconnect PeerManager to keep from thread
         peerManager?.disconnect()
         retirePeerManagerAndWallet()
-        
+
         // Clear the DB
         if db != nil { sqlite3_close(db) }
         db = nil
-        
+
         // Clear the MasterPK
         masterPubKey = BRMasterPubKey()
         didInitWallet = false
         earliestKeyTime = 0
-        
+
         // Clear the device bundle
         if let bundleId = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: bundleId)
         }
-         
+
         // Game scores — a failure here shouldn't block the wallet wipe.
         // Runs before the KV store step, whose early return would skip it
         do {
@@ -529,7 +529,7 @@ extension WalletManager: WalletAuthenticator {
             debugPrint(":::Wipe wallet KV Store error: \(error)")
             return false
         }
-        
+
         // File manager clear
         try? FileManager.default.removeItem(atPath: dbPath)
         try? FileManager.default.removeItem(at: BRReplicatedKVStore.dbPath)

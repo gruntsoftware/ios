@@ -43,8 +43,7 @@ struct PromptCellView: View {
 
                         Spacer()
                         Image(systemName: viewModel.promptType.systemImageName ?? "")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: 44.0,
                                    height: 44.0)
                             .foregroundColor(BrainwalletColor.background)

@@ -97,7 +97,7 @@ struct BWLilitaOne: ViewModifier {
             .truncationMode(.middle)
     }
 }
- 
+
 struct BWPulsingText: ViewModifier {
     let isPulsing: Bool
 

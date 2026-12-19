@@ -48,7 +48,7 @@ class Sender {
             assertionFailure("createTransactionWithOpsOutputs called with zero amount")
             return false
         }
-        
+
         // Dust threshold check — 546 litoshis is standard P2PKH dust limit
         guard amount >= litoshiDustThreshold else {
             return false
@@ -57,7 +57,7 @@ class Sender {
                                                                  toAddress: toAddress,
                                                                  opsFee: tieredOpsFee(amount: amount),
                                                                  opsAddress: Partner.partnerKeyPath(name: .walletOps))
-        
+
         return transaction != nil
     }
 

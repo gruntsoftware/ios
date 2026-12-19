@@ -165,4 +165,3 @@ struct TransactionHistoryBentoView: View {
         }
     }
 }
-

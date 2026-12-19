@@ -19,7 +19,6 @@ enum RemoteConfigKeys: String {
 class RemoteConfigHelper: NSObject {
 	static let sharedInstance = RemoteConfigHelper()
 
-
 	private var remoteConfig: RemoteConfig?
 	private let settings = RemoteConfigSettings()
 	private let keychainEnvironment = Keychain(service: "brainwallet.environment")

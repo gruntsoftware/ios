@@ -43,8 +43,7 @@ struct SyncSubBentoView: View {
                                 Spacer()
                                 Image(viewModel.peerSyncMode == .random_mainnet ?
                                       "main-network-icon" :"trusted-icon")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: syncModeIconSize,
                                            height: syncModeIconSize,
                                            alignment: .bottomLeading)
@@ -93,8 +92,7 @@ struct SyncSubBentoView: View {
                                     .frame(alignment: .center)
                                     .foregroundColor(.white)
                                 Image(systemName: "xmark.circle")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: progressIconSize,
                                            height: progressIconSize,
                                            alignment: .center)
@@ -104,8 +102,7 @@ struct SyncSubBentoView: View {
                                     .frame(alignment: .center)
                                     .foregroundColor(.white)
                                 Image(systemName: "checkmark.circle")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: progressIconSize,
                                            height: progressIconSize,
                                            alignment: .trailing)

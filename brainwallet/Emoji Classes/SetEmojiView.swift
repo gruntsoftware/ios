@@ -9,26 +9,25 @@
 import SwiftUI
 
 struct SetEmojiView: View {
-    
+
     let seedWord: String
     var viewIndex: Int
-    
+
     @Binding
    var emoji: String
-    
+
     @State
     private var shouldShowSeedWord: Bool = false
-     
+
     @Binding
     var isSelected: Bool
-    
+
     @Binding
     var shouldShowWord: Bool
 
     /// False while this page is off-screen so the keyboard doesn't pop early.
     var isActive: Bool = true
 
-    
     init(isSelected: Binding<Bool>,
          seedWord: String,
          emojiString: Binding<String>,
@@ -42,17 +41,17 @@ struct SetEmojiView: View {
         self.seedWord = seedWord
         self.viewIndex = viewIndex
     }
-    
+
     var body: some View {
         VStack {
-            
+
             Button(action: {
                 isSelected.toggle()
             }) {
                 if shouldShowWord {
                     HStack {
                         ZStack {
-                            
+
                             RoundedRectangle(cornerRadius: 16.0)
                                 .stroke(isSelected ? .white :.clear, lineWidth: 2.0)
                             Text(seedWord)
@@ -83,16 +82,16 @@ struct SetEmojiView: View {
                 } else {
                     HStack {
                         ZStack {
-                            
+
                             RoundedRectangle(cornerRadius: 16.0)
                                 .stroke(isSelected ? .white :.clear, lineWidth: 2.0)
-                                
+
                                 EmojiTextField(text: $emoji,
                                                userPrefersDarkTheme: .constant(true),
                                                isFirstResponder: isSelected && isActive,
                                                onBeginEditing: { isSelected = true })
                                     .onChange(of: emoji) { _,_ in
-                                        
+
                                         if !emoji.isEmpty {
                                             let firstCharIndex = emoji.index(emoji.startIndex, offsetBy: 1)
                                             let firstChar = String(emoji[..<firstCharIndex])

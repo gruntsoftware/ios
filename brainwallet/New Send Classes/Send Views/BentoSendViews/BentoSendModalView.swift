@@ -108,7 +108,7 @@ struct BentoSendModalView: View {
     }
 
     var body: some View {
-        GeometryReader { geometry in
+        GeometryReader { _ in
             let subViewPad = 20.0
             ZStack {
                 backgroundColor.edgesIgnoringSafeArea(.all)

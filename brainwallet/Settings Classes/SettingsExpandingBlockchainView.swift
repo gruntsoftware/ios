@@ -19,7 +19,6 @@ struct SettingsExpandingBlockchainView: View {
 
     @State
     private var willSync: Bool = false
-     
 
     private var title: String
 
@@ -61,8 +60,7 @@ struct SettingsExpandingBlockchainView: View {
                         impactMed.impactOccurred()
                     }) {
                         Image(systemName: "chevron.down")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: expandArrowSize, height: expandArrowSize)
                             .foregroundColor(BrainwalletColor.content)
                             .rotationEffect(Angle(degrees: shouldExpandBlockchain ? 180 : 0))

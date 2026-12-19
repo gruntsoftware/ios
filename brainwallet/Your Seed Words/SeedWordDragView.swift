@@ -41,8 +41,7 @@ struct SeedWordDragView: View {
 					.padding([.leading, .trailing], wordPad)
 
 				Image(systemName: "square.grid.4x3.fill")
-					.resizable()
-					.aspectRatio(contentMode: .fit)
+					.resizable().scaledToFit()
 					.rotationEffect(Angle(degrees: 90))
 					.modifier(BWIPSThin(size: 11.0))
 					.frame(width: buttonSize,

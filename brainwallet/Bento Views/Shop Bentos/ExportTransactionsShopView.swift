@@ -44,8 +44,7 @@ struct ExportTransactionsShopView: View {
                         .foregroundStyle(textColor)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Image("shop_export")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                        .resizable().scaledToFit()
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .offset(x: geometry.size.width * 0.25,
                                 y: geometry.size.height * 0.1)

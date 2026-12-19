@@ -86,8 +86,7 @@ struct TopUpSetAmountView: View {
                         }) {
                             HStack {
                                 Image(systemName: "arrow.backward")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: squareImageSize,
                                            height: squareImageSize,
                                            alignment: .center)

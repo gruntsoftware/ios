@@ -8,16 +8,16 @@
 import SwiftUI
 
 struct RowHowToSetEmoji: View {
-    
+
     let rowTitle: String
     let rowDescription: String
     let iconName: String
     let rowIndex: Int
     var body: some View {
-        GeometryReader { geometry in
+        GeometryReader { _ in
             let iconBorderRatio = 2.3
             let iconSize: CGFloat = 26.0
-            
+
             HStack {
                 ZStack(alignment: .center) {
                     Ellipse()
