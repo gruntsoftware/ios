@@ -5,16 +5,16 @@
 //  Copyright © 2026 Grunt Software, LTD. All rights reserved.
 //
 
-import SwiftUI
-import MessageUI
 import FirebaseAnalytics
+import MessageUI
+import SwiftUI
 
-/// Modal for inviting someone to Brainwallet. The message is prefilled with
-/// `ShareInvite.downloadURL` and can be edited before it is copied or sent.
+/// Modal for inviting someone to Brainwallet. The message comes from the Remote Config key
+/// `share_message_content` and can be edited before it is copied or sent.
 struct ShareView: View {
 
     @State
-    private var message: String = ShareInvite.defaultMessage
+    private var message: String = ShareInvite.message
 
     @State
     private var isExpanded: Bool = false
@@ -128,10 +128,11 @@ struct ShareView: View {
     }
 
     /// App names, so they are not translated.
-    @ViewBuilder
-    private func shareAppButton(title: String,
-                                identifier: String,
-                                action: @escaping () -> Void) -> some View {
+    private func shareAppButton(
+        title: String,
+        identifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
             Text(verbatim: title)
                 .font(.ibmPlexSansSemiBold(size: 17.0))
@@ -192,7 +193,7 @@ private struct MessageComposeView: UIViewControllerRepresentable {
         return composer
     }
 
-    func updateUIViewController(_ uiViewController: MFMessageComposeViewController, context: Context) {}
+    func updateUIViewController(_: MFMessageComposeViewController, context _: Context) {}
 
     final class Coordinator: NSObject, MFMessageComposeViewControllerDelegate {
 
@@ -202,8 +203,10 @@ private struct MessageComposeView: UIViewControllerRepresentable {
             self.onFinish = onFinish
         }
 
-        func messageComposeViewController(_ controller: MFMessageComposeViewController,
-                                          didFinishWith result: MessageComposeResult) {
+        func messageComposeViewController(
+            _: MFMessageComposeViewController,
+            didFinishWith _: MessageComposeResult
+        ) {
             onFinish()
         }
     }

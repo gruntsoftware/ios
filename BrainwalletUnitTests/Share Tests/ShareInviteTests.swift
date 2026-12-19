@@ -8,6 +8,31 @@ final class ShareInviteTests: XCTestCase {
         XCTAssertTrue(ShareInvite.defaultMessage.contains(ShareInvite.downloadURL))
     }
 
+    func testShareMessageKeyMatchesAndroidAndTheDefaults() throws {
+        let shareKey = RemoteConfigKeys.keyShareMessageContent.rawValue
+        XCTAssertEqual(shareKey, "share_message_content")
+
+        let defaultsURL = try XCTUnwrap(Bundle(for: RemoteConfigHelper.self)
+            .url(forResource: "remote-config-defaults", withExtension: "plist"))
+        let defaults = try XCTUnwrap(NSDictionary(contentsOf: defaultsURL) as? [String: Any])
+        let bundledMessage = try XCTUnwrap(defaults[shareKey] as? String)
+        XCTAssertTrue(bundledMessage.contains(ShareInvite.downloadURL))
+    }
+
+    func testMessageUsesTheRemoteConfigValueTrimmed() {
+        XCTAssertEqual(
+            ShareInvite.message(remoteValue: "  Try Brainwallet: https://download.brainwallet.co\n"),
+            "Try Brainwallet: https://download.brainwallet.co"
+        )
+    }
+
+    func testMessageFallsBackWhenRemoteConfigIsBlank() {
+        XCTAssertEqual(ShareInvite.message(remoteValue: ""), ShareInvite.defaultMessage)
+        XCTAssertEqual(ShareInvite.message(remoteValue: " \n\t"), ShareInvite.defaultMessage)
+        // The test host has no Firebase app, so the live value falls back too.
+        XCTAssertEqual(ShareInvite.message, ShareInvite.defaultMessage)
+    }
+
     func testWhatsAppURLOpensTheSendScreen() throws {
         let url = try XCTUnwrap(ShareInvite.whatsAppURL(text: "Hi"))
         XCTAssertEqual(url.absoluteString, "whatsapp://send?text=Hi")

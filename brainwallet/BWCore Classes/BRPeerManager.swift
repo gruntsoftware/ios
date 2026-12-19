@@ -97,7 +97,7 @@ class BRPeerManager {
 
 	private func applyApiPeers() {
 		let useApiPeers = syncMode == .random_mainnet &&
-			RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.KEY_FEATURE_SELECTED_PEERS_ENABLED.rawValue,
+			RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.keyFeatureSelectedPeersEnabled.rawValue,
 			                                          defaultValue: true)
 		let filterMode = BWPeerManagerFilterMode(cPointer)
 
