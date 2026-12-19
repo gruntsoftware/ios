@@ -41,6 +41,21 @@ Tired of watching charts? Take a break with the free mini-games in the Bento Gam
 
 ## Release Notes
 
+### v3.12.1
+- **Share tab**: the center of the bottom bar is now Share, to invite friends by Messages, WhatsApp or a copied message. The bottom bar is redrawn with five evenly spaced items.
+- Fixed a crash when drawing a transaction row, and a crash when a web page asked for the microphone.
+- Fixed sync hanging after switching the filter mode while syncing; core updated to 31cca6e.
+- The send progress dots fill at the right step.
+
+### v3.12.0
+- **Compact filter sync**: the wallet syncs with BIP157/158 compact block filters, matched against your addresses on the device, so peers don't learn your addresses. Restores are faster and use far less CPU, and once synced the app keeps 3 peers instead of 8.
+- **Filter mode switch**: Settings > Litecoin lets you choose Compact (the default) or Bloom, the legacy mode. The sync bar shows which one is in use.
+- **Full sync keeps its progress**: relaunching during a full blockchain sync now resumes it, instead of showing it as complete.
+- **Update notice**: the app tells you when a newer version is in the App Store, with a button to open it.
+- **Lighter on memory**: oversized images are resized to the size they're shown at (the send tutorial artwork went from 84 MB to 3.6 MB in memory), and formatters, QR code rendering and transaction lookups are shared or cached.
+- Bitrefill shop messages are checked by the private library's `BitrefillHandler`, and AppsFlyer now starts its session reliably.
+- Refreshed translations and core updated to 72f85a6.
+
 ### v3.11.1
 - **Fresher Litecoin peers**: sync gets up-to-date peers from the Brainwallet nodes API, with a refreshed built-in peer list as backup.
 - **Confirmed sends**: a send only counts as done once the network relays it back, with "Sending…" progress and a clear error if it fails.

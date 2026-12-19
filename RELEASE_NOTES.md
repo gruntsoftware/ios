@@ -1,54 +1,44 @@
-# Brainwallet iOS v3.11.1
+# Brainwallet iOS v3.12.1
 
-Release candidate, cut from `develop` at `243f61c` on `release/v3.11.1`. The build number will be filled in once the App Store build is chosen (the latest TestFlight build synced to `develop` is 2602380).
+Release candidate, cut from `develop` at `622e56f` (#279) plus a version bump, on `release/v3.12.1`. The project's build number is 2602403; the App Store build will be filled in once it's chosen.
 
 ## Highlights
 
-### Fresher Litecoin peers
-- Core's built-in peer list is refreshed to 26 nodes that passed a bloom filter check on mainnet; only 16 of the old 108 still worked as SPV peers. Peers that reject bloom filters or aren't synced aren't picked again (#230, gruntsoftware/core#29).
-- Before every `connect()`, the app fetches `api.grunt.ltd/v1/litecoin/nodes` and passes its peers to core's `BRPeerManagerSetApiPeers`, with the built-in list kept as backup (#231). The new `ApiPeersRepository` caches peers for 6 hours, times out after 8 seconds, falls back to the stale cache, and waits 5 minutes after a failed request.
-- Skipped for trusted-node users. Controlled by the `feature_selected_peers_enabled` Remote Config flag (same key as Android), on by default in code.
-- `Modules/core` is now at the v10.5.0 release, `7523c2a` (#232).
-
-### Confirmed sends
-- A send only counts as done once a peer relays the transaction back, not as soon as a peer asks for it. A send no peer relays is removed from the wallet, so the next send can't build on its change (#225, gruntsoftware/core#28).
-- The confirm screen shows "Sending…" with a spinner, and an alert for each failure, then brings the keypad back to retry.
-- A failed or cancelled Face ID / Touch ID prompt falls back to the PIN already entered. A failed PIN signature or a missing peer manager now reports an error instead of failing silently.
-
-### Shop bento pager (new)
-- The Shop bento is now a pager with no page indicator. It moves through four pages on its own, and a swipe restarts the pause (#240):
-  - **MoonPay**: animated MoonPay symbol; tapping opens Buy/Receive.
-  - **Export Transactions**: opens the export sheet (CSV or PDF). Hidden when the wallet has no transactions.
-  - **Trusted Node**: opens the Trusted Node purchase, or the IP setup if it's already purchased.
-  - **Card Refill**: the previous Shop bento.
-- New analytics events: `user_did_tap_moonpay_shop`, `user_did_tap_export_transactions_shop`, `user_did_tap_trusted_node_shop`.
-- New strings translated into all supported languages.
+### Share tab (new)
+- The center item of the bottom bar is now **Share**. It opens a sheet at 75% of the screen height with an editable invite message and three actions: **Copy**, **Messages** and **WhatsApp**. WhatsApp only shows when it's installed (`whatsapp` is added to `LSApplicationQueriesSchemes`). This is a port of gruntsoftware/android#354 (#279).
+- The message comes from the `share_message_content` Remote Config key (same key as Android). If it's blank, the app uses a built-in message with the download link, translated into all supported languages.
+- The bottom bar is now a custom bar of five evenly spaced items, with Liquid Glass on iOS 26 and a material background on earlier versions. Buy uses a new custom `money.bag` symbol.
+- New analytics events: `shared_messages`, `shared_whatsapp`.
 
 ## Fixes
-- **Peer thread crash:** core no longer double-decrements `peerThreadCount` on disconnect, which could free memory a peer thread was still using (#218, Crashlytics `a82fa4956025d87609f0f8ba2e87a11d`).
-- **Transaction rows after wipe and restore:** new transactions now show without relaunching the app. The old `kvStoreCoordinator` is cleared when the wallet manager is rebuilt (#233).
-- **Remote Config:** no crash when Firebase isn't configured. The update listener was inverted and never applied live updates; it now does. `ShopBentoViewModel` uses the shared helper (#235).
-- **Settings fiat:** the Fiat Currency row shows the saved currency instead of always USD (#223).
-
-## UI changes
-- The price pulses while a newly picked fiat price loads (#223).
-- Every bento gap is now the same 7pt, and the nav bar and tab icons have their own sizes (#224).
-- Balance bento height 105 → 120pt, game bento 120 → 115pt (#234, #239).
-- Narrower Sync button; the Trusted Node button keeps its width (#217).
-- Restore from seed copy and layout tidied, with translations (#238).
+- **Transaction row crash** (Crashlytics `21eb1228`, 3.12.0): a row could read a transaction the core had already freed or replaced. `Transaction` is now a struct that copies everything it needs from the core when it's built, and the list is built from copies of the core's transactions (#274, #275, #276).
+- **Microphone permission crash** (Crashlytics `5ac8785e`, 3.11.1): a web page asking for the microphone crashed the app because `NSMicrophoneUsageDescription` was missing. The key is added, and web views now refuse microphone requests (#278).
+- **Sync hanging after a filter mode switch:** switching between Compact and Bloom while syncing could leave the progress bar stuck. Core at `31cca6e` fixes `BRPeerManagerDisconnect()` hanging when it follows a connect (core #48) and a stack overflow when a block connects a long orphan chain (core #47) (#271).
+- **Send progress dots:** each dot and its check now fill at their own step instead of one step late (#277).
 
 ## Other changes
-- Removed the unused BGTask identifier and `processing` background mode from `Info.plist` (#236).
-- CI: TestFlight builds publish from `develop` daily, with every merged PR listed in What to Test; the build number syncs back to `develop` each day (#220, #221, #223, #227, #228).
-- Version bumped to 3.11.1 (#222).
+- Remote Config key enum cases renamed to camelCase; SwiftFormat run on the files #279 touched.
+- CI: the CircleCI unit tests run (#272, #273).
+- Version 3.12.1, build 2602403.
+
+## Not yet checked on a device
+- The Share sheet's corners and the new bottom bar on iOS 26 and on an earlier iOS.
+- Messages and WhatsApp sharing on a device with both installed.
+
+## Known CI issue
+- `testShareMessageKeyMatchesAndroidAndTheDefaults` fails in CI because the `REMOTE_CONFIG_DEFAULTS` secret doesn't yet contain `share_message_content`. The plist is too large for CircleCI's 32,000-character limit on an environment variable as plain base64, so the secret needs to be stored gzip-compressed (with a matching change to `ci_post_clone.sh`) or the test loosened.
 
 ## App Store "What's New"
-> - Faster, more reliable connections to the Litecoin network.
-> - Sends now confirm with the network, with progress and clear errors.
-> - A new Shop with MoonPay, transaction export and Trusted Node.
-> - Crash fixes and other improvements.
+> • New center 'Share' tab to connect with the community
+> • Minor layout updates
+
+Promotional Text:
+> Connect with your friends and family
+> New "Share" tab makes connecting with the community easy.
+
+Uploaded to App Store Connect for en-US and 22 other locales.
 
 ## Comparison basis
-Changes are listed against `v3.11.0` (`94c93ca`). #217 and #218 were merged after the v3.11.0 build was uploaded, so they ship in this release.
+Changes are listed against `v3.12.0`, the last App Store release.
 
-Full changelog: https://github.com/gruntsoftware/ios/compare/v3.11.0...release/v3.11.1
+Full changelog: https://github.com/gruntsoftware/ios/compare/v3.12.0...v3.12.1
