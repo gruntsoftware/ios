@@ -91,6 +91,14 @@ struct NewMainView: View {
 
     private let bentoStackSpacing = 7.0
 
+    private let bottomTabFont: CGFloat = 13.0
+
+    private let bottomTabIconSize: CGFloat = 19.0
+
+    private let bottomTabIconWeight: Font.Weight = .bold
+
+    private let bottomBarHeight: CGFloat = 72.0
+
     private let buttonPlatformFactor: CGFloat = 2.1
 
     private let noSendTitle = String(localized: "Send is Disabled")
@@ -142,6 +150,31 @@ struct NewMainView: View {
         return exportViewModel.transactionData
     }
 
+    private var historyIconName: String {
+        shouldShowTransactionDetail ? "house" : "clock.arrow.trianglehead.2.counterclockwise.rotate.90"
+    }
+
+    /// One bottom bar item: icon over label, filling an equal share of the bar's width.
+    private func bottomBarItem(icon: Image, title: LocalizedStringKey, isDimmed: Bool = false) -> some View {
+        let color = isDimmed ? BrainwalletColor.content.opacity(0.3) : BrainwalletColor.content
+        return VStack(spacing: 0) {
+            icon
+                .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
+                .frame(width: bottomTabIconSize, height: bottomTabIconSize)
+                .foregroundColor(color)
+                .padding(3)
+
+            Text(title)
+                .modifier(BWIPSRegularStatic(size: bottomTabFont))
+                .foregroundStyle(color)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .contentTransition(.opacity)
+        }
+        .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+    }
+
     // No emojis: pick the first 3. With 3 set, emojis 4 - 6 wait until 2 games are played
     private func saveEmojisOrLaunchGame() {
         let emojiCount = newMainViewModel.walletManager?.emojiStringCount() ?? 0
@@ -170,8 +203,6 @@ struct NewMainView: View {
             let sheetContentHeight = height * 0.7
             let navTabIconSize: CGFloat = 18.0
             let navTabIconWeight: Font.Weight = .regular
-            let bottomTabIconSize: CGFloat = 17.0
-            let bottomTabIconWeight: Font.Weight = .light
 
             let content = BrainwalletColor.content
             NavigationStack {
@@ -321,115 +352,61 @@ struct NewMainView: View {
                         .accessibilityIdentifier("settingsButton")
                         .padding(6)
                     }
-
-                    ToolbarItem(placement: .bottomBar) {
-                        HStack(spacing: 0) {
-                            Spacer()
-                            Button(action: {
-                                userDidTapSend.toggle()
-                            }, label: {
-                                VStack(spacing: 0) {
-                                    Image(systemName: "paperplane")
-                                        .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
-                                        .frame(width: bottomTabIconSize, height: bottomTabIconSize)
-                                        .foregroundColor( walletIsSyncing ? content.opacity(0.3) : content)
-                                        .padding(5)
-
-                                    Text("Send")
-                                        .modifier(BWIPSSemiBold(size: 18.0))
-                                        .foregroundStyle(walletIsSyncing ? content.opacity(0.3) : content)
-                                }
-                            })
-                            .disabled(walletIsSyncing)
-                            .accessibilityIdentifier("sendTabBarItem")
-
-                            Spacer()
-
-                            Button(action: {
-                                userDidTapBuyReceive.toggle()
-                            }, label: {
-                                VStack(spacing: 0) {
-                                    Image(systemName: "arrow.left.arrow.right")
-                                        .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
-                                        .frame(width: bottomTabIconSize, height: bottomTabIconSize)
-                                        .foregroundColor(content)
-                                        .padding(5)
-
-                                    Text("Buy/Receive")
-                                        .modifier(BWIPSSemiBold(size: 18.0))
-                                        .foregroundStyle(content)
-                                }
-                            })
-                            .accessibilityIdentifier("buyReceiveTabBarItem")
-
-                            Spacer()
-
-                            Button(action: {
-                                userDidTapShare.toggle()
-                            }, label: {
-                                VStack(spacing: 0) {
-                                    Image(systemName: "message")
-                                        .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
-                                        .frame(width: bottomTabIconSize, height: bottomTabIconSize)
-                                        .foregroundColor(content)
-                                        .padding(5)
-
-                                    Text("Share")
-                                        .modifier(BWIPSSemiBold(size: 18.0))
-                                        .foregroundStyle(content)
-                                }
-                            })
-                            .accessibilityIdentifier("shareBarItem")
-
-                            Spacer()
-
-                            Button(action: saveEmojisOrLaunchGame, label: {
-                                VStack(spacing: 0) {
-                                    Image(systemName: "gamecontroller")
-                                        .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
-                                        .frame(width: bottomTabIconSize, height: bottomTabIconSize)
-                                        .foregroundColor(content)
-                                        .padding(5)
-
-                                    Text("Game Hub")
-                                        .modifier(BWIPSSemiBold(size: 18.0))
-                                        .foregroundStyle(content)
-                                }
-                            })
-                            .accessibilityIdentifier("gameHubTabBarItem")
-
-                            Spacer()
-
-                            Button(action: {
-                                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
-                                    shouldShowTransactionDetail.toggle()
-                                }
-                            }, label: {
-                                VStack(alignment: .center, spacing: 0) {
-                                    Image(systemName: shouldShowTransactionDetail ? "house" : "clock.arrow.trianglehead.2.counterclockwise.rotate.90")
-                                        .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
-                                        .frame(width: bottomTabIconSize, height: bottomTabIconSize)
-                                        .foregroundColor(content)
-                                        .padding(5)
-                                        .animation(.easeInOut, value: shouldShowTransactionDetail)
-
-                                    Text(shouldShowTransactionDetail ? " Home " :"History")
-                                        .modifier(BWIPSSemiBold(size: 18.0))
-                                        .foregroundStyle(content)
-                                        .contentTransition(.opacity)
-                                        .animation(.easeInOut, value: shouldShowTransactionDetail)
-                                }
-                            })
-                            .disabled(disableTransactionDetail)
-                            .accessibilityIdentifier("historyHubTabBarItem")
-
-                            Spacer()
-                        }
-                        .padding(.vertical, 8) // +4pt capsule height so the labels aren't cropped
-                        .frame(width: geometry.size.width - 2 * (bentoPadding + 20))
-                    }
                 }
-                .modifier(BottomBarBackgroundModifier())
+                .safeAreaInset(edge: .bottom) {
+                    /// Equal-width columns: the 3rd item sits at the centre and the
+                    /// 1st and 5th are the same distance from it, whatever the label widths.
+                    HStack(spacing: 0) {
+                        Button(action: {
+                            userDidTapSend.toggle()
+                        }, label: {
+                            bottomBarItem(
+                                icon: Image(systemName: "paperplane"),
+                                title: "Send",
+                                isDimmed: walletIsSyncing
+                            )
+                        })
+                        .disabled(walletIsSyncing)
+                        .accessibilityIdentifier("sendTabBarItem")
+
+                        Button(action: {
+                            userDidTapBuyReceive.toggle()
+                        }, label: {
+                            bottomBarItem(icon: Image("money.bag"), title: "Buy")
+                        })
+                        .accessibilityIdentifier("buyReceiveTabBarItem")
+
+                        Button(action: {
+                            userDidTapShare.toggle()
+                        }, label: {
+                            bottomBarItem(icon: Image(systemName: "message"), title: "Share")
+                        })
+                        .accessibilityIdentifier("shareBarItem")
+
+                        Button(action: saveEmojisOrLaunchGame, label: {
+                            bottomBarItem(icon: Image(systemName: "gamecontroller"), title: "Game Hub")
+                        })
+                        .accessibilityIdentifier("gameHubTabBarItem")
+
+                        Button(action: {
+                            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                                shouldShowTransactionDetail.toggle()
+                            }
+                        }, label: {
+                            bottomBarItem(
+                                icon: Image(systemName: historyIconName),
+                                title: shouldShowTransactionDetail ? " Home " : "History"
+                            )
+                                .animation(.easeInOut, value: shouldShowTransactionDetail)
+                        })
+                        .disabled(disableTransactionDetail)
+                        .accessibilityIdentifier("historyHubTabBarItem")
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: bottomBarHeight)
+                    .modifier(BottomBarGlassModifier())
+                    .padding(.horizontal, bentoPadding + 16)
+                }
                 .onAppear {
                     userPrefersDarkTheme = newMainViewModel.userPrefersDarkMode
                     mainGradientStyle = userPrefersDarkTheme ? .darkStyle : .lightStyle
@@ -627,13 +604,13 @@ struct NewMainView: View {
     }
 }
 
-/// iOS 26+ uses the system Liquid Glass bottom bar; earlier versions keep the transparent bar.
-private struct BottomBarBackgroundModifier: ViewModifier {
+/// The bottom bar's background: Liquid Glass on iOS 26+, a thin material capsule before it.
+private struct BottomBarGlassModifier: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
-            content
+            content.glassEffect(.regular, in: .capsule)
         } else {
-            content.toolbarBackground(.hidden, for: .bottomBar)
+            content.background(.ultraThinMaterial, in: Capsule())
         }
     }
 }
