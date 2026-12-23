@@ -35,6 +35,9 @@ class LockScreenViewModel: ObservableObject, Subscriber {
 
     var didTapWipeWallet: ((Bool) -> Void)?
 
+    /// When the lockout after too many wrong PINs ends (interval since 1970), 0 if there isn't one
+    var walletDisabledUntil: (() -> TimeInterval)?
+
     var isPresentedForLock: Bool = false
 
 	// MARK: - Public Variables

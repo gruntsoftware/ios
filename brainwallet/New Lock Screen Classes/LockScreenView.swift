@@ -76,6 +76,20 @@ struct LockScreenView: View {
                         .animation(.spring(response: 0.15, dampingFraction: 0.1, blendDuration: 0.2), value: startShake)
                         .padding(.bottom, 20.0)
 
+                    // Checked every second so the message goes away when the lockout ends
+                    TimelineView(.periodic(from: .now, by: 1.0)) { context in
+                        let disabledUntil = Date(timeIntervalSince1970: viewModel.walletDisabledUntil?() ?? 0)
+                        if disabledUntil > context.date {
+                            let endTime = disabledUntil.formatted(date: .abbreviated, time: .shortened)
+                            Text("Too many wrong PINs. Try again after \(endTime).")
+                                .modifier(BWIPSSemiBold(size: 15.0, lineLimit: 3))
+                                .multilineTextAlignment(.center)
+                                .foregroundColor(BrainwalletColor.chili)
+                                .padding([.leading, .trailing], 24.0)
+                                .accessibilityIdentifier("walletDisabledMessage")
+                        }
+                    }
+
                     Spacer()
                     PasscodeGridView(digits: $pinDigits,
                                      userPrefersDarkMode: $userPrefersDarkMode)
