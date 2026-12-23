@@ -36101,6 +36101,136 @@
         }
       }
     },
+    "Too many wrong PINs. Try again after %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محاولات كثيرة خاطئة لإدخال PIN. حاول مرة أخرى بعد %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu viele falsche PIN-Eingaben. Versuchen Sie es nach folgendem Zeitpunkt erneut: %@."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demasiados PIN incorrectos. Intenta de nuevo después del %@."
+          }
+        },
+        "fa-IR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعداد PINهای اشتباه بیش از حد است. پس از %@ دوباره تلاش کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trop de codes PIN incorrects. Réessayez après le %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बहुत अधिक गलत PIN दर्ज किए गए। %@ के बाद पुनः प्रयास करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terlalu banyak PIN yang salah. Coba lagi setelah %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troppi PIN errati. Riprova dopo questa data: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PINの入力を何度も間違えました。%@以降にもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잘못된 PIN을 너무 많이 입력했습니다. %@ 이후에 다시 시도해 주세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te veel onjuiste PIN-codes. Probeer het opnieuw na %@."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬਹੁਤ ਜ਼ਿਆਦਾ ਗਲਤ PIN ਦਰਜ ਕੀਤੇ ਗਏ। %@ ਤੋਂ ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zbyt wiele błędnych kodów PIN. Spróbuj ponownie po: %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muitos PINs incorretos. Tente novamente após %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком много неверных PIN-кодов. Повторите попытку после: %@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För många felaktiga PIN-koder. Försök igen efter %@."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ป้อน PIN ผิดหลายครั้งเกินไป โปรดลองอีกครั้งหลังจาก %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çok fazla yanlış PIN girildi. Şu tarihten sonra tekrar deneyin: %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забагато неправильних PIN-кодів. Спробуйте ще раз після: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PIN 输入错误次数过多。请在 %@ 之后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PIN 輸入錯誤次數過多。請在 %@ 之後重試。"
+          }
+        }
+      }
+    },
     "Top up in 5 minutes with our partner" : {
       "localizations" : {
         "ar" : {
