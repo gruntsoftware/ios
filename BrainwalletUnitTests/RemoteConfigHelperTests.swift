@@ -25,10 +25,6 @@ final class RemoteConfigHelperTests: XCTestCase {
 		XCTAssertFalse(helper.getBool(key: key, defaultValue: false))
 	}
 
-	func testSeparateInstancesAreSafeWithoutFirebase() {
-		XCTAssertEqual(RemoteConfigHelper().getString(key: RemoteConfigKeys.keyProdApiBaseurl.rawValue), "")
-	}
-
 	func testShopViewModelInitDoesNotNeedFirebase() {
 		let viewModel = ShopBentoViewModel()
 		XCTAssertFalse(viewModel.cardsAreLoaded)

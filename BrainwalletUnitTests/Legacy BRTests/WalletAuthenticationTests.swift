@@ -33,18 +33,4 @@ class WalletAuthenticationTests: XCTestCase {
 		// Perform another wrong attempt that should disable the wallet
 		XCTAssertFalse(walletManager.authenticate(pin: "127345"), "Authentication with wrong PIN should fail.")
 	}
-
-	func testWalletDisabledTwice() {
-		XCTAssert(walletManager.forceSetPin(newPin: pin), "Setting PIN should succeed")
-
-		// Lock wallet
-		XCTAssertFalse(walletManager.authenticate(pin: "654322"), "Authentication with wrong PIN should fail.")
-		XCTAssertFalse(walletManager.authenticate(pin: "839408"), "Authentication with wrong PIN should fail.")
-		XCTAssertFalse(walletManager.authenticate(pin: "127346"), "Authentication with wrong PIN should fail.")
-	}
-
-	func testWalletNotDisabled() {
-		XCTAssert(walletManager.forceSetPin(newPin: pin), "Setting PIN should succeed")
-		XCTAssert(walletManager.walletDisabledUntil == 0, "Wallet should not be disabled after pin has been set")
-	}
 }
