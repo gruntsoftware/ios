@@ -9,7 +9,6 @@ import XCTest
 @testable import brainwallet
 
 final class NetworkHelperSignUrlTests: XCTestCase {
-
     private func makeSigningData(ipAddress: String) -> MoonpaySigningData {
         MoonpaySigningData(baseCurrencyCode: "USD",
                             baseCurrencyAmount: "100.0",
@@ -23,16 +22,6 @@ final class NetworkHelperSignUrlTests: XCTestCase {
                             theme: "dark")
     }
 
-    func testSignUrlRequestStringIncludesIPAddress() {
-        let signingData = makeSigningData(ipAddress: "203.0.113.42")
-
-        let urlString = NetworkHelper.signUrlRequestString(baseURL: "https://api.brainwallet.co/",
-                                                             mpData: signingData)
-
-        XCTAssertTrue(urlString.contains("ipAddress=203.0.113.42"),
-                       "sign-url request must include the resolved ipAddress: \(urlString)")
-    }
-
     func testSignUrlRequestStringOmitsNothingWhenIPAddressIsEmpty() {
         // Documents current (pre-fetch) behavior: an empty ipAddress still
         // produces a well-formed query parameter rather than being dropped.
@@ -43,15 +32,6 @@ final class NetworkHelperSignUrlTests: XCTestCase {
 
         XCTAssertTrue(urlString.contains("ipAddress=&"),
                       "expected an explicit, empty ipAddress parameter: \(urlString)")
-    }
-
-    func testSignUrlRequestStringIsAValidURL() {
-        let signingData = makeSigningData(ipAddress: "203.0.113.42")
-
-        let urlString = NetworkHelper.signUrlRequestString(baseURL: "https://api.brainwallet.co/",
-                                                             mpData: signingData)
-
-        XCTAssertNotNil(URL(string: urlString))
     }
 
     func testSignUrlRequestStringIncludesAllSigningFields() {

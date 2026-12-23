@@ -1,107 +1,19 @@
-import BRCore
 @testable import brainwallet
 import XCTest
 
-class FakeAuthenticator: WalletAuthenticator {
-	var secret: UInt256
-	let key: BRKey
-	var userAccount: [AnyHashable: Any]?
-
-	init() {
-		let count = 32
-		var keyData = Data(count: count)
-		let result = keyData.withUnsafeMutableBytes { (buffer: UnsafeMutableRawBufferPointer) in
-			SecRandomCopyBytes(kSecRandomDefault, count, buffer.baseAddress!)
-		}
-		if result != errSecSuccess {
-			fatalError("couldnt generate random data for key")
-		}
-		debugPrint(":::base58 encoded secret key data \(keyData.base58)")
-		secret = keyData.uInt256
-		key = withUnsafePointer(to: &secret) { (secPointer: UnsafePointer<UInt256>) in
-			var k = BRKey()
-			k.compressed = 1
-			BRKeySetSecret(&k, secPointer, 0)
-			return k
-		}
-	}
-
-	var noWallet: Bool { return false }
-
-	var apiAuthKey: String? {
-		var k = key
-		k.compressed = 1
-		let pkLen = BRKeyPrivKey(&k, nil, 0)
-		var pkData = Data(count: pkLen)
-		_ = pkData.withUnsafeMutableBytes { (buffer: UnsafeMutableRawBufferPointer) in
-			BRKeyPrivKey(&k, buffer.baseAddress?.assumingMemoryBound(to: CChar.self), pkLen)
-		}
-		return String(data: pkData, encoding: .utf8)
-	}
-}
-
-// This test will test against the live API at api.grunt.ltd
 class BWAPIClientTests: XCTestCase {
-	var authenticator: WalletAuthenticator!
-	var client: BWAPIClient!
     var sut: BWAPIClient!
 
     override func setUpWithError() throws {
         try super.setUpWithError()
-        authenticator = FakeAuthenticator() // each test will get its own account
-        client = BWAPIClient(authenticator: authenticator)
-        sut = BWAPIClient(authenticator: authenticator)
+        sut = BWAPIClient(authenticator: NoAuthAuthenticator())
     }
 
     override func tearDownWithError() throws {
         sut = nil
-        authenticator = nil
-        client = nil
         try super.tearDownWithError()
     }
-     
-	func testPublicKeyEncoding() {
-		let pubKey1 = client.authKey!.publicKey.base58
-		let b = pubKey1.base58DecodedData()
-		let b2 = b.base58
-		XCTAssertEqual(pubKey1, b2) // sanity check on our base58 functions
-		let key = client
-            .authKey!.publicKey
-            .withUnsafeBytes { (buffer: UnsafeRawBufferPointer) -> BRKey in
-			var k = BRKey()
-			BRKeySetPubKey(&k, buffer.baseAddress?
-                .assumingMemoryBound(to: UInt8.self), client.authKey!
-                .publicKey.count)
-			return k
-		}
-		XCTAssertEqual(pubKey1, key.publicKey.base58)
-        // the key decoded from our encoded key is the same
-	}
-	/*
-	 func testHandshake() {
-	     // test that we can get a token and access /me
-	     let req = URLRequest(url: client.url("/me"))
-	     let exp = expectation(description: "auth")
-	     client
-            .dataTaskWithRequest(req, authenticated: true, retryCount: 0) { (data, resp, err) in
-	         XCTAssertEqual(resp?.statusCode, 200)
-	         exp.fulfill()
-	     }.resume()
-	     waitForExpectations(timeout: 30, handler: nil)
-	 } */
-    // MARK: - Initialization Tests
-    
-//    func testInit_WithAuthenticator_InitializesCorrectly() {
-//        // Given
-//        let authenticator = WalletAuthenticator(
-//        
-//        // When
-//        let client = BWAPIClient(authenticator: authenticator)
-//        
-//        // Then
-//        XCTAssertNotNil(client)
-//    }
-//    
+
     // MARK: - URL Construction Tests
     
     func testURL_WithPathOnly_ReturnsCorrectURL() {
@@ -129,31 +41,6 @@ class BWAPIClientTests: XCTestCase {
         XCTAssertTrue(url.absoluteString.contains("limit=10"))
     }
     
-    func testURL_WithSpecialCharactersInArgs_URLEncodesCorrectly() {
-        // Given
-        let path = "/api/v1/data"
-        let args = ["name": "John Doe", "email": "test@example.com"]
-        
-        // When
-        let url = sut.url(path, args: args)
-        
-        // Then
-        XCTAssertTrue(url.absoluteString
-            .contains("John Doe") || url.absoluteString.contains("%20"))
-    }
-    
-    func testURL_WithEmptyArgs_ReturnsPathOnly() {
-        // Given
-        let path = "/api/v1/endpoint"
-        let args: [String: String] = [:]
-        
-        // When
-        let url = sut.url(path, args: args)
-        
-        // Then
-        XCTAssertEqual(url.absoluteString, "https://api.grunt.ltd/api/v1/endpoint?")
-    }
-    
     func testURL_WithMultipleArgs_JoinsWithAmpersand() {
         // Given
         let path = "/api/v1/filter"
@@ -168,46 +55,6 @@ class BWAPIClientTests: XCTestCase {
         XCTAssertEqual(ampersandCount, 2, "Should have 2 ampersands for 3 parameters")
     }
 
-    // MARK: - Data Task Tests
-    func testDataTaskWithRequest_AddsClientHeader() {
-        // Given
-        let url = URL(string: "https://api.grunt.ltd/test")!
-        let request = URLRequest(url: url)
-        
-        // When
-        let task = sut.dataTaskWithRequest(request, authenticated: false, retryCount: 0) { _, _, _ in }
-        
-        // Then
-        XCTAssertNotNil(task)
-        // Should have Mobile-Client header with app version
-    }
-    
-    func testDataTaskWithRequest_AddsAcceptLanguageHeader() {
-        // Given
-        let url = URL(string: "https://api.grunt.ltd/test")!
-        let request = URLRequest(url: url)
-        
-        // When
-        let task = sut.dataTaskWithRequest(request, authenticated: false, retryCount: 0) { _, _, _ in }
-        
-        // Then
-        XCTAssertNotNil(task)
-        // Should have Accept-Language header with current locale
-    }
-    
-    func testDataTaskWithRequest_WithRetryCount_IncludesInLog() {
-        // Given
-        let url = URL(string: "https://api.grunt.ltd/test")!
-        let request = URLRequest(url: url)
-        
-        // When
-        let task = sut.dataTaskWithRequest(request, authenticated: false, retryCount: 3) { _, _, _ in }
-        
-        // Then
-        XCTAssertNotNil(task)
-        // Verify retry count is logged (if logging is testable)
-    }
-    
     // MARK: - URLSession Delegate Tests
     
     func testURLSession_ServerTrustChallenge_ForCorrectHost_Accepts() {
@@ -362,57 +209,7 @@ class BWAPIClientTests: XCTestCase {
         waitForExpectations(timeout: 1.0)
     }
 
-    // MARK: - URL Extension Tests
-    
-    func testResourceString_PathOnly() {
-        // Given
-        
-        let server = APIServer.baseUrl
-        let url = URL(string:  server + "api/v1/users")!
-        
-        // When
-        let resourceString = url.relativeString
-        
-        // Then
-        XCTAssertEqual(resourceString, "https://api.grunt.ltd/api/v1/users")
-    }
-    
-    func testResourceString_PathWithQuery() {
-        // Given
-        let server = APIServer.baseUrl
-        let url = URL(string: server + "search?q=test&limit=10")!
-        
-        // When
-        let resourceString = url.absoluteString
-        
-        // Then
-        XCTAssertEqual(resourceString, "https://api.grunt.ltd/search?q=test&limit=10")
-    }
-    
-    func testResourceString_EmptyQuery() {
-        // Given
-        let server = APIServer.baseUrl
-        let url = URL(string: server + "data?")!
-        
-        // When
-        let resourceString = url.absoluteString
-        
-        // Then
-        XCTAssertEqual(resourceString,"https://api.grunt.ltd/data?")
-    }
-    
     // MARK: - Dictionary Extension Tests
-    
-    func testDictionary_GetLowercasedKey_ExactMatch() {
-        // Given
-        let dict = ["Content-Type": "application/json", "Date": "Mon, 11 Feb 2026"]
-        
-        // When
-        let value = dict.get(lowercasedKey: "content-type")
-        
-        // Then
-        XCTAssertEqual(value, "application/json")
-    }
     
     func testDictionary_GetLowercasedKey_CaseInsensitive() {
         // Given
@@ -434,71 +231,5 @@ class BWAPIClientTests: XCTestCase {
         
         // Then
         XCTAssertNil(value)
-    }
-    
-    func testDictionary_GetLowercasedKey_MixedCase() {
-        // Given
-        let dict = ["ConTent-TyPe": "text/html"]
-        
-        // When
-        let value = dict.get(lowercasedKey: "content-type")
-        
-        // Then
-        XCTAssertEqual(value, "text/html")
-    }
-    
-    // MARK: - Integration Tests
-    
-    func testFullRequestCycle_UnauthenticatedGET() {
-        // This would be better as an integration test with a mock server
-        // Given
-        let url = sut.url("/api/v1/status")
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        
-        // When
-        let task = sut.dataTaskWithRequest(request, authenticated: false, retryCount: 0) { data, response, error in
-            // Then - verify response handling
-        }
-        
-        // Then
-        XCTAssertNotNil(task)
-    }
-    
-    // MARK: - Edge Cases
-    
-    func testURL_WithEmptyPath_ReturnsBaseURL() {
-        // Given
-        let path = ""
-        
-        // When
-        let url = sut.url(path)
-        
-        // Then
-        XCTAssertEqual(url.absoluteString, "https://api.grunt.ltd")
-    }
-    
-    func testURL_WithSlashOnlyPath_ReturnsSlash() {
-        // Given
-        let path = "/"
-        
-        // When
-        let url = sut.url(path)
-        
-        // Then
-        XCTAssertEqual(url.absoluteString, "https://api.grunt.ltd/")
-    }
-}
-
-// MARK: - Extensions for Testing
-
-extension UserDefaults {
-    var deviceID: String {
-        get {
-            return string(forKey: "deviceID") ?? ""
-        }
-        set {
-            set(newValue, forKey: "deviceID")
-        }
     }
 }

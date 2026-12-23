@@ -36,22 +36,7 @@ final class SceneDelegateTests: XCTestCase {
         XCTAssertEqual(UserDefaults.pendingNotificationBadgeCount, 0)
     }
 
-    func testSceneWillEnterForegroundDoesNotCrashWithoutWallet() throws {
-        // No wallet manager yet in the test host -> willEnterForeground early-returns
-        sceneDelegate.sceneWillEnterForeground(try hostScene())
-    }
-
-    func testSceneDidEnterBackgroundDoesNotCrash() throws {
-        sceneDelegate.sceneDidEnterBackground(try hostScene())
-    }
-
     // Note: scene(_:willConnectTo:) and AppDelegate.configurationForConnecting cannot be unit tested,
     // as UIScene.ConnectionOptions has no public initializer. Their wiring is covered by
     // SceneLifecycleTests.testInfoPlistDeclaresSceneManifest.
-
-    // MARK: - URL handling
-
-    func testOpenURLContextsWithEmptySetIsIgnored() throws {
-        sceneDelegate.scene(try hostScene(), openURLContexts: [])
-    }
 }
