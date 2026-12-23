@@ -50,8 +50,7 @@ struct SettingsExpandingGamesView: View {
                                     VStack {
                                         HStack {
                                             Image(systemName: "chevron.right")
-                                                .resizable()
-                                                .aspectRatio(contentMode: .fit)
+                                                .resizable().scaledToFit()
                                                 .frame(width: expandArrowSize, height: expandArrowSize)
                                                 .foregroundColor(BrainwalletColor.content)
                                                 .rotationEffect(Angle(degrees: shouldExpandGames ? 90 : 0))

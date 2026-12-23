@@ -18,8 +18,7 @@ struct AlertFailureView: View {
                 .background(BrainwalletColor.surface)
 
 			Image(systemName: "nosign")
-				.resizable()
-				.aspectRatio(contentMode: .fit)
+				.resizable().scaledToFit()
 				.frame(width: 40,
 				       height: 40,
 				       alignment: /*@START_MENU_TOKEN@*/ .center/*@END_MENU_TOKEN@*/)

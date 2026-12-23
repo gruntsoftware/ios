@@ -59,8 +59,7 @@ struct SettingsActionShareView: View {
                                                 .shadow(radius: 1.0, x: 2.0, y: 2.0)
 
                                         Image(systemName: willShareData ? action.isOnSystemImage : action.isOffSystemImage)
-                                            .resizable()
-                                            .aspectRatio(contentMode: .fit)
+                                            .resizable().scaledToFit()
                                             .frame(width: 30.0,
                                                    height: 30.0)
                                             .foregroundColor(BrainwalletColor.content)

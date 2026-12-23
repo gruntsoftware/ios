@@ -36,7 +36,6 @@ struct BrainwalletShop {
 
 }
 
-
 let explorerURLs = ["https://blockexplorer.one/litecoin/mainnet/tx/",
                     "https://litecoinspace.org/tx/",
                     "https://blockchair.com/litecoin/transaction/"]
@@ -164,5 +163,3 @@ struct LookupResponse: Decodable {
     struct Result: Decodable { let version: String; let trackViewUrl: String }
     let results: [Result]
 }
-
-

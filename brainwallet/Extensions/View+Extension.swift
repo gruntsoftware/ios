@@ -20,9 +20,9 @@ extension View {
 	///   - width: CGFloat
 	///   - cornerRadius: CGFloat
 	/// - Returns: ShapeStyle
-	public func addBorder<S>(_ content: S,
-	                         width: CGFloat = 1,
-	                         cornerRadius: CGFloat) -> some View where S: ShapeStyle {
+	public func addBorder<S: ShapeStyle>(_ content: S,
+	                                     width: CGFloat = 1,
+	                                     cornerRadius: CGFloat) -> some View {
 		let roundedRect = RoundedRectangle(cornerRadius: cornerRadius)
 		return clipShape(roundedRect)
 			.overlay(roundedRect.strokeBorder(content, lineWidth: width))
@@ -43,7 +43,6 @@ struct RoundedCorner: Shape {
 	}
 }
 
-
 // MARK: - Translucent sheet
 
 /// How tall a `translucentSheet` card is, mirroring the `.sheet` detents it replaces.
@@ -54,6 +53,8 @@ enum TranslucentSheetHeight {
 	case medium
 	/// A fixed height in points, like `.height(_:)`.
 	case height(CGFloat)
+	/// A share of the screen height, like `.fraction(_:)`.
+	case fraction(CGFloat)
 }
 
 extension View {
@@ -150,6 +151,8 @@ private struct TranslucentSheetModifier<SheetContent: View>: ViewModifier {
 		case .large: return geometry.size.height - 8.0
 		case .medium: return (geometry.size.height + geometry.safeAreaInsets.top) * 0.5
 		case let .height(points): return min(points, geometry.size.height)
+		case let .fraction(share):
+			return min((geometry.size.height + geometry.safeAreaInsets.top) * share, geometry.size.height)
 		}
 	}
 

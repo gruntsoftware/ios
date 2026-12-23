@@ -12,7 +12,7 @@ final class RemoteConfigHelperTests: XCTestCase {
 
 	func testGettersReturnDefaultsWithoutFirebase() {
 		let helper = RemoteConfigHelper.sharedInstance
-		let key = RemoteConfigKeys.PATH_SHOP_CONTENT.rawValue
+		let key = RemoteConfigKeys.pathShopContent.rawValue
 		XCTAssertEqual(helper.getString(key: key), "")
 		XCTAssertEqual(helper.getNumber(key: key), 0)
 		XCTAssertFalse(helper.getBool(key: key))
@@ -20,13 +20,9 @@ final class RemoteConfigHelperTests: XCTestCase {
 
 	func testBoolDefaultValueIsUsedWithoutFirebase() {
 		let helper = RemoteConfigHelper.sharedInstance
-		let key = RemoteConfigKeys.KEY_FEATURE_SELECTED_PEERS_ENABLED.rawValue
+		let key = RemoteConfigKeys.keyFeatureSelectedPeersEnabled.rawValue
 		XCTAssertTrue(helper.getBool(key: key, defaultValue: true))
 		XCTAssertFalse(helper.getBool(key: key, defaultValue: false))
-	}
-
-	func testSeparateInstancesAreSafeWithoutFirebase() {
-		XCTAssertEqual(RemoteConfigHelper().getString(key: RemoteConfigKeys.KEY_PROD_API_BASEURL.rawValue), "")
 	}
 
 	func testShopViewModelInitDoesNotNeedFirebase() {

@@ -1,7 +1,6 @@
 import BRCore
 import Foundation
 
-
 enum PeerSyncMode: String {
     case random_mainnet
     case trusted
@@ -10,12 +9,12 @@ enum PeerSyncMode: String {
 enum PeerFilterMode: String {
     case compact_filters = "Compact"
     case bloom_filters = "Bloom"
-    
+
     /// true → .compact_filters, false → .bloom_filters
     init(isCompact: Bool) {
         self = isCompact ? .compact_filters : .bloom_filters
     }
-    
+
     var isCompact: Bool {
         self == .compact_filters
     }
@@ -28,6 +27,11 @@ class BRPeerManager {
 	var falsePositiveRate: Double
     var syncMode: PeerSyncMode = .random_mainnet
 
+	// the fixed peer last given to core, nil before the first connect(). BRPeerManagerSetFixedPeer() disconnects every
+	// peer, so connect() only calls it when this changes: a disconnect while the last connect's peers are still opening
+	// their sockets could block the wallet queue, and it restarts a running sync for nothing
+	private var appliedFixedPeer: (address: Int, port: Int)?
+
 	init?(wallet: BRWallet,
 	      earliestKeyTime: TimeInterval,
 	      blocks: [BRBlockRef?], peers: [BRPeer],
@@ -39,7 +43,7 @@ class BRPeerManager {
 		self.listener = listener
 		self.cPointer = cPointer
 		falsePositiveRate = fpRate
-        
+
         applyFilterModePreference()
 
 		BRPeerManagerSetCallbacks(cPointer, Unmanaged.passUnretained(self).toOpaque(),
@@ -90,10 +94,10 @@ class BRPeerManager {
 		applyApiPeers()
 		BRPeerManagerConnect(cPointer)
 	}
- 
+
 	private func applyApiPeers() {
 		let useApiPeers = syncMode == .random_mainnet &&
-			RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.KEY_FEATURE_SELECTED_PEERS_ENABLED.rawValue,
+			RemoteConfigHelper.sharedInstance.getBool(key: RemoteConfigKeys.keyFeatureSelectedPeersEnabled.rawValue,
 			                                          defaultValue: true)
 		let filterMode = BWPeerManagerFilterMode(cPointer)
 
@@ -142,13 +146,19 @@ class BRPeerManager {
 		      let ipAddress = UserDefaults.userTrustedNodeIpAddress,
 		      let packedAddress = BRPeerManager.packedIPv4Address(ipAddress)
 		else {
-			setFixedPeer(address: 0, port: 0)
+			setFixedPeerIfChanged(address: 0, port: 0)
             syncMode = .random_mainnet
 			return
 		}
         syncMode = .trusted
 		let port = UserDefaults.userTrustedNodePort.flatMap(Int.init) ?? C.standardPort
-		setFixedPeer(address: packedAddress, port: port)
+		setFixedPeerIfChanged(address: packedAddress, port: port)
+	}
+
+	private func setFixedPeerIfChanged(address: Int, port: Int) {
+		if let applied = appliedFixedPeer, applied == (address, port) { return }
+		setFixedPeer(address: address, port: port)
+		appliedFixedPeer = (address, port)
 	}
 
 	// packs a dotted-quad IPv4 string into the network-byte-order integer setFixedPeer expects
@@ -157,35 +167,35 @@ class BRPeerManager {
 		guard inet_pton(AF_INET, ipAddress, &addr) == 1 else { return nil }
 		return Int(addr.s_addr)
 	}
- 
+
 	func disconnect() {
 		BRPeerManagerDisconnect(cPointer)
 	}
- 
+
 	func rescan() {
 		BRPeerManagerRescan(cPointer)
 	}
- 
+
 	var lastBlockHeight: UInt32 {
 		return BRPeerManagerLastBlockHeight(cPointer)
 	}
- 
+
 	var lastBlockTimestamp: UInt32 {
 		return BRPeerManagerLastBlockTimestamp(cPointer)
 	}
- 
+
 	var estimatedBlockHeight: UInt32 {
 		return BRPeerManagerEstimatedBlockHeight(cPointer)
 	}
- 
+
 	func syncProgress(fromStartHeight: UInt32) -> Double {
 		return BRPeerManagerSyncProgress(cPointer, fromStartHeight)
 	}
- 
+
 	var peerCount: Int {
 		return BRPeerManagerPeerCount(cPointer)
 	}
- 
+
 	var downloadPeerName: String {
 		return String(cString: BRPeerManagerDownloadPeerName(cPointer))
 	}
@@ -230,7 +240,7 @@ class BRPeerManager {
 			self.completion = completion
 		}
 	}
- 
+
 	let a = BRMainNetDNSSeeds
 	let b = BRMainNetCheckpoints
 	let c = BRMainNetVerifyDifficulty

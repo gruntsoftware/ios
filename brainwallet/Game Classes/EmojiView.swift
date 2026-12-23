@@ -24,7 +24,7 @@ struct EmojiView: View {
     }
 
     var body: some View {
-        GeometryReader { geometry in
+        GeometryReader { _ in
             ZStack {
                 Text(emoji)
                     .modifier(BWIPSRegular(size: 30))

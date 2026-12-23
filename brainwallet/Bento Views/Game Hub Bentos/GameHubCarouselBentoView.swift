@@ -43,7 +43,7 @@ struct GameHubCarouselBentoView: View {
         self.onGameHubTap = onGameHubTap
     }
     var body: some View {
-        GeometryReader { geometry in
+        GeometryReader { _ in
         ZStack {
             VStack(alignment: .center) {
                 TabView(selection: $selectedTab) {

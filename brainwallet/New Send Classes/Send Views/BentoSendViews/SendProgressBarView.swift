@@ -48,7 +48,7 @@ struct SendProgressBarView: View {
                          Ellipse()
                              .frame(width: dotSize,
                                     height: dotSize)
-                             .foregroundColor(stepIndex > 0 ? backgroundColor : .white)
+                             .foregroundColor(stepIndex >= 0 ? backgroundColor : .white)
                              .overlay(
                                 ZStack {
                                     Ellipse()
@@ -56,12 +56,11 @@ struct SendProgressBarView: View {
                                         .frame(width: dotSize,
                                                height: dotSize)
                                     Image(systemName: "checkmark")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .foregroundStyle(.white)
                                         .frame(width: dotSize * 0.6,
                                                height: dotSize * 0.6)
-                                        .opacity(stepIndex > 0 ? 1.0 : 0.0)
+                                        .opacity(stepIndex >= 0 ? 1.0 : 0.0)
                                 }
                              )
 
@@ -70,7 +69,7 @@ struct SendProgressBarView: View {
                          Ellipse()
                              .frame(width: dotSize,
                                     height: dotSize)
-                             .foregroundColor(stepIndex > 1 ? backgroundColor : .white)
+                             .foregroundColor(stepIndex >= 1 ? backgroundColor : .white)
                              .overlay(
                                 ZStack {
                                     Ellipse()
@@ -78,19 +77,18 @@ struct SendProgressBarView: View {
                                         .frame(width: dotSize,
                                                height: dotSize)
                                     Image(systemName: "checkmark")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .foregroundStyle(.white)
                                         .frame(width: dotSize * 0.6,
                                                height: dotSize * 0.6)
-                                        .opacity(stepIndex > 1 ? 1.0 : 0.0)
+                                        .opacity(stepIndex >= 1 ? 1.0 : 0.0)
                                 }
                              )
                          Spacer()
                          Ellipse()
                              .frame(width: dotSize,
                                     height: dotSize)
-                             .foregroundColor(stepIndex > 1 ? backgroundColor : .white)
+                             .foregroundColor(stepIndex >= 2 ? backgroundColor : .white)
                              .overlay(
                                 ZStack {
                                     Ellipse()
@@ -98,12 +96,11 @@ struct SendProgressBarView: View {
                                         .frame(width: dotSize,
                                                height: dotSize)
                                     Image(systemName: "checkmark")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .foregroundStyle(.white)
                                         .frame(width: dotSize * 0.6,
                                                height: dotSize * 0.6)
-                                        .opacity(stepIndex > 2 ? 1.0 : 0.0)
+                                        .opacity(stepIndex >= 2 ? 1.0 : 0.0)
                                 }
                              )
 

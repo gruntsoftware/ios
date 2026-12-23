@@ -25,12 +25,11 @@ struct TransactionRowView: View {
     @State
     private var isLTCValueShown = false
 
-    @Binding
-    var transaction: Transaction
+    let transaction: Transaction
 
-    init(userPrefersDarkTheme: Binding<Bool>, transaction: Binding<Transaction>, newMainViewModel: NewMainViewModel) {
+    init(userPrefersDarkTheme: Binding<Bool>, transaction: Transaction, newMainViewModel: NewMainViewModel) {
         self.newMainViewModel = newMainViewModel
-        _transaction = transaction
+        self.transaction = transaction
         _userPrefersDarkTheme = userPrefersDarkTheme
     }
 
@@ -40,7 +39,7 @@ struct TransactionRowView: View {
 
             ZStack {
                 BentoBackgroundView(userPrefersDarkTheme: $userPrefersDarkTheme).edgesIgnoringSafeArea(.all)
-                
+
                 // DEV: Spacer for next release
                 //                HStack  {
                 //

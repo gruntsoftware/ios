@@ -112,8 +112,7 @@ struct MoonPayShopView: View {
                 .frame(maxHeight: .infinity, alignment: .center)
 
                 Image(userPrefersDarkTheme ? "moonpay-symbol-wht" : "moonpay-symbol-blk")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
+                    .resizable().scaledToFit()
                     .frame(width: symbolSize, height: symbolSize)
                     .rotationEffect(.degrees(symbolRotation), anchor: Self.symbolPivot)
                     .position(symbolIsDocked ? dockedSymbolCentre : startCentre)

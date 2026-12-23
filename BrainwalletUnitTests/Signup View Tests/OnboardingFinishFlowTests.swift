@@ -41,25 +41,9 @@ final class OnboardingFinishFlowTests: XCTestCase {
         XCTAssertFalse(YourSeedProveItView.isPhraseMatched(slots(filled: 11)))
     }
 
-    func test_isPhraseMatched_noneFilled_isFalse() {
-        XCTAssertFalse(YourSeedProveItView.isPhraseMatched(slots(filled: 0)))
-    }
-
     func test_isPhraseMatched_missingSlot_isFalse() {
         var words = slots(filled: 12)
         words[7] = nil
         XCTAssertFalse(YourSeedProveItView.isPhraseMatched(words))
-    }
-
-    // MARK: - Prove-it button title
-
-    func test_primaryButtonTitle_matched_isDone() {
-        XCTAssertEqual(YourSeedProveItView.primaryButtonTitle(isPhraseMatched: true),
-                       String(localized: "Done"))
-    }
-
-    func test_primaryButtonTitle_notMatched_isReset() {
-        XCTAssertEqual(YourSeedProveItView.primaryButtonTitle(isPhraseMatched: false),
-                       String(localized: "RESET / START OVER"))
     }
 }

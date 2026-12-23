@@ -33,6 +33,17 @@ struct BWIPSThin: ViewModifier {
     }
 }
 
+struct BWIPSThinStatic: ViewModifier {
+    let size: Double
+    var lineLimit: Int = 2
+
+    func body(content: Content) -> some View {
+        content
+            .font(.ibmPlexSansThin(size: size))
+            .lineLimit(lineLimit)
+    }
+}
+
 struct BWIPSRegular: ViewModifier {
     let size: Double
     var lineLimit: Int = 1
@@ -42,7 +53,17 @@ struct BWIPSRegular: ViewModifier {
             .font(.ibmPlexSansRegular(size: size))
             .lineLimit(lineLimit)
             .minimumScaleFactor(0.5)
-            .truncationMode(.middle)
+    }
+}
+
+struct BWIPSRegularStatic: ViewModifier {
+    let size: Double
+    var lineLimit: Int = 2
+
+    func body(content: Content) -> some View {
+        content
+            .font(.ibmPlexSansRegular(size: size))
+            .lineLimit(lineLimit)
     }
 }
 
@@ -97,7 +118,7 @@ struct BWLilitaOne: ViewModifier {
             .truncationMode(.middle)
     }
 }
- 
+
 struct BWPulsingText: ViewModifier {
     let isPulsing: Bool
 

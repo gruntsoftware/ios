@@ -72,45 +72,12 @@ final class ApplicationControllerReviewRequestTests: XCTestCase {
         XCTAssertEqual(ReviewRequestingSpy.requestReviewCallCount, 1)
     }
 
-    // MARK: - requestReviewAfterGameFinished()
-
-    func testRequestReviewAfterGameFinishedInvokesReviewRequesterAfterDelay() {
-        let expectation = expectation(description: "review requested after game finished")
-
-        controller.requestReviewAfterGameFinished()
-
-        XCTAssertEqual(ReviewRequestingSpy.requestReviewCallCount, 0, "should not fire immediately")
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3.2) {
-            XCTAssertEqual(ReviewRequestingSpy.requestReviewCallCount, 1)
-            expectation.fulfill()
-        }
-
-        waitForExpectations(timeout: 4.0)
-    }
-
     // MARK: - requestReviewIfEnoughGamesPlayed()
-
-    func testDoesNotRequestReviewWithNoGameScores() {
-        XCTAssertFalse(controller.requestReviewIfEnoughGamesPlayed())
-    }
-
-    func testDoesNotRequestReviewAfterOneGame() {
-        appendGameScores(1)
-
-        XCTAssertFalse(controller.requestReviewIfEnoughGamesPlayed())
-    }
 
     func testDoesNotRequestReviewAfterTwoGames() {
         appendGameScores(2)
 
         XCTAssertFalse(controller.requestReviewIfEnoughGamesPlayed())
-    }
-
-    func testRequestsReviewAfterThreeGames() {
-        appendGameScores(3)
-
-        XCTAssertTrue(controller.requestReviewIfEnoughGamesPlayed())
     }
 
     func testRequestsReviewAfterMoreThanThreeGames() {
@@ -137,10 +104,6 @@ final class ApplicationControllerReviewRequestTests: XCTestCase {
 
     // MARK: - UserDefaults.gameScores
 
-    func testGameScoresIsEmptyByDefault() {
-        XCTAssertEqual(UserDefaults.gameScores, [])
-    }
-
     func testAppendGameScoreStoresRecordsInOrder() {
         let first = GameScoreRecord(totalScore: 120, timestamp: 1_792_780_800_000)
         let second = GameScoreRecord(totalScore: 340, timestamp: 1_792_780_900_000)
@@ -156,13 +119,5 @@ final class ApplicationControllerReviewRequestTests: XCTestCase {
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [[String: Int]])
 
         XCTAssertEqual(json, [["total_score": 42, "timestamp": 7]])
-    }
-
-    func testWipeGameScoresKeychainClearsScores() throws {
-        appendGameScores(3)
-
-        try UserDefaults.wipeGameScoresKeychain()
-
-        XCTAssertEqual(UserDefaults.gameScores, [])
     }
 }

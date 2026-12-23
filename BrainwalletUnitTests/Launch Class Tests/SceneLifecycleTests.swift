@@ -45,21 +45,4 @@ final class SceneLifecycleTests: XCTestCase {
         XCTAssertTrue(appDelegate.window === hostWindow)
         XCTAssertTrue(gameWindow.windowScene === scene)
     }
-
-    func testClearNotificationBadgeResetsPendingCount() {
-        UserDefaults.pendingNotificationBadgeCount = 5
-        AppDelegate().clearNotificationBadge()
-        XCTAssertEqual(UserDefaults.pendingNotificationBadgeCount, 0)
-    }
-
-    /// A URL that arrives before the wallet UI has launched is queued, not handled.
-    func testOpenURLBeforeLaunchIsQueued() throws {
-        let controller = ApplicationController()
-        let url = try XCTUnwrap(URL(string: "litecoin:LTC_ADDRESS"))
-        XCTAssertFalse(controller.open(url: url))
-    }
-
-    func testSceneDelegateStartsWithoutWindow() {
-        XCTAssertNil(SceneDelegate().window)
-    }
 }

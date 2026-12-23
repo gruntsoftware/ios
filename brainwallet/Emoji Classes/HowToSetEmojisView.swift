@@ -10,7 +10,7 @@ import SwiftUI
 
 struct HowToSetEmojisView: View {
     @Binding var selectedPage: Int
-    
+
     private let rowTitles = ["Pick your first 3 emojis",
                              "Emojis that have meaning",
                              "Seed to your memory"]
@@ -20,19 +20,17 @@ struct HowToSetEmojisView: View {
     private let rowIcons = ["face.smiling.inverse",
                             "checkmark.square",
                             "lock"]
-    
 
     init(selectedPage: Binding<Int>) {
         _selectedPage = selectedPage
     }
 
-    
     var body: some View {
         GeometryReader { geometry in
             let height = geometry.size.height
             let width = geometry.size.width
             let rowRatio = height * 0.5 * 0.26
-            
+
             VStack(alignment: .center) {
                     Text("Choose your 3 emojis for the game")
                         .modifier(BWIPSSemiBold(size: 22.0,
@@ -43,7 +41,7 @@ struct HowToSetEmojisView: View {
                         .padding(.top, 44.0)
 
                         .accessibilityIdentifier("howItWorksViewTitle")
-                    
+
                     Text("Here is where you build your real brainwallet. Memorize your seed phrase")
                         .modifier(BWIPSRegular(size: 16, lineLimit: 3))
                         .foregroundColor(.white)
@@ -68,9 +66,9 @@ struct HowToSetEmojisView: View {
                     .background(Color.white.opacity(0.05))
                     .cornerRadius(16.0)
                     .padding( [.leading,.trailing], 16.0)
- 
+
                     Spacer()
-                   
+
                     Button(action: {
                         selectedPage += 1
                     }) {

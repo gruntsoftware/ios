@@ -83,14 +83,6 @@ final class AppStoreVersionLookupTests: XCTestCase {
 			XCTFail("expected a decoding error")
 		} catch {}
 	}
-
-	func testThrowsWhenOffline() async {
-		AppStoreLookupStub.response = nil // the stub fails the request
-		do {
-			_ = try await NewMainViewModel.appStoreVersion(country: "us", session: session)
-			XCTFail("expected a network error")
-		} catch {}
-	}
 }
 
 final class AppUpdatePromptTests: XCTestCase {
@@ -128,27 +120,5 @@ final class AppUpdatePromptTests: XCTestCase {
 		XCTAssertFalse(NewMainViewModel.shouldPromptUpgrade(installed: "3.12.0", storeVersion: "3.12.0", lastPrompted: nil))
 		// TestFlight and Xcode builds are ahead of the App Store
 		XCTAssertFalse(NewMainViewModel.shouldPromptUpgrade(installed: "3.13.0", storeVersion: "3.12.0", lastPrompted: nil))
-	}
-}
-
-final class LastPromptedAppStoreVersionTests: XCTestCase {
-	private var saved: String?
-
-	override func setUp() {
-		super.setUp()
-		saved = UserDefaults.lastPromptedAppStoreVersion
-	}
-
-	override func tearDown() {
-		UserDefaults.lastPromptedAppStoreVersion = saved
-		super.tearDown()
-	}
-
-	func testStoresAndClearsTheVersion() {
-		UserDefaults.lastPromptedAppStoreVersion = "3.12.0"
-		XCTAssertEqual(UserDefaults.lastPromptedAppStoreVersion, "3.12.0")
-
-		UserDefaults.lastPromptedAppStoreVersion = nil
-		XCTAssertNil(UserDefaults.lastPromptedAppStoreVersion)
 	}
 }

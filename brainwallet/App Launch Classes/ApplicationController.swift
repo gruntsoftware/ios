@@ -172,7 +172,6 @@ class ApplicationController: Subscriber {
                 .data(withJSONObject: jsonObject, options: [])
             if let jsonString = String(data: jsonData, encoding: .utf8) {
 
-
                 #if !targetEnvironment(simulator)
                 DispatchQueue.main.async {
                     self.gameController = GameContainerViewController()
@@ -199,10 +198,9 @@ class ApplicationController: Subscriber {
         }
     }
 
-
     func shouldHideGameSDK(dictionary: [AnyHashable: Any]) {
 
-        //Either exit game or post to social after decoding dictionary
+        // Either exit game or post to social after decoding dictionary
         var userIsPostingToSocial = false
         guard gameController != nil else {
             assertionFailure("shouldHideGameSDK: called with no gameController")
@@ -252,16 +250,15 @@ class ApplicationController: Subscriber {
                     self?.gameController = nil
                 })
 
-
-                //Reset the toggle
+                // Reset the toggle
                 self.mainViewController?.newMainViewModel?.shouldShowGameSDK = false
 
-                //POST GAME DATA TRANSITION
+                // POST GAME DATA TRANSITION
                 if userIsPostingToSocial {
                     self.mainViewController?.newMainViewModel?.gameExitDictionary = dictionary
                     self.mainViewController?.newMainViewModel?.gameExitUpdated = true
                 }
-                //Test game scores and request when user has 2 scores
+                // Test game scores and request when user has 2 scores
                 self.requestReviewIfEnoughGamesPlayed()
 
             }

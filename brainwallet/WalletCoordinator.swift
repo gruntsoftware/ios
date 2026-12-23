@@ -1,4 +1,5 @@
 import AVFoundation
+import BRCore
 import Foundation
 import UIKit
 import UserNotifications
@@ -43,6 +44,11 @@ class WalletCoordinator: Subscriber {
 	/// any. nil whenever we're not both syncing and in the foreground.
 	private var activeSyncSegmentStart: Date?
 
+	/// The highest sync progress shown since the sync began, main queue only. A restart mid-sync (a filter mode
+	/// switch, a lost download peer) makes core measure progress from the current height again, which would move
+	/// the bar backwards. Reset when the sync completes and when a rescan starts.
+	private var shownSyncProgress: Double = 0
+
 	init(walletManager: WalletManager, store: Store) {
 		self.walletManager = walletManager
 		self.store = store
@@ -69,7 +75,8 @@ class WalletCoordinator: Subscriber {
 			guard let progress = self.walletManager.peerManager?.syncProgress(fromStartHeight: self.lastBlockHeight),
                     let timestamp = self.walletManager.peerManager?.lastBlockTimestamp else { return }
 			DispatchQueue.main.async {
-				self.store.perform(action: WalletChange.setProgress(progress: progress, timestamp: timestamp))
+				self.shownSyncProgress = max(self.shownSyncProgress, progress)
+				self.store.perform(action: WalletChange.setProgress(progress: self.shownSyncProgress, timestamp: timestamp))
 				self.logSyncDurationIfNeeded(progress: progress)
 			}
 		}
@@ -115,6 +122,7 @@ class WalletCoordinator: Subscriber {
 		}
 		progressTimer?.invalidate()
 		progressTimer = nil
+		shownSyncProgress = 0
 		store.perform(action: WalletChange.setSyncingState(.success))
 		endActivity()
 	}
@@ -212,14 +220,19 @@ class WalletCoordinator: Subscriber {
                 let walletManager = self.walletManager
                 guard let currentRate = self.store.state.currentRate,
                     let kvStore = self.kvStore,
-                    let wallet = walletManager.wallet else {
+                    let wallet = walletManager.wallet,
+                    let peerManager = walletManager.peerManager else {
                     debugPrint("Wallet not found!")
                     return
                 }
 
+                let txCopies = wallet.transactionCopies
+                defer { txCopies.forEach { BRTransactionFree($0) } }
+
 				let transactions = try await self
-                    .makeTransactionViewModels(transactions: wallet.transactions,
-				        walletManager: walletManager,
+                    .makeTransactionViewModels(transactions: txCopies,
+				        wallet: wallet,
+				        peerManager: peerManager,
 				        kvStore: kvStore,
                         rate: currentRate)
 
@@ -235,7 +248,7 @@ class WalletCoordinator: Subscriber {
 		}
 	}
 
-	func makeTransactionViewModels(transactions: [BRTxRef?], walletManager: WalletManager, kvStore: BRReplicatedKVStore?, rate: Rate?) async throws -> [Transaction] {
+	func makeTransactionViewModels(transactions: [BRTxRef], wallet: BRWallet, peerManager: BRPeerManager, kvStore: BRReplicatedKVStore?, rate: Rate?) async throws -> [Transaction] {
 
         precondition(kvStore != nil, "KVStore must be valid")
         precondition(rate != nil, "rate must be valid")
@@ -248,11 +261,11 @@ class WalletCoordinator: Subscriber {
 			throw MakeTransactionError.rateNotFound
 		}
 
-		return transactions.compactMap { $0 }.sorted {
+		return transactions.sorted {
 			$0.pointee.timestamp > $1.pointee.timestamp
 		}
-		.compactMap {
-			Transaction($0, walletManager: walletManager, kvStore: kvStore, rate: rate)
+		.map {
+			Transaction($0, wallet: wallet, peerManager: peerManager, kvStore: kvStore, rate: rate)
 		}
 	}
 
@@ -400,6 +413,7 @@ class WalletCoordinator: Subscriber {
 			// self.store.perform(action: WalletChange.setIsSyncing(false))
 			// progress is measured from the rewound chain, not the old tip
 			self?.lastBlockHeight = 0
+			self?.shownSyncProgress = 0
 			self?.walletManager.deleteSavedBlocks()
 			DispatchQueue.walletQueue.async {
 				self?.walletManager.peerManager?.rescan()

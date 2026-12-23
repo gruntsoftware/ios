@@ -65,6 +65,11 @@ class BRWallet {
 		return transactions
 	}
 
+	// copies of the wallet's transactions, oldest first
+	var transactionCopies: [BRTxRef] {
+		return transactions.compactMap { tx in tx.flatMap { BRTransactionCopy($0) } }
+	}
+
 	// current wallet balance, not including transactions known to be invalid
 	var balance: UInt64 {
 		return BRWalletBalance(cPointer)

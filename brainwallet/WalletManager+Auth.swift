@@ -31,6 +31,9 @@ enum BiometricsResult {
 extension WalletManager: WalletAuthenticator {
 	private static var failedPins = [String]()
 
+	/// The lockout stops growing here: 6^5 minutes, about 5.4 days, for each further attempt
+	private static let maxPinFailCount: Int64 = 8
+
 	convenience init(store: Store, dbPath: String? = nil) throws {
 
         Task {
@@ -135,15 +138,15 @@ extension WalletManager: WalletAuthenticator {
 		}
 	}
 
-	// number of unique failed pin attempts remaining before wallet is wiped
+	// number of unique failed pin attempts remaining before the lockout reaches its maximum
 	var pinAttemptsRemaining: Int {
 		do {
 			let failCount: Int64 = try keychainItem(key: KeychainKey.pinFailCount) ?? 0
-			return Int(8 - failCount)
+			return Int(WalletManager.maxPinFailCount - failCount)
 		} catch { return -1 }
 	}
 
-	// after 3 or more failed pin attempts, authentication is disabled until this time (interval since reference date)
+	// after 3 or more failed pin attempts, authentication is disabled until this time (interval since 1970)
 	var walletDisabledUntil: TimeInterval {
 		do {
 			let failCount: Int64 = try keychainItem(key: KeychainKey.pinFailCount) ?? 0
@@ -170,15 +173,29 @@ extension WalletManager: WalletAuthenticator {
 		}
 	}
 
-	// true if pin is correct
-	func authenticate(pin: String) -> Bool {
+	// true if pin is correct and the wallet isn't locked out by earlier failed attempts
+	func authenticate(pin: String, now: TimeInterval = Date().timeIntervalSince1970) -> Bool {
 		do {
-			if try pin == keychainItem(key: KeychainKey.pin) {
-				try authenticationSuccess()
-				return true
-            } else {
-                return false
-            }
+			// An attempt of the wrong length can't be the pin, so it isn't counted as a guess
+			guard let storedPin: String = try keychainItem(key: KeychainKey.pin),
+			      pin.utf8.count == storedPin.utf8.count else { return false }
+			guard now >= walletDisabledUntil else { return false }
+
+			// Count the attempt before checking it, so quitting the app can't avoid the count.
+			// Repeating a pin that already failed isn't a new guess
+			if !WalletManager.failedPins.contains(pin) {
+				let failCount: Int64 = try keychainItem(key: KeychainKey.pinFailCount) ?? 0
+				try setKeychainItem(key: KeychainKey.pinFailTime, item: Int64(now))
+				try setKeychainItem(key: KeychainKey.pinFailCount,
+				                    item: min(failCount + 1, WalletManager.maxPinFailCount))
+			}
+
+			guard pin == storedPin else {
+				if !WalletManager.failedPins.contains(pin) { WalletManager.failedPins.append(pin) }
+				return false
+			}
+			try authenticationSuccess()
+			return true
 		} catch {
 			assertionFailure("Error: \(error)")
 			return false
@@ -285,11 +302,11 @@ extension WalletManager: WalletAuthenticator {
             return nil
         }
     }
-    
+
     // returns the emoji array string
     func emojiStringResult() -> String? {
          var emojiStringResult = ""
-        
+
         do {
             let fetchedEmojiString: String? = try keychainItem(key: KeychainKey.emoji)
             if let emojiString = fetchedEmojiString {
@@ -382,7 +399,7 @@ extension WalletManager: WalletAuthenticator {
         }
         return false
     }
-    
+
     // Wipes all emojis
     func clearEmojiString() {
         do {
@@ -490,25 +507,25 @@ extension WalletManager: WalletAuthenticator {
 	// wipe the existing wallet from the keychain
 	func wipeWallet(pin: String = "forceWipe") -> Bool {
 		guard pin == "forceWipe" || authenticate(pin: pin) else { return false }
- 
+
         // Disconnect PeerManager to keep from thread
         peerManager?.disconnect()
         retirePeerManagerAndWallet()
-        
+
         // Clear the DB
         if db != nil { sqlite3_close(db) }
         db = nil
-        
+
         // Clear the MasterPK
         masterPubKey = BRMasterPubKey()
         didInitWallet = false
         earliestKeyTime = 0
-        
+
         // Clear the device bundle
         if let bundleId = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: bundleId)
         }
-         
+
         // Game scores — a failure here shouldn't block the wallet wipe.
         // Runs before the KV store step, whose early return would skip it
         do {
@@ -529,7 +546,7 @@ extension WalletManager: WalletAuthenticator {
             debugPrint(":::Wipe wallet KV Store error: \(error)")
             return false
         }
-        
+
         // File manager clear
         try? FileManager.default.removeItem(atPath: dbPath)
         try? FileManager.default.removeItem(at: BRReplicatedKVStore.dbPath)

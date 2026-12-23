@@ -9,10 +9,10 @@ import SwiftUI
 import FirebaseAnalytics
 
 struct SocialsBentoView: View {
-    
+
     @ObservedObject
     var newMainViewModel: NewMainViewModel
-    
+
     @Binding
     var selectedStep: Int
 
@@ -24,19 +24,19 @@ struct SocialsBentoView: View {
         newMainViewModel = viewModel
     }
     var body: some View {
-        GeometryReader { geometry in
+        GeometryReader { _ in
 
             ZStack {
                 StaticBackgroundView(userPrefersDarkTheme: .constant(false),
                                      imageName: "socials_background_1")
                     .edgesIgnoringSafeArea(.all)
-               
+
                         Button(action: {
                             newMainViewModel.shouldShowSocials.toggle()
                             Analytics.logEvent("user_did_tap_linktree",
                                                parameters: nil)
                         }) {
-                            
+
                             HStack {
                                 VStack {
                                     Text("Click and follow us!")
@@ -49,7 +49,7 @@ struct SocialsBentoView: View {
                             }
                         }
                         .accessibilityIdentifier("socialsButtonView")
-                    
+
             }
             .cornerRadius(bentoCornerRadius)
             .frame(minHeight: gameBentoHeight * 0.9, idealHeight: gameBentoHeight * 1.4, maxHeight: gameBentoHeight * 2, alignment: .center)

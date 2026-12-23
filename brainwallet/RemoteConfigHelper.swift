@@ -1,30 +1,31 @@
+import FirebaseAnalytics
 import FirebaseCore
 import FirebaseRemoteConfig
-import FirebaseAnalytics
 import Foundation
 import KeychainAccess
 import UIKit
 
 enum RemoteConfigKeys: String {
-	case KEY_FEATURE_MENU_HIDDEN_EXAMPLE = "feature_menu_hidden_example"
-	case KEY_FEATURE_SELECTED_PEERS_ENABLED = "feature_selected_peers_enabled"
-	case KEY_API_BASEURL_PROD_NEW_ENABLED = "key_api_baseurl_prod_new_enabled"
-	case KEY_API_BASEURL_DEV_NEW_ENABLED = "key_api_baseurl_dev_new_enabled"
-	case KEY_KEYSTORE_MANAGER_ENABLED = "key_keystore_manager_enabled"
-	case KEY_PROD_API_BASEURL = "key_prod_api_baseurl"
-	case KEY_DEV_API_BASEURL = "key_dev_api_baseurl"
-    case PATH_SHOP_CONTENT = "path_shop_content"
+	case keyFeatureMenuHiddenExample = "feature_menu_hidden_example"
+	case keyFeatureSelectedPeersEnabled = "feature_selected_peers_enabled"
+	case keyApiBaseurlProdNewEnabled = "key_api_baseurl_prod_new_enabled"
+	case keyApiBaseurlDevNewEnabled = "key_api_baseurl_dev_new_enabled"
+	case keyKeystoreManagerEnabled = "key_keystore_manager_enabled"
+	case keyProdApiBaseurl = "key_prod_api_baseurl"
+	case keyDevApiBaseurl = "key_dev_api_baseurl"
+	case pathShopContent = "path_shop_content"
+	case keyShareMessageContent = "share_message_content"
 }
 
 class RemoteConfigHelper: NSObject {
 	static let sharedInstance = RemoteConfigHelper()
 
-
 	private var remoteConfig: RemoteConfig?
 	private let settings = RemoteConfigSettings()
 	private let keychainEnvironment = Keychain(service: "brainwallet.environment")
 	private let debugFetchInterval: TimeInterval = 0 // seconds
-	private let productionFetchInterval: TimeInterval = 60 * 180 // seconds; Fetch every 3 hours in production mode
+	private let productionFetchInterval: TimeInterval = 60 * 180 // seconds; Fetch every 3 hours in production
+	// mode
 	override init() {
 		super.init()
 
@@ -71,20 +72,20 @@ class RemoteConfigHelper: NSObject {
 		}
 	}
 
-	func getString(key: String) -> String {
-		return remoteConfig?[key].stringValue ?? ""
+	func getString(key keyName: String) -> String {
+		return remoteConfig?[keyName].stringValue ?? ""
 	}
 
-	func getNumber(key: String) -> NSNumber {
-		return remoteConfig?[key].numberValue ?? 0
+	func getNumber(key keyName: String) -> NSNumber {
+		return remoteConfig?[keyName].numberValue ?? 0
 	}
 
-	func getBool(key: String) -> Bool {
-		return remoteConfig?[key].boolValue ?? false
+	func getBool(key keyName: String) -> Bool {
+		return remoteConfig?[keyName].boolValue ?? false
 	}
 
-	func getBool(key: String, defaultValue: Bool) -> Bool {
-		guard let value = remoteConfig?[key], value.source != .static else { return defaultValue }
+	func getBool(key keyName: String, defaultValue: Bool) -> Bool {
+		guard let value = remoteConfig?[keyName], value.source != .static else { return defaultValue }
 		return value.boolValue
 	}
 }

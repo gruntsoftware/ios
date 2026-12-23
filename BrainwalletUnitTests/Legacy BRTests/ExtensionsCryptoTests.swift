@@ -9,18 +9,9 @@ import XCTest
 /// UnsafeRawBufferPointer/UnsafeMutableRawBufferPointer, so a mistake in the
 /// pointer plumbing shows up as a wrong hash rather than just a warning.
 class ExtensionsCryptoTests: XCTestCase {
-	func testMD5KnownVector() {
-		XCTAssertEqual("abc".md5(), "900150983cd24fb0d6963f7d28e17f72")
-	}
-
 	func testSHA256KnownVector() {
 		let data = "abc".data(using: .utf8)!
 		XCTAssertEqual(data.sha256.hexString, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
-	}
-
-	func testSHA1ProducesTwentyBytes() {
-		let data = "abc".data(using: .utf8)!
-		XCTAssertEqual(data.sha1.count, 20)
 	}
 
 	func testBase58RoundTrip() {

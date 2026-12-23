@@ -31,7 +31,7 @@ struct BalanceBentoView: View {
         _userPrefersDarkTheme = userPrefersDarkTheme
         newMainViewModel = viewModel
     }
-    
+
     private func playBoing() {
         SoundsHelper().play(filename: "boingspringmouthharp042013", type: "mp3")
     }
@@ -74,8 +74,7 @@ struct BalanceBentoView: View {
                             }
                         }) {
                             Image(systemName: shouldShowBalance ? "eye.slash" : "eye")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .resizable().scaledToFit()
                                 .foregroundColor(Color.white)
                                 .frame(width: buttonSize,
                                        height: buttonSize,
