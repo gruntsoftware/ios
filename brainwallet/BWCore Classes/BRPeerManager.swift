@@ -89,6 +89,9 @@ class BRPeerManager {
 	}
 
 	func connect() {
+		#if DEBUG && targetEnvironment(simulator)
+			if E2ETestMode.isActive { return }
+		#endif
 		applyTrustedNodePreference()
 		applyFilterModePreference()
 		applyApiPeers()
@@ -173,6 +176,9 @@ class BRPeerManager {
 	}
 
 	func rescan() {
+		#if DEBUG && targetEnvironment(simulator)
+			if E2ETestMode.isActive { return }
+		#endif
 		BRPeerManagerRescan(cPointer)
 	}
 
@@ -201,6 +207,12 @@ class BRPeerManager {
 	}
 
 	func publishTx(_ tx: BRTxRef, completion: @escaping (Bool, BRPeerManagerError?) -> Void) {
+		#if DEBUG && targetEnvironment(simulator)
+			// Core would queue the transaction and send it on a later connection
+			if E2ETestMode.isActive {
+				return completion(false, .posixError(errorCode: ENOTCONN, description: String(cString: strerror(ENOTCONN))))
+			}
+		#endif
 		BRPeerManagerPublishTx(cPointer, tx, Unmanaged.passRetained(CompletionWrapper(completion)).toOpaque()) { info, error in
 			guard let info = info else { return }
 			guard error == 0

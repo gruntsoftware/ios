@@ -25,6 +25,11 @@ private final class VariableBlurUIView: UIVisualEffectView {
     init(intensity: CGFloat, style: UIBlurEffect.Style) {
         super.init(effect: nil)
 
+        #if DEBUG && targetEnvironment(simulator)
+            // The animator never finishes, and UI tests wait a minute for it on every step
+            if E2ETestMode.isActive { return }
+        #endif
+
         let animator = UIViewPropertyAnimator(duration: 1.0, curve: .linear) { [weak self] in
             self?.effect = UIBlurEffect(style: style)
         }

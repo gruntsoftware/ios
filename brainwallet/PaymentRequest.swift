@@ -72,7 +72,7 @@ struct PaymentRequest {
         #endif
 		request.setValue("application/litecoin-paymentrequest", forHTTPHeaderField: "Accept")
 
-        URLSession(configuration: .ephemeral).dataTask(with: request as URLRequest) { data, response, error in
+        URLSession(configuration: .appEphemeral).dataTask(with: request as URLRequest) { data, response, error in
 			guard error == nil else { return completion(nil) }
 			guard let data = data else { return completion(nil) }
 			guard let response = response else { return completion(nil) }

@@ -45,6 +45,7 @@ struct SettingsActionLockView: View {
                                 .foregroundColor(BrainwalletColor.content)
 
                     }
+                    .accessibilityIdentifier("settingsLockButton")
                     .frame(width: 30.0, height: 30.0)
                     .contentShape(Rectangle())
                 }

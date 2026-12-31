@@ -52,6 +52,10 @@ open class BWAPIClient: NSObject, URLSessionDelegate, URLSessionTaskDelegate, BW
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
         #endif
 
+        #if DEBUG && targetEnvironment(simulator)
+            if E2ETestMode.isActive { configuration.protocolClasses = [E2EURLProtocol.self] }
+        #endif
+
         return configuration
     }()
 

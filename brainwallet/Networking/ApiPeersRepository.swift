@@ -136,7 +136,7 @@ struct URLSessionLitecoinNodesFetcher: LitecoinNodesFetching {
 		#endif
 		request.timeoutInterval = timeout
 		request.allHTTPHeaderFields = ["accept": "application/json"]
-		URLSession(configuration: .ephemeral).dataTask(with: request) { data, response, error in
+		URLSession(configuration: .appEphemeral).dataTask(with: request) { data, response, error in
 			guard error == nil,
 			      let status = (response as? HTTPURLResponse)?.statusCode, (200 ..< 300).contains(status)
 			else { return completion(nil) }

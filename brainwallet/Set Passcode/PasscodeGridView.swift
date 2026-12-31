@@ -106,5 +106,6 @@ struct CodeButton: View {
         }
         .padding(.all, 2.0)
         .disabled(index == -1)
+        .accessibilityIdentifier(index >= 0 ? "passcodeKey\(index)" : (index == -2 ? "passcodeKeyDelete" : ""))
     }
 }

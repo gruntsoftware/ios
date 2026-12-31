@@ -116,6 +116,7 @@ struct YourSeedWordsView: View {
                         }
                         .padding(.all, 8.0)
                     }
+                    .accessibilityIdentifier("seedWordsSavedButton")
 
                 }
                 .onChange(of: viewModel.isSeedPhraseFilled) { _,_ in

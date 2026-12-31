@@ -260,6 +260,7 @@ struct YourSeedProveItView: View {
                                 .animation(.easeInOut(duration: 0.4), value: isPhraseMatched())
                         }
                     }
+                    .accessibilityIdentifier("proveSeedDoneButton")
                     .padding(.all, 10.0)
                 }
             }

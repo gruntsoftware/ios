@@ -12,3 +12,14 @@ Project setup, build and test commands are in [CLAUDE.md](CLAUDE.md).
 - Protect contracts, not incidental internal structure.
 - Distinguish temporary development scaffolding from checks worth maintaining, and delete the scaffolding.
 - Never delete or weaken a failing test just to make the suite pass.
+
+## End-to-end tests
+- They live in `BrainwalletUITests` (scheme `brainwalletUITests`) and cover journeys that cross screens, the keychain and
+  the wallet core. Add one only when a unit test can't establish the behavior.
+- Running them erases the Brainwallet wallet on that simulator. Never use one that holds a wallet you need.
+- Subclass `E2ETestCase` and call `launch(_:)` with the state the test needs. `E2ETestMode` in the app resets and seeds it,
+  in Debug simulator builds only.
+- No live services: `E2EURLProtocol` answers with made-up data and blocks everything else, and nothing can be broadcast.
+- Find elements by accessibility identifier, and wait for conditions instead of sleeping.
+- `XCTExpectFailure` marks a known app bug. When the bug is fixed the test fails: remove the marker then.
+- Without the private config files, run `scripts/write_e2e_config.sh` first. Treat fixtures, logs and results as public.

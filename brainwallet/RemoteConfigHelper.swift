@@ -51,6 +51,10 @@ class RemoteConfigHelper: NSObject {
 
 		remoteConfig.configSettings = settings
 
+		#if DEBUG && targetEnvironment(simulator)
+			if E2ETestMode.isActive { return } // bundled defaults only
+		#endif
+
 		/// Call the first time
 		fetchAndActivateRemoteConfig()
 

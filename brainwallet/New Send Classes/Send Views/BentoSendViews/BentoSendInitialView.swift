@@ -127,6 +127,7 @@ struct BentoSendInitialView: View {
                                 .padding(.top, 10)
 
                                  TextField(String(localized:""), text: $sendLTCAddress)
+                                    .accessibilityIdentifier("sendAddressField")
                                     .focused($focusedField, equals: .addressField)
                                     .truncationMode(.middle)
                                     .onChange(of: sendLTCAddress) { _ , newStringValue in
@@ -218,6 +219,7 @@ struct BentoSendInitialView: View {
                                 TextField(String(localized: isLTCValueShown ? "\(newMainViewModel.walletBalanceLitecoin)" : "\(newMainViewModel.walletBalanceFiat)"),
                                           value: $sendAmount, format: .number)
                                     .foregroundColor(sentTextColor)
+                                    .accessibilityIdentifier("sendAmountField")
                                     .focused($focusedField, equals: .amountField)
                                     .keyboardType(.decimalPad)
                                     .onChange(of: sendAmount) { _,_ in
@@ -345,6 +347,7 @@ struct BentoSendInitialView: View {
                                     .foregroundColor(isReadyToSend ? continueTextColor : continueTextColor.opacity(0.2))
                             }
                         }
+                        .accessibilityIdentifier("sendContinueButton")
                         .frame(height: 48)
                         .padding([.leading, .trailing], sectionSides)
                         .padding(.bottom, 48)
