@@ -43,11 +43,8 @@ Tired of watching charts? Take a break with the free mini-games in the Bento Gam
 
 ### v3.12.2
 - **PIN lockout**: three different wrong PINs lock the wallet for a minute, and longer after each further wrong PIN. The lock screen shows when it ends, and the wallet is never wiped.
-- The Buy tab's label can be set from Remote Config and is translated, with "Receive" as the default.
-- The Share sheet's WhatsApp button shows the WhatsApp logo.
-
-### v3.12.1
 - **Share tab**: the center of the bottom bar is now Share, to invite friends by Messages, WhatsApp or a copied message. The bottom bar is redrawn with five evenly spaced items.
+- The Buy tab's label can be set from Remote Config and is translated, with "Receive" as the default.
 - Fixed a crash when drawing a transaction row, and a crash when a web page asked for the microphone.
 - Fixed sync hanging after switching the filter mode while syncing; core updated to 31cca6e.
 - The send progress dots fill at the right step.
