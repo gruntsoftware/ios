@@ -2,7 +2,7 @@
 
 Release candidate, cut from `develop` at `62e8ef3` (#283) plus a version bump, on `release/v3.12.2`. The project's build number is 2602439; the App Store build will be filled in once it's chosen.
 
-v3.12.1 (#281) was not released, so this version includes everything planned for it.
+v3.12.1 (#281) was rejected by the App Store and never released, so this version includes everything planned for it.
 
 ## New since v3.12.1
 
