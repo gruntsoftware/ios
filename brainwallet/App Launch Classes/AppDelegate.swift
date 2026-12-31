@@ -9,7 +9,12 @@ import UIKit
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate, MessagingDelegate {
-	var applicationController = ApplicationController()
+	var applicationController: ApplicationController = {
+		#if DEBUG && targetEnvironment(simulator)
+			E2ETestMode.prepareForLaunch()
+		#endif
+		return ApplicationController()
+	}()
 	var remoteConfigurationHelper: RemoteConfigHelper?
 
     /// The window lives in SceneDelegate. libGDX still sets `UIApplicationDelegate.window` to its game window
@@ -130,7 +135,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate, MessagingDelegate {
     func setFirebaseConfiguration() {
         guard FirebaseApp.app() == nil else { return }
 
-        if let filePath = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
+        #if DEBUG && targetEnvironment(simulator)
+            let useStubConfiguration = E2ETestMode.isActive
+        #else
+            let useStubConfiguration = false
+        #endif
+
+        if !useStubConfiguration,
+           let filePath = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
            let options = FirebaseOptions(contentsOfFile: filePath) {
             // Production path — real plist present
             // Debug, simulator and TestFlight sessions run in Analytics debug mode, matching
@@ -160,7 +172,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, MessagingDelegate {
             )
             options.projectID = "test-project"
             options.storageBucket = "test-project.firebasestorage.app"
-            options.apiKey = "AIzaSy00000000000000000000000000000000"
+            options.apiKey = "AIzaSy000000000000000000000000000000000"
             options.bundleID = Bundle.main.bundleIdentifier ?? "co.brainwallet.test"
             FirebaseApp.configure(options: options)
 
@@ -198,6 +210,9 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     }
 
     func launchFCMessaging(completion: @escaping (Bool) -> Void) {
+        #if DEBUG && targetEnvironment(simulator)
+            if E2ETestMode.isActive { return completion(false) }
+        #endif
         Messaging.messaging().delegate = self
         UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in

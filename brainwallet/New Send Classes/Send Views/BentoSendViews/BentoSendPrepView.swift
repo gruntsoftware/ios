@@ -116,6 +116,7 @@ struct BentoSendPrepView: View {
                                 .padding([.leading, .trailing], detailVertPadding)
 
                             Text(newMainViewModel.bwTransaction.sendAddress)
+                                .accessibilityIdentifier("sendReviewAddress")
                                 .modifier(SendTextPrepDataModifier(userPrefersDarkTheme: $userPrefersDarkTheme))
                                 .padding([.leading, .trailing], detailVertPadding)
                                 .padding(.top, 1)
@@ -158,6 +159,7 @@ struct BentoSendPrepView: View {
                                     .foregroundColor(userPrefersDarkTheme ? .white : .black)
                             }
                         }
+                        .accessibilityIdentifier("sendEditButton")
                         .frame(height: 48)
                         .padding([.leading, .trailing], sectionSides)
                         .padding([.top, .bottom], 20)
@@ -180,6 +182,7 @@ struct BentoSendPrepView: View {
                                     .foregroundColor(userPrefersDarkTheme ? .black : .white)
                             }
                         }
+                        .accessibilityIdentifier("sendConfirmButton")
                         .frame(height: 48)
                         .padding([.leading, .trailing], sectionSides)
                         .padding(.bottom, sectionSides * 0.5)

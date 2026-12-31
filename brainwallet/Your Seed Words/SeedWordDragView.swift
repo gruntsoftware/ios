@@ -35,6 +35,7 @@ struct SeedWordDragView: View {
 			HStack {
 				Spacer()
 				Text(seedWord.first?.word ?? "")
+					.accessibilityIdentifier("draggableSeedWord")
 					.modifier(BWIPSLight(size: 16.0))
 					.foregroundColor(userPrefersDarkTheme ? .white :
 																BrainwalletColor.content)

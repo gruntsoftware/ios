@@ -160,6 +160,7 @@
 		24B065352DC627F000B5E000 /* NewMainHostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B065342DC627E500B5E000 /* NewMainHostingController.swift */; };
 		24B065372DC6281D00B5E000 /* NewMainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B065362DC6281D00B5E000 /* NewMainViewModel.swift */; };
 		24B065392DC6282100B5E000 /* NewMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B065382DC6282100B5E000 /* NewMainView.swift */; };
+		24B065392DC6282100B5E001 /* BottomBarGlassModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B065382DC6282100B5E001 /* BottomBarGlassModifier.swift */; };
 		24B0653B2DC6433800B5E000 /* SimpleHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B0653A2DC6433000B5E000 /* SimpleHeaderView.swift */; };
 		24B0653D2DC6476A00B5E000 /* BentoSendPrepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B0653C2DC6476700B5E000 /* BentoSendPrepView.swift */; };
 		24B7D75B2DF6E92F0031F129 /* BuyReceiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B7D75A2DF6E91D0031F129 /* BuyReceiveView.swift */; };
@@ -398,6 +399,7 @@
 		C3FACF702F9E026500886FAD /* SocialsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3FACF6F2F9E026500886FAD /* SocialsView.swift */; };
 		C74016995BF8E51D0570D4A3 /* VariableBlurView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D907D0CB963306B3055BAA1B /* VariableBlurView.swift */; };
 		D29C4F5F1895A294A38F82E2 /* MoonPayShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 325D4DE3ADFFE92807E19028 /* MoonPayShopView.swift */; };
+		E2E0000000000000000000A1 /* E2ETestMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E0000000000000000000A2 /* E2ETestMode.swift */; };
 		EFA110E01F1679764979D190 /* ApiPeersRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07FB1DE3B41244F6174696A3 /* ApiPeersRepository.swift */; };
 /* End PBXBuildFile section */
 
@@ -736,6 +738,7 @@
 		24B065342DC627E500B5E000 /* NewMainHostingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMainHostingController.swift; sourceTree = "<group>"; };
 		24B065362DC6281D00B5E000 /* NewMainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMainViewModel.swift; sourceTree = "<group>"; };
 		24B065382DC6282100B5E000 /* NewMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMainView.swift; sourceTree = "<group>"; };
+		24B065382DC6282100B5E001 /* BottomBarGlassModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomBarGlassModifier.swift; sourceTree = "<group>"; };
 		24B0653A2DC6433000B5E000 /* SimpleHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleHeaderView.swift; sourceTree = "<group>"; };
 		24B0653C2DC6476700B5E000 /* BentoSendPrepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BentoSendPrepView.swift; sourceTree = "<group>"; };
 		24B7D75A2DF6E91D0031F129 /* BuyReceiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuyReceiveView.swift; sourceTree = "<group>"; };
@@ -979,6 +982,7 @@
 		C3FACF6D2F9E025300886FAD /* MoonPayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonPayView.swift; sourceTree = "<group>"; };
 		C3FACF6F2F9E026500886FAD /* SocialsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialsView.swift; sourceTree = "<group>"; };
 		D907D0CB963306B3055BAA1B /* VariableBlurView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VariableBlurView.swift; sourceTree = "<group>"; };
+		E2E0000000000000000000A2 /* E2ETestMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2ETestMode.swift; sourceTree = "<group>"; };
 		F6E2596F7723757045B59661 /* TrustedNodeShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustedNodeShopView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -1285,6 +1289,7 @@
 			isa = PBXGroup;
 			children = (
 				C312D2002D7DC27700BB97A4 /* AppDelegate.swift */,
+				E2E0000000000000000000A2 /* E2ETestMode.swift */,
 				C312D5E12D7DC27700BB97A4 /* SceneDelegate.swift */,
 				C312D2012D7DC27700BB97A4 /* ApplicationController.swift */,
 			);
@@ -1693,6 +1698,7 @@
 			children = (
 				2457DDE72EB7EC3600688B9A /* CoreModeView.swift */,
 				24B065382DC6282100B5E000 /* NewMainView.swift */,
+				24B065382DC6282100B5E001 /* BottomBarGlassModifier.swift */,
 				24B0653A2DC6433000B5E000 /* SimpleHeaderView.swift */,
 				2428718B2DE5E3250035DE48 /* NewSyncHostingController.swift */,
 				24B065362DC6281D00B5E000 /* NewMainViewModel.swift */,
@@ -2823,6 +2829,7 @@
 				C312D3882D7DC27700BB97A4 /* Brainwallet+Color.swift in Sources */,
 				24B0652A2DC6135900B5E000 /* WalletBalanceView.swift in Sources */,
 				C312D38D2D7DC27700BB97A4 /* AppDelegate.swift in Sources */,
+				E2E0000000000000000000A1 /* E2ETestMode.swift in Sources */,
 				C312D5E02D7DC27700BB97A4 /* SceneDelegate.swift in Sources */,
 				24F64C202DAFBDA4001DC9B6 /* WelcomeMojiDemoView.swift in Sources */,
 				241D223F2DB526A1000302C8 /* ReadyView.swift in Sources */,
@@ -2954,6 +2961,7 @@
 				C312D46D2D7DC27700BB97A4 /* DismissLoginAnimator.swift in Sources */,
 				C312D46E2D7DC27700BB97A4 /* SeedWordContainerView.swift in Sources */,
 				24B065392DC6282100B5E000 /* NewMainView.swift in Sources */,
+				24B065392DC6282100B5E001 /* BottomBarGlassModifier.swift in Sources */,
 				C312D4742D7DC27700BB97A4 /* SeedPhraseStepView.swift in Sources */,
 				247A83972EA2A9A500B5DFD8 /* BentoBackgroundHelpers.swift in Sources */,
 				240850F42F40B29B0097706A /* SendProgressBarView.swift in Sources */,

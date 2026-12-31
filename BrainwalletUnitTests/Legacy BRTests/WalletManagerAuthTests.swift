@@ -58,6 +58,7 @@ class WalletManagerAuthTests: XCTestCase {
 
 		let newPin = "654321"
 		XCTAssertTrue(walletManager.changePin(newPin: newPin, pin: pin), "changePin should succeed with the correct current PIN")
+		XCTAssertFalse(walletManager.authenticate(pin: pin), "The old PIN should be refused after the change")
 		XCTAssertTrue(walletManager.authenticate(pin: newPin), "Authentication should succeed with the new PIN")
 	}
 

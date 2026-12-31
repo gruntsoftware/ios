@@ -123,6 +123,7 @@ struct InputWordsView: View {
                         }
                         .padding(.all, 8.0)
                     }
+                    .accessibilityIdentifier("restoreDoneButton")
                     .padding(.all, 8.0)
                     .opacity(fieldInFocus ? 0.0 : 1.0)
                     .disabled(!phraseIsVerified)

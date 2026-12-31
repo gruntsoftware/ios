@@ -46,6 +46,9 @@ class ApplicationController: Subscriber {
 
         // AF: configure() is @MainActor; ApplicationController is created on the main thread by AppDelegate.
         MainActor.assumeIsolated {
+            #if DEBUG && targetEnvironment(simulator)
+                if E2ETestMode.isActive { return }
+            #endif
             AFLauncher.shared.configure()
         }
 
@@ -65,6 +68,10 @@ class ApplicationController: Subscriber {
             assertionFailure("WalletManager no initialized")
             return
         }
+
+        #if DEBUG && targetEnvironment(simulator)
+            E2ETestMode.seedWalletIfNeeded(tempWalletManager)
+        #endif
 
         walletManager = tempWalletManager
 

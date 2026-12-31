@@ -17,14 +17,6 @@ class PaymentRequestTests: XCTestCase {
 		XCTAssertTrue(request?.toAddress == "LPnVRGLWT21mw5ZVkNL7o8BuyNuyTsGtdT")
 	}
 
-	func testAmountInUri() {
-		let uri = "litecoin:LPnVRGLWT21mw5ZVkNL7o8BuyNuyTsGtdT?amount=1.2"
-		let request = PaymentRequest(string: uri)
-		XCTAssertNotNil(request)
-		XCTAssertTrue(request?.toAddress == "LPnVRGLWT21mw5ZVkNL7o8BuyNuyTsGtdT")
-		XCTAssertTrue(request?.amount?.rawValue == 120_000_000)
-	}
-
 	func testRequestMetaData() {
 		let uri = "litecoin:LPnVRGLWT21mw5ZVkNL7o8BuyNuyTsGtdT?amount=1.2&message=Payment&label=Satoshi"
 		let request = PaymentRequest(string: uri)

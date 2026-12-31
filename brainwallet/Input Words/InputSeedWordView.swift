@@ -74,6 +74,7 @@ struct InputSeedWordView: View {
                                 .textFieldStyle(PlainTextFieldStyle())
                                 .textCase(.lowercase)
                                 .padding(.leading, genericPad)
+                                .accessibilityIdentifier("restoreWordField\(wordNumber)")
                         }
                     }
                 }

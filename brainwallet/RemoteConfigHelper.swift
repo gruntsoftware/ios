@@ -15,6 +15,7 @@ enum RemoteConfigKeys: String {
 	case keyDevApiBaseurl = "key_dev_api_baseurl"
 	case pathShopContent = "path_shop_content"
 	case keyShareMessageContent = "share_message_content"
+	case keyBuyTabLabel = "buy_tab_label"
 }
 
 class RemoteConfigHelper: NSObject {
@@ -50,6 +51,10 @@ class RemoteConfigHelper: NSObject {
 		#endif
 
 		remoteConfig.configSettings = settings
+
+		#if DEBUG && targetEnvironment(simulator)
+			if E2ETestMode.isActive { return } // bundled defaults only
+		#endif
 
 		/// Call the first time
 		fetchAndActivateRemoteConfig()

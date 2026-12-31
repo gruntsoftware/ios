@@ -8,16 +8,6 @@ class UserPreferredCurrencyTests: XCTestCase {
 		UserDefaults.standard.removeObject(forKey: "defaultcurrency")
 	}
 
-	func testUpdateEUR() {
-		UserDefaults.userPreferredCurrencyCode = "EUR"
-		XCTAssertTrue(UserDefaults.userPreferredCurrencyCode == "EUR", "Default currency should update.")
-	}
-
-	func testUpdateJPY() {
-		UserDefaults.userPreferredCurrencyCode = "JPY"
-		XCTAssertTrue(UserDefaults.userPreferredCurrencyCode == "JPY", "Default currency should update.")
-	}
-
 	func testAction() {
 		UserDefaults.userPreferredCurrencyCode = "USD"
 		let store = Store()

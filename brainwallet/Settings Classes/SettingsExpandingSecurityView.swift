@@ -55,6 +55,7 @@ struct SettingsExpandingSecurityView: View {
                             .foregroundColor(BrainwalletColor.content)
                             .rotationEffect(Angle(degrees: shouldExpandSecurity ? 180 : 0))
                     }
+                    .accessibilityIdentifier("settingsSecurityButton")
                     .frame(width: 30.0, height: 30.0)
                     .contentShape(Rectangle())
                 }

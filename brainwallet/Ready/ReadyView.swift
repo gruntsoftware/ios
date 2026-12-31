@@ -117,6 +117,7 @@ struct ReadyView: View {
                                 }
                                 .padding(.all, 8.0)
                             }
+                            .accessibilityIdentifier("setupPasscodeButton")
                         }
                     }
                 }

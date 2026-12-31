@@ -64,6 +64,7 @@ struct SeedWordContainerView: View {
 						HStack {
 							SecureField("Enter PIN",
 							            text: $enteredPIN)
+								.accessibilityIdentifier("seedPhrasePINField")
 								.keyboardType(.numberPad)
                                 .textFieldStyle(.roundedBorder)
 								.multilineTextAlignment(.center)

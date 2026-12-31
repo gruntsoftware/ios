@@ -142,6 +142,7 @@ struct InputWordsGridView: View {
                                         .padding(2.0)
                                 }
                                 .frame(width: 75.0, alignment: .center)
+                                .accessibilityIdentifier("restoreWordSuggestion")
                             }
                         }
                         .frame(width: width * 0.9, height: height * 0.45, alignment: .top)

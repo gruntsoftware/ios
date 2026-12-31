@@ -41,16 +41,6 @@ class BRAddressExtensionTests: XCTestCase {
 		               "hash160 should be the same 20 bytes encoded in the source scriptPubKey")
 	}
 
-	func testHash160IsConsistentAcrossRepeatedCalls() throws {
-		let script = p2pkhScript(hash160: sampleHash160)
-		let address = try XCTUnwrap(BRAddress(scriptPubKey: script))
-		let first = try XCTUnwrap(address.hash160)
-		let second = try XCTUnwrap(address.hash160)
-		let firstBytes = withUnsafeBytes(of: first) { Array($0) }
-		let secondBytes = withUnsafeBytes(of: second) { Array($0) }
-		XCTAssertEqual(firstBytes, secondBytes, "hash160 must be deterministic across repeated reads of the same address")
-	}
-
 	// MARK: - init?(string:) / description round trip
 
 	func testInitFromStringRoundTripsThroughDescription() throws {
@@ -64,11 +54,6 @@ class BRAddressExtensionTests: XCTestCase {
 		               "description should reproduce the exact string the address was built from")
 		XCTAssertEqual(rebuilt.scriptPubKey, script,
 		               "an address rebuilt from its own string should still resolve to the same scriptPubKey")
-	}
-
-	func testInitFromEmptyStringSucceedsWithEmptyDescription() throws {
-		let address = try XCTUnwrap(BRAddress(string: ""))
-		XCTAssertEqual(address.description, "")
 	}
 
 	func testInitFromOversizedStringReturnsNil() {

@@ -66,6 +66,7 @@ struct SettingsActionSeedPhraseView: View {
                                     Spacer()
                                 }
                             }
+                            .accessibilityIdentifier("settingsSeedPhraseButton")
                             .frame(width: 30.0, height: 30.0)
                         }
                     }
