@@ -81,7 +81,7 @@ struct LockScreenView: View {
                         let disabledUntil = Date(timeIntervalSince1970: viewModel.walletDisabledUntil?() ?? 0)
                         if disabledUntil > context.date {
                             let endTime = disabledUntil.formatted(date: .abbreviated, time: .shortened)
-                            Text("Too many wrong PINs. Try again after \(endTime).")
+                            Text(String(localized: "Too many wrong PINs.\nTry again after \(endTime)."))
                                 .modifier(BWIPSSemiBold(size: 15.0, lineLimit: 3))
                                 .multilineTextAlignment(.center)
                                 .foregroundColor(BrainwalletColor.chili)

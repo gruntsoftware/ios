@@ -4,6 +4,7 @@ import LocalAuthentication
 import SQLite3
 import UIKit
 import CryptoKit
+import FirebaseAnalytics
 
 private let WalletSecAttrService = "ltd.gruntsoftware.brainwallet"
 private let BIP39CreationTime = TimeInterval(BIP39_CREATION_TIME) - NSTimeIntervalSince1970
@@ -191,7 +192,11 @@ extension WalletManager: WalletAuthenticator {
 			}
 
 			guard pin == storedPin else {
-				if !WalletManager.failedPins.contains(pin) { WalletManager.failedPins.append(pin) }
+				if !WalletManager.failedPins.contains(pin) {
+					WalletManager.failedPins.append(pin)
+					// Once per lockout
+					if walletDisabledUntil > now { Analytics.logEvent("lockout_alert", parameters: nil) }
+				}
 				return false
 			}
 			try authenticationSuccess()

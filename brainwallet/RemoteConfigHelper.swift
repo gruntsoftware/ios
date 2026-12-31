@@ -15,6 +15,7 @@ enum RemoteConfigKeys: String {
 	case keyDevApiBaseurl = "key_dev_api_baseurl"
 	case pathShopContent = "path_shop_content"
 	case keyShareMessageContent = "share_message_content"
+	case keyBuyTabLabel = "buy_tab_label"
 }
 
 class RemoteConfigHelper: NSObject {

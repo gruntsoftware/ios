@@ -126,75 +126,6 @@ struct NewMainView: View {
         newReceiveViewModel = receiveViewModel
     }
 
-    private func updateWidgetTheme(url: URL) -> URL {
-        let theme = userPrefersDarkTheme ? "dark" : "light"
-
-        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
-            return url
-        }
-
-        var queryItems = components.queryItems ?? []
-        if let index = queryItems.firstIndex(where: { $0.name == "theme" }) {
-            queryItems[index] = URLQueryItem(name: "theme", value: theme)
-        } else {
-            queryItems.append(URLQueryItem(name: "theme", value: theme))
-        }
-        components.queryItems = queryItems
-        return components.url ?? url
-    }
-
-    /// The wallet's transactions in the form the export sheet takes
-    private func exportTransactionData() -> [[AnyHashable: Any]] {
-        let exportViewModel = ExportViewModel()
-        exportViewModel.transactions = newMainViewModel.transactions ?? []
-        return exportViewModel.transactionData
-    }
-
-    private var historyIconName: String {
-        shouldShowTransactionDetail ? "house" : "clock.arrow.trianglehead.2.counterclockwise.rotate.90"
-    }
-
-    /// One bottom bar item: icon over label, filling an equal share of the bar's width.
-    private func bottomBarItem(icon: Image, title: LocalizedStringKey, isDimmed: Bool = false) -> some View {
-        let color = isDimmed ? BrainwalletColor.content.opacity(0.3) : BrainwalletColor.content
-        return VStack(spacing: 0) {
-            icon
-                .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
-                .frame(width: bottomTabIconSize, height: bottomTabIconSize)
-                .foregroundColor(color)
-                .padding(3)
-
-            Text(title)
-                .modifier(BWIPSRegularStatic(size: bottomTabFont))
-                .foregroundStyle(color)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .contentTransition(.opacity)
-        }
-        .frame(maxWidth: .infinity)
-        .contentShape(Rectangle())
-    }
-
-    // No emojis: pick the first 3. With 3 set, emojis 4 - 6 wait until 2 games are played
-    private func saveEmojisOrLaunchGame() {
-        let emojiCount = newMainViewModel.walletManager?.emojiStringCount() ?? 0
-        let needsFirstEmojis = !gameHubViewModel.userEmojisAreSet
-        let needsNextEmojis = emojiCount == 3 && UserDefaults.gameScores.count >= 2
-
-        if needsFirstEmojis || needsNextEmojis {
-            newMainViewModel.shouldShowGameSDK.toggle()
-        } else {
-            launchGame()
-        }
-    }
-
-    private func launchGame() {
-        let address = newReceiveViewModel.newReceiveAddress
-        DispatchQueue.userInitQueue.async {
-            appDelegate.applicationController.shouldShowGameSDK(address: address)
-        }
-    }
-
     var body: some View {
         GeometryReader { geometry in
 
@@ -373,14 +304,16 @@ struct NewMainView: View {
                         Button(action: {
                             userDidTapBuyReceive.toggle()
                         }, label: {
-                            bottomBarItem(icon: Image("money.bag"), title: "Buy")
+                            bottomBarItem(icon: Image("money.bag"),
+                                 title: "\(buyTabLabel)")
                         })
                         .accessibilityIdentifier("buyReceiveTabBarItem")
 
                         Button(action: {
                             userDidTapShare.toggle()
                         }, label: {
-                            bottomBarItem(icon: Image(systemName: "message"), title: "Share")
+                            bottomBarItem(icon: Image(systemName: "message"),
+                                title: "Share")
                         })
                         .accessibilityIdentifier("shareBarItem")
 
@@ -607,13 +540,84 @@ struct NewMainView: View {
     }
 }
 
-/// The bottom bar's background: Liquid Glass on iOS 26+, a thin material capsule before it.
-private struct BottomBarGlassModifier: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
-            content.glassEffect(.regular, in: .capsule)
-        } else {
-            content.background(.ultraThinMaterial, in: Capsule())
+extension NewMainView {
+    private var buyTabLabel: String {
+        Self.buyTabLabel(remoteValue: RemoteConfigHelper.sharedInstance
+            .getString(key: RemoteConfigKeys.keyBuyTabLabel.rawValue))
+    }
+    private var historyIconName: String {
+        shouldShowTransactionDetail ? "house" : "clock.arrow.trianglehead.2.counterclockwise.rotate.90"
+    }
+
+    /// One bottom bar item: icon over label, filling an equal share of the bar's width.
+    private func bottomBarItem(icon: Image, title: LocalizedStringKey, isDimmed: Bool = false) -> some View {
+        let color = isDimmed ? BrainwalletColor.content.opacity(0.3) : BrainwalletColor.content
+        return VStack(spacing: 0) {
+            icon
+                .font(.system(size: bottomTabIconSize, weight: bottomTabIconWeight))
+                .frame(width: bottomTabIconSize, height: bottomTabIconSize)
+                .foregroundColor(color)
+                .padding(3)
+
+            Text(title)
+                .modifier(BWIPSRegularStatic(size: bottomTabFont))
+                .foregroundStyle(color)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .contentTransition(.opacity)
         }
+        .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+    }
+
+    // No emojis: pick the first 3. With 3 set, emojis 4 - 6 wait until 2 games are played
+    private func saveEmojisOrLaunchGame() {
+        let emojiCount = newMainViewModel.walletManager?.emojiStringCount() ?? 0
+        let needsFirstEmojis = !gameHubViewModel.userEmojisAreSet
+        let needsNextEmojis = emojiCount == 3 && UserDefaults.gameScores.count >= 2
+
+        if needsFirstEmojis || needsNextEmojis {
+            newMainViewModel.shouldShowGameSDK.toggle()
+        } else {
+            launchGame()
+        }
+    }
+
+    private func launchGame() {
+        let address = newReceiveViewModel.newReceiveAddress
+        DispatchQueue.userInitQueue.async {
+            appDelegate.applicationController.shouldShowGameSDK(address: address)
+        }
+    }
+
+    private func updateWidgetTheme(url: URL) -> URL {
+        let theme = userPrefersDarkTheme ? "dark" : "light"
+
+        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+            return url
+        }
+
+        var queryItems = components.queryItems ?? []
+        if let index = queryItems.firstIndex(where: { $0.name == "theme" }) {
+            queryItems[index] = URLQueryItem(name: "theme", value: theme)
+        } else {
+            queryItems.append(URLQueryItem(name: "theme", value: theme))
+        }
+        components.queryItems = queryItems
+        return components.url ?? url
+    }
+
+    /// The wallet's transactions in the form the export sheet takes
+    private func exportTransactionData() -> [[AnyHashable: Any]] {
+        let exportViewModel = ExportViewModel()
+        exportViewModel.transactions = newMainViewModel.transactions ?? []
+        return exportViewModel.transactionData
+    }
+
+    /// "Receive", translated, when it is blank.
+    static func buyTabLabel(remoteValue: String, bundle: Bundle = .main) -> String {
+        let trimmed = remoteValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return String(localized: "Receive", bundle: bundle) }
+        return bundle.localizedString(forKey: trimmed, value: trimmed, table: nil)
     }
 }
