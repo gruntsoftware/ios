@@ -95,7 +95,12 @@ struct ShareView: View {
                 shareAppButton(title: "Messages", identifier: "buttonMessages", action: openMessages)
 
                 if isWhatsAppInstalled {
-                    shareAppButton(title: "WhatsApp", identifier: "buttonWhatsApp", action: openWhatsApp)
+                    shareAppButton(
+                        title: "WhatsApp",
+                        identifier: "buttonWhatsApp",
+                        imageName: "whatsapp-inline",
+                        action: openWhatsApp
+                    )
                 }
             }
 
@@ -131,18 +136,29 @@ struct ShareView: View {
     private func shareAppButton(
         title: String,
         identifier: String,
+        imageName: String? = nil,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            Text(verbatim: title)
-                .font(.ibmPlexSansSemiBold(size: 17.0))
-                .foregroundColor(BrainwalletColor.surface)
-                .frame(maxWidth: .infinity, minHeight: buttonHeight)
-                .background(BrainwalletColor.content)
-                .cornerRadius(buttonCorner)
+            Group {
+                if let imageName {
+                    Image(decorative: imageName)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 26.0)
+                } else {
+                    Text(verbatim: title)
+                        .font(.ibmPlexSansSemiBold(size: 17.0))
+                        .foregroundColor(BrainwalletColor.surface)
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: buttonHeight)
+            .background(BrainwalletColor.content)
+            .cornerRadius(buttonCorner)
         }
         .disabled(messageIsBlank)
         .opacity(messageIsBlank ? 0.4 : 1.0)
+        .accessibilityLabel(Text(verbatim: title))
         .accessibilityIdentifier(identifier)
     }
 
