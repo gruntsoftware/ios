@@ -77,8 +77,7 @@ struct NewReceiveView: View {
                         }) {
                             VStack {
                                 Image(systemName: "arrow.down.app")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .foregroundColor(BrainwalletColor.content
                                         .opacity(opacityFactor))
                                     .frame(width: 35, height: 35)
@@ -90,8 +89,7 @@ struct NewReceiveView: View {
                                         .frame(width: width * 0.42, height: width * 0.42)
                                         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: buttonCorner / 4))
                                     Image(uiImage: viewModel.newReceiveAddressQR ?? UIImage())
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: width * 0.4, height: width * 0.4)
                                 }
 

@@ -92,7 +92,6 @@ struct BuyReceiveView: View {
 
     @State
     private var pickedSegment = 1
-     
 
     @State
     private var qrPlaceholder: UIImage = UIImage(systemName: "qrcode")!
@@ -397,7 +396,6 @@ struct BuyReceiveView: View {
                                         Text("POWERED BY MOONPAY")
                                             .font(subDetailFont)
                                             .foregroundColor(BrainwalletColor.midnight)
-
 
                                         Image("moonpay-symbol-prp")
                                             .resizable()

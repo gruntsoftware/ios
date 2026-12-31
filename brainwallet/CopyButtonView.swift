@@ -12,8 +12,7 @@ struct CopyButtonView: View {
 			UIPasteboard.general.string = idString
 		}) {
 			Image(systemName: "doc.on.doc")
-				.resizable()
-				.aspectRatio(contentMode: .fit)
+				.resizable().scaledToFit()
 				.frame(width: 15.0,
 				       height: 30,
 				       alignment: .center)

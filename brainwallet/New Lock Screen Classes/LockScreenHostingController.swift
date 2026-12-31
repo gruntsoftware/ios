@@ -44,6 +44,10 @@ class LockScreenHostingController: UIHostingController<LockScreenView>, Subscrib
             self?.authenticate(pin: enteredPIN)
         }
 
+        viewModel.walletDisabledUntil = { [weak self] in
+            self?.walletManager?.walletDisabledUntil ?? 0
+        }
+
         viewModel.didTapWipeWallet = { [weak self] userWantsToDelete in
              if userWantsToDelete {
                  self?.wipeWallet()
@@ -128,20 +132,14 @@ class LockScreenHostingController: UIHostingController<LockScreenView>, Subscrib
                 object: nil)
     }
 
-    private var isWalletDisabled: Bool {
-        guard let walletManager = walletManager else { return false }
-        let now = Date().timeIntervalSince1970
-        return walletManager.walletDisabledUntil > now
-    }
-
     @objc private func unlock() {
         delegate?.didUnlock()
         unlockTimer?.invalidate()
         unlockTimer = nil
-        
+
         Analytics.logEvent("did_unlock",
                            parameters: nil)
-        
+
     }
 
     @available(*, unavailable)

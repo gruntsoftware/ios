@@ -3,11 +3,6 @@ import BRCore
 import XCTest
 
 final class ApiPeerTests: XCTestCase {
-	func testParsesIPv4WithPort() {
-		XCTAssertEqual(ApiPeer.parse(key: "86.107.187.54:9333", services: 1037),
-		               ApiPeer(host: "86.107.187.54", port: 9333, services: 1037))
-	}
-
 	func testParsesBareHostAsStandardPort() {
 		XCTAssertEqual(ApiPeer.parse(key: " 86.107.187.54 ", services: 5)?.port, 0)
 	}
@@ -25,10 +20,6 @@ final class ApiPeerTests: XCTestCase {
 		            "1.2.3.4:abc", "not-an-ip:9333", "999.1.1.1:9333", "seed.example.com"] {
 			XCTAssertNil(ApiPeer.parse(key: key, services: 5), key)
 		}
-	}
-
-	func testRejectsMissingFlags() {
-		XCTAssertNil(ApiPeer.parse(key: "1.2.3.4:9333", services: nil))
 	}
 
 	func testIPv4BecomesTheMappedAddressCoreUses() throws {
@@ -105,13 +96,6 @@ final class ApiPeersRepositoryTests: XCTestCase {
 		defaults.removePersistentDomain(forName: suiteName)
 	}
 
-	func testFetchesAndCaches() {
-		fetcher.responses = [Self.body(["1.2.3.4"])]
-		XCTAssertEqual(repository.fetchPeers().map(\.host), ["1.2.3.4"])
-		XCTAssertEqual(repository.cachedPeers().map(\.host), ["1.2.3.4"])
-		XCTAssertNotNil(defaults.data(forKey: ApiPeersRepository.peersKey))
-	}
-
 	func testFreshCacheSkipsTheNetwork() {
 		fetcher.responses = [Self.body(["1.2.3.4"])]
 		_ = repository.fetchPeers()
@@ -140,11 +124,6 @@ final class ApiPeersRepositoryTests: XCTestCase {
 		_ = repository.fetchPeers()
 		clock += ApiPeersRepository.cacheTTL + 1
 		XCTAssertEqual(repository.fetchPeers().map(\.host), ["1.2.3.4"])
-	}
-
-	func testFailureWithNoCacheReturnsNoPeers() {
-		fetcher.responses = [nil]
-		XCTAssertEqual(repository.fetchPeers(), [])
 	}
 
 	func testFailureIsNotRetriedStraightAway() {

@@ -23,7 +23,7 @@ struct SettingsActionThemeView: View {
     }
 
     var body: some View {
-        
+
         VStack(alignment: .leading, spacing: 0.0) {
             Divider()
                 .frame(height: 1)
@@ -36,8 +36,7 @@ struct SettingsActionThemeView: View {
                 .overlay(alignment: .trailing) {
                     Button(action: { userPrefersDark.toggle() }) {
                         Image(systemName: userPrefersDark ? action.isOffSystemImage : action.isOnSystemImage)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: 30.0, height: 30.0)
                             .foregroundColor(BrainwalletColor.content)
                     }

@@ -44,8 +44,7 @@ struct TutorialReceiveBentoView: View {
                     HStack {
                         Spacer()
                         Image("tutorial-receive-art")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .opacity(0.8)
                             .frame(width: width, alignment: .center)
                             .accessibilityIdentifier("tutorialReceiveBentoViewImage")

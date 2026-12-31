@@ -72,8 +72,7 @@ struct NewSyncProgressView: View {
                                     .frame(width: 70.0, alignment: .trailing)
                                     .foregroundColor(BrainwalletColor.content)
                                 Image(systemName: "nosign")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: progressIconSize,
                                            height: progressIconSize,
                                            alignment: .trailing)
@@ -86,8 +85,7 @@ struct NewSyncProgressView: View {
                                     .foregroundColor(BrainwalletColor.content)
 
                                 Image(systemName: "square.and.arrow.down")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: progressIconSize,
                                            height: progressIconSize,
                                            alignment: .trailing)

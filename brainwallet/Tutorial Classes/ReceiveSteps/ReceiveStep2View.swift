@@ -36,8 +36,7 @@ struct ReceiveStep2View: View {
                     HStack {
                         Spacer()
                         Image("moonpay-sheet")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: width * 0.8)
                             .clipShape(RoundedRectangle(cornerRadius: 12.0,
                                                         style: .continuous))

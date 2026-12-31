@@ -11,7 +11,7 @@ import SwiftUI
 
 struct ShopConfig: Codable {
     let shopData: ShopData
-    
+
     enum CodingKeys: String, CodingKey {
         case shopData = "shop_data"
     }
@@ -32,9 +32,9 @@ struct ShopCard: Codable, Identifiable {
     let productName: String
     let productURL: URL
     let cardImageWebP: URL
-    
+
     var id: String { productSlug }
-    
+
     enum CodingKeys: String, CodingKey {
         case countryCode  = "country_code"
         case countryName  = "country_name"

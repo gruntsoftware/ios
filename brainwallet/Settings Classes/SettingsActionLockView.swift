@@ -39,13 +39,13 @@ struct SettingsActionLockView: View {
                         didTriggerLock.toggle()
                     }) {
                             Image(systemName: didTriggerLock ? action.isOnSystemImage : action.isOffSystemImage)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .resizable().scaledToFit()
                                 .frame(width: 30.0,
                                        height: 30.0)
                                 .foregroundColor(BrainwalletColor.content)
 
                     }
+                    .accessibilityIdentifier("settingsLockButton")
                     .frame(width: 30.0, height: 30.0)
                     .contentShape(Rectangle())
                 }

@@ -14,7 +14,7 @@ struct FallinMojiDemoView: View {
     var height: CGFloat = 0.0
 
     init(width: CGFloat,
-         height: CGFloat) { 
+         height: CGFloat) {
         self.height = height
         self.width = width
     }

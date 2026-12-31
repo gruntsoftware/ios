@@ -46,6 +46,9 @@ class ApplicationController: Subscriber {
 
         // AF: configure() is @MainActor; ApplicationController is created on the main thread by AppDelegate.
         MainActor.assumeIsolated {
+            #if DEBUG && targetEnvironment(simulator)
+                if E2ETestMode.isActive { return }
+            #endif
             AFLauncher.shared.configure()
         }
 
@@ -65,6 +68,10 @@ class ApplicationController: Subscriber {
             assertionFailure("WalletManager no initialized")
             return
         }
+
+        #if DEBUG && targetEnvironment(simulator)
+            E2ETestMode.seedWalletIfNeeded(tempWalletManager)
+        #endif
 
         walletManager = tempWalletManager
 
@@ -172,7 +179,6 @@ class ApplicationController: Subscriber {
                 .data(withJSONObject: jsonObject, options: [])
             if let jsonString = String(data: jsonData, encoding: .utf8) {
 
-
                 #if !targetEnvironment(simulator)
                 DispatchQueue.main.async {
                     self.gameController = GameContainerViewController()
@@ -199,10 +205,9 @@ class ApplicationController: Subscriber {
         }
     }
 
-
     func shouldHideGameSDK(dictionary: [AnyHashable: Any]) {
 
-        //Either exit game or post to social after decoding dictionary
+        // Either exit game or post to social after decoding dictionary
         var userIsPostingToSocial = false
         guard gameController != nil else {
             assertionFailure("shouldHideGameSDK: called with no gameController")
@@ -252,16 +257,15 @@ class ApplicationController: Subscriber {
                     self?.gameController = nil
                 })
 
-
-                //Reset the toggle
+                // Reset the toggle
                 self.mainViewController?.newMainViewModel?.shouldShowGameSDK = false
 
-                //POST GAME DATA TRANSITION
+                // POST GAME DATA TRANSITION
                 if userIsPostingToSocial {
                     self.mainViewController?.newMainViewModel?.gameExitDictionary = dictionary
                     self.mainViewController?.newMainViewModel?.gameExitUpdated = true
                 }
-                //Test game scores and request when user has 2 scores
+                // Test game scores and request when user has 2 scores
                 self.requestReviewIfEnoughGamesPlayed()
 
             }

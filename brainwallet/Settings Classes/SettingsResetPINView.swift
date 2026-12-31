@@ -55,29 +55,25 @@ struct SettingsResetPINView: View {
 
                                 HStack {
                                     Image(systemName: "circle.fill")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: dotSize,
                                                height: dotSize)
                                         .foregroundColor(BrainwalletColor.content)
 
                                     Image(systemName: "circle.fill")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: dotSize,
                                                height: dotSize)
                                         .foregroundColor(BrainwalletColor.content)
 
                                     Image(systemName: "circle.fill")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: dotSize,
                                                height: dotSize)
                                         .foregroundColor(BrainwalletColor.content)
 
                                     Image(systemName: "circle.fill")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: dotSize,
                                                height: dotSize)
                                         .foregroundColor(BrainwalletColor.content)

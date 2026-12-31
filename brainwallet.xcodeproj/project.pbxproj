@@ -160,6 +160,7 @@
 		24B065352DC627F000B5E000 /* NewMainHostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B065342DC627E500B5E000 /* NewMainHostingController.swift */; };
 		24B065372DC6281D00B5E000 /* NewMainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B065362DC6281D00B5E000 /* NewMainViewModel.swift */; };
 		24B065392DC6282100B5E000 /* NewMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B065382DC6282100B5E000 /* NewMainView.swift */; };
+		24B065392DC6282100B5E001 /* BottomBarGlassModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B065382DC6282100B5E001 /* BottomBarGlassModifier.swift */; };
 		24B0653B2DC6433800B5E000 /* SimpleHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B0653A2DC6433000B5E000 /* SimpleHeaderView.swift */; };
 		24B0653D2DC6476A00B5E000 /* BentoSendPrepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B0653C2DC6476700B5E000 /* BentoSendPrepView.swift */; };
 		24B7D75B2DF6E92F0031F129 /* BuyReceiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B7D75A2DF6E91D0031F129 /* BuyReceiveView.swift */; };
@@ -225,6 +226,8 @@
 		24FC0C012F00000000000022 /* BWFullBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = 24FC0C012F00000000000005 /* BWFullBlock.c */; };
 		24FF3E6A2E898D4000FF43C5 /* BrainwalletiOSPrivateGeneralPurpose.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 246F97E72E846218001923A6 /* BrainwalletiOSPrivateGeneralPurpose.framework */; platformFilter = ios; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		310B8E368AD34CB3523590BF /* ShopBentoPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85DC80EA889A42D51584490E /* ShopBentoPage.swift */; };
+		5A4E00042F3F000000B0C0DE /* ShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4E00022F3F000000B0C0DE /* ShareView.swift */; };
+		5A4E00052F3F000000B0C0DE /* ShareInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4E00032F3F000000B0C0DE /* ShareInvite.swift */; };
 		6C08E1F7FAC624699FE87227 /* ShopBentoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2704D4F33F889852BC347726 /* ShopBentoView.swift */; };
 		6D4EA7D8F2FDD08EA01D25F5 /* TrustedNodeShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E2596F7723757045B59661 /* TrustedNodeShopView.swift */; };
 		759DA0BE1DAC36A3008CC49B /* libBRCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 755CD9D11DAA197C0075898E /* libBRCore.a */; settings = {ATTRIBUTES = (Required, ); }; };
@@ -396,6 +399,7 @@
 		C3FACF702F9E026500886FAD /* SocialsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3FACF6F2F9E026500886FAD /* SocialsView.swift */; };
 		C74016995BF8E51D0570D4A3 /* VariableBlurView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D907D0CB963306B3055BAA1B /* VariableBlurView.swift */; };
 		D29C4F5F1895A294A38F82E2 /* MoonPayShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 325D4DE3ADFFE92807E19028 /* MoonPayShopView.swift */; };
+		E2E0000000000000000000A1 /* E2ETestMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E0000000000000000000A2 /* E2ETestMode.swift */; };
 		EFA110E01F1679764979D190 /* ApiPeersRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07FB1DE3B41244F6174696A3 /* ApiPeersRepository.swift */; };
 /* End PBXBuildFile section */
 
@@ -734,6 +738,7 @@
 		24B065342DC627E500B5E000 /* NewMainHostingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMainHostingController.swift; sourceTree = "<group>"; };
 		24B065362DC6281D00B5E000 /* NewMainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMainViewModel.swift; sourceTree = "<group>"; };
 		24B065382DC6282100B5E000 /* NewMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMainView.swift; sourceTree = "<group>"; };
+		24B065382DC6282100B5E001 /* BottomBarGlassModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomBarGlassModifier.swift; sourceTree = "<group>"; };
 		24B0653A2DC6433000B5E000 /* SimpleHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleHeaderView.swift; sourceTree = "<group>"; };
 		24B0653C2DC6476700B5E000 /* BentoSendPrepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BentoSendPrepView.swift; sourceTree = "<group>"; };
 		24B7D75A2DF6E91D0031F129 /* BuyReceiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuyReceiveView.swift; sourceTree = "<group>"; };
@@ -801,6 +806,8 @@
 		24FC0C012F00000000000006 /* BWFullBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BWFullBlock.h; sourceTree = "<group>"; };
 		2704D4F33F889852BC347726 /* ShopBentoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopBentoView.swift; sourceTree = "<group>"; };
 		325D4DE3ADFFE92807E19028 /* MoonPayShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonPayShopView.swift; sourceTree = "<group>"; };
+		5A4E00022F3F000000B0C0DE /* ShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareView.swift; sourceTree = "<group>"; };
+		5A4E00032F3F000000B0C0DE /* ShareInvite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareInvite.swift; sourceTree = "<group>"; };
 		5C3F1465DCBE495A8993C1FD /* BalanceBentoReviewPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalanceBentoReviewPolicy.swift; sourceTree = "<group>"; };
 		755CD9D11DAA197C0075898E /* libBRCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libBRCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		75A2A7901DA5934300A983D8 /* Brainwallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Brainwallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -975,6 +982,7 @@
 		C3FACF6D2F9E025300886FAD /* MoonPayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonPayView.swift; sourceTree = "<group>"; };
 		C3FACF6F2F9E026500886FAD /* SocialsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialsView.swift; sourceTree = "<group>"; };
 		D907D0CB963306B3055BAA1B /* VariableBlurView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VariableBlurView.swift; sourceTree = "<group>"; };
+		E2E0000000000000000000A2 /* E2ETestMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2ETestMode.swift; sourceTree = "<group>"; };
 		F6E2596F7723757045B59661 /* TrustedNodeShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustedNodeShopView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -1281,6 +1289,7 @@
 			isa = PBXGroup;
 			children = (
 				C312D2002D7DC27700BB97A4 /* AppDelegate.swift */,
+				E2E0000000000000000000A2 /* E2ETestMode.swift */,
 				C312D5E12D7DC27700BB97A4 /* SceneDelegate.swift */,
 				C312D2012D7DC27700BB97A4 /* ApplicationController.swift */,
 			);
@@ -1689,6 +1698,7 @@
 			children = (
 				2457DDE72EB7EC3600688B9A /* CoreModeView.swift */,
 				24B065382DC6282100B5E000 /* NewMainView.swift */,
+				24B065382DC6282100B5E001 /* BottomBarGlassModifier.swift */,
 				24B0653A2DC6433000B5E000 /* SimpleHeaderView.swift */,
 				2428718B2DE5E3250035DE48 /* NewSyncHostingController.swift */,
 				24B065362DC6281D00B5E000 /* NewMainViewModel.swift */,
@@ -1842,6 +1852,15 @@
 			path = "Start Welcome Classes";
 			sourceTree = "<group>";
 		};
+		5A4E00012F3F000000B0C0DE /* Share Classes */ = {
+			isa = PBXGroup;
+			children = (
+				5A4E00032F3F000000B0C0DE /* ShareInvite.swift */,
+				5A4E00022F3F000000B0C0DE /* ShareView.swift */,
+			);
+			path = "Share Classes";
+			sourceTree = "<group>";
+		};
 		75A2A7871DA5934300A983D8 = {
 			isa = PBXGroup;
 			children = (
@@ -1988,6 +2007,7 @@
 				244A8D912DE84C710024D356 /* Brainwallet Custom Shapes */,
 				24C949C42F4A5C440073852B /* Emoji Classes */,
 				24AAB3192DE79E6E00F0C18C /* New Receive Classes */,
+				5A4E00012F3F000000B0C0DE /* Share Classes */,
 				248E5C402DE78625003F232F /* Networking */,
 				241B477E2DCEA05D00279954 /* Localizations */,
 				24D7AE522DCFF6350078252E /* New Onboarding */,
@@ -2784,6 +2804,8 @@
 				24D0343D2E1BFB9500AF81DF /* RestoreView.swift in Sources */,
 				2416CE792DA90D0D00FFBD10 /* BRCoding.swift in Sources */,
 				24B7D75B2DF6E92F0031F129 /* BuyReceiveView.swift in Sources */,
+				5A4E00042F3F000000B0C0DE /* ShareView.swift in Sources */,
+				5A4E00052F3F000000B0C0DE /* ShareInvite.swift in Sources */,
 				2416CE7A2DA90D0D00FFBD10 /* BRKeyExtension.swift in Sources */,
 				2416CE7C2DA90D0D00FFBD10 /* BRCalculationExtension.swift in Sources */,
 				C312D36E2D7DC27700BB97A4 /* PinPadViewController.swift in Sources */,
@@ -2807,6 +2829,7 @@
 				C312D3882D7DC27700BB97A4 /* Brainwallet+Color.swift in Sources */,
 				24B0652A2DC6135900B5E000 /* WalletBalanceView.swift in Sources */,
 				C312D38D2D7DC27700BB97A4 /* AppDelegate.swift in Sources */,
+				E2E0000000000000000000A1 /* E2ETestMode.swift in Sources */,
 				C312D5E02D7DC27700BB97A4 /* SceneDelegate.swift in Sources */,
 				24F64C202DAFBDA4001DC9B6 /* WelcomeMojiDemoView.swift in Sources */,
 				241D223F2DB526A1000302C8 /* ReadyView.swift in Sources */,
@@ -2938,6 +2961,7 @@
 				C312D46D2D7DC27700BB97A4 /* DismissLoginAnimator.swift in Sources */,
 				C312D46E2D7DC27700BB97A4 /* SeedWordContainerView.swift in Sources */,
 				24B065392DC6282100B5E000 /* NewMainView.swift in Sources */,
+				24B065392DC6282100B5E001 /* BottomBarGlassModifier.swift in Sources */,
 				C312D4742D7DC27700BB97A4 /* SeedPhraseStepView.swift in Sources */,
 				247A83972EA2A9A500B5DFD8 /* BentoBackgroundHelpers.swift in Sources */,
 				240850F42F40B29B0097706A /* SendProgressBarView.swift in Sources */,
@@ -3205,7 +3229,7 @@
 				CODE_SIGN_ENTITLEMENTS = brainwallet/brainwallet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2602393;
+				CURRENT_PROJECT_VERSION = 2602439;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEPLOYMENT_POSTPROCESSING = NO;
 				DEVELOPMENT_TEAM = U8WDVUDC2P;
@@ -3227,7 +3251,7 @@
 					"$(FRAMEWORK_SEARCH_PATHS)",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/bw-gdlib/<robovm-output-dir>";
-				MARKETING_VERSION = 3.12.0;
+				MARKETING_VERSION = 3.12.2;
 				ONLY_ACTIVE_ARCH = YES;
 				"OTHER_LDFLAGS[sdk=iphoneos*]" = (
 					"$(inherited)",
@@ -3407,7 +3431,7 @@
 				CODE_SIGN_ENTITLEMENTS = brainwallet/brainwallet.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2602393;
+				CURRENT_PROJECT_VERSION = 2602439;
 				DEPLOYMENT_POSTPROCESSING = YES;
 				DEVELOPMENT_TEAM = U8WDVUDC2P;
 				DOCC_EXTRACT_SWIFT_INFO_FOR_OBJC_SYMBOLS = YES;
@@ -3428,7 +3452,7 @@
 					"$(FRAMEWORK_SEARCH_PATHS)",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/bw-gdlib/<robovm-output-dir>";
-				MARKETING_VERSION = 3.12.0;
+				MARKETING_VERSION = 3.12.2;
 				ONLY_ACTIVE_ARCH = YES;
 				"OTHER_LDFLAGS[arch=*]" = "-ObjC";
 				"OTHER_LDFLAGS[sdk=iphoneos*]" = (

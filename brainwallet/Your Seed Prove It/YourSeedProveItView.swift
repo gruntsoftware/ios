@@ -142,8 +142,7 @@ struct YourSeedProveItView: View {
                         }) {
                             HStack {
                                 Image(systemName: "arrow.backward")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: squareImageSize, height: squareImageSize)
                                     .foregroundColor(BrainwalletColor.content)
                                 Spacer()
@@ -261,6 +260,7 @@ struct YourSeedProveItView: View {
                                 .animation(.easeInOut(duration: 0.4), value: isPhraseMatched())
                         }
                     }
+                    .accessibilityIdentifier("proveSeedDoneButton")
                     .padding(.all, 10.0)
                 }
             }

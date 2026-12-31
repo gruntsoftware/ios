@@ -117,7 +117,7 @@ struct LitecoinNodesResponse: Decodable {
 		init(from decoder: Decoder) throws { node = try? Node(from: decoder) }
 	}
 }
- 
+
 protocol LitecoinNodesFetching {
 	func fetchNodes(timeout: TimeInterval, completion: @escaping (Data?) -> Void)
 }
@@ -136,7 +136,7 @@ struct URLSessionLitecoinNodesFetcher: LitecoinNodesFetching {
 		#endif
 		request.timeoutInterval = timeout
 		request.allHTTPHeaderFields = ["accept": "application/json"]
-		URLSession(configuration: .ephemeral).dataTask(with: request) { data, response, error in
+		URLSession(configuration: .appEphemeral).dataTask(with: request) { data, response, error in
 			guard error == nil,
 			      let status = (response as? HTTPURLResponse)?.statusCode, (200 ..< 300).contains(status)
 			else { return completion(nil) }
@@ -144,7 +144,7 @@ struct URLSessionLitecoinNodesFetcher: LitecoinNodesFetching {
 		}.resume()
 	}
 }
- 
+
 final class ApiPeersRepository {
 	static let shared = ApiPeersRepository()
 	static let compactFilter = ApiPeersRepository(
@@ -181,7 +181,7 @@ final class ApiPeersRepository {
 		peersStorageKey = peersKey
 		cachedAtStorageKey = cachedAtKey
 	}
- 
+
 	func fetchPeers() -> [ApiPeer] {
 		lock.lock()
 		defer { lock.unlock() }
@@ -210,7 +210,7 @@ final class ApiPeersRepository {
 		debugPrint("::: ApiPeersRepository(\(peersStorageKey)): \(fetched.count) peers from the nodes api")
 		return fetched
 	}
- 
+
 	func cachedPeers() -> [ApiPeer] {
 		lock.lock()
 		defer { lock.unlock() }

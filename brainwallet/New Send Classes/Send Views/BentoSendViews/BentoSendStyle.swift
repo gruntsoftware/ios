@@ -20,7 +20,6 @@ struct BentoSendTextFieldStyle: TextFieldStyle {
     }
 }
 
-
 //
 //  BrainwalletTextFieldStyle.swift
 //  brainwallet
@@ -29,15 +28,13 @@ struct BentoSendTextFieldStyle: TextFieldStyle {
 //  Copyright © 2026 Grunt Software, LTD. All rights reserved.
 //
 
-import SwiftUI
-
 struct TranslucentWhiteTextFieldStyle: TextFieldStyle {
-    
+
     // Match the coral/salmon dashed border from the design
     private let borderColor = Color.white.opacity(0.8)
     private let backgroundColor = Color.white.opacity(0.08)
     private let borderWidth: CGFloat = 1.0
-    
+
     func _body(configuration: TextField<Self._Label>) -> some View {
         configuration
             .padding(.horizontal, 16.0)
@@ -190,8 +187,7 @@ extension Image {
    }
     func sendButtonImageModifier() -> some View {
         self
-            .resizable()
-            .aspectRatio(contentMode: .fit)
+            .resizable().scaledToFit()
             .foregroundColor(.black)
             .frame(width: 14.0, height: 14.0)
    }

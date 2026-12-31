@@ -9,70 +9,69 @@
 import SwiftUI
 
 struct SetSixthEmojiView: View {
-    
+
     @ObservedObject
     var newMainViewModel: NewMainViewModel
-    
+
     @ObservedObject
     var gameHubViewModel: GameHubViewModel
-    
+
     @State
     private var fourthEmojiString: String = ""
-    
+
     @State
     private var fifthEmojiString: String = ""
-    
+
     @State
     private var sixthEmojiString: String = ""
-    
+
     @State
     private var selectedField: SetField? = .fourthField
 
     @State
     private var shouldShowSeedWords: Bool = false
-    
+
     @State
     private var userEnteredCorrectPin: Bool = false
-    
+
     @State
     private var enteredPin: String = ""
-    
-    
+
     @State
     private var seedPhrase: String = ""
-    
+
     private
     var walletManager: WalletManager?
-    
+
     /// Seed words 4 - 6, available once the PIN has fetched the seed phrase.
     private var secondTriplet: [String] {
         let words = seedPhrase.split(separator: " ").map(String.init)
         let triplet = Array(words.dropFirst(3).prefix(3))
         return triplet.count == 3 ? triplet : ["", "", ""]
     }
-    
+
     private var fourthWord: String { secondTriplet[0] }
-    
+
     private var fifthWord: String { secondTriplet[1] }
-    
+
     private var sixthWord: String { secondTriplet[2] }
-    
+
     @State
     private var allUniqueEmojisSelected = false
-    
+
     @FocusState
     var keyboardFocused: Bool
-    
+
     private let setPinLabelText = "Enter your PIN to set emojis 4 - 6"
     private let setEmojisLabelText = "Just like the first 3, match the next 3 seed words. Tap the eye to show seed words."
-    
+
     init(gameHubViewModel: GameHubViewModel,
          viewModel: NewMainViewModel) {
         newMainViewModel = viewModel
         self.gameHubViewModel = gameHubViewModel
         self.walletManager = newMainViewModel.walletManager
     }
-    
+
     private func areUniqueEmojisSelected() -> Bool {
         let emojis = [fourthEmojiString, fifthEmojiString, sixthEmojiString]
         let allUnique = emojis.allSatisfy { !$0.isEmpty } && Set(emojis).count == emojis.count
@@ -83,24 +82,22 @@ struct SetSixthEmojiView: View {
         }
         return allUnique
     }
-    
+
     private func emojiFieldSelection(for field: SetField) -> Binding<Bool> {
         Binding(get: { selectedField == field },
                 set: { isOn in
-            if isOn { selectedField = field }
-            else if selectedField == field { selectedField = nil }
+            if isOn { selectedField = field } else if selectedField == field { selectedField = nil }
         })
     }
-    
-    
+
     var body: some View {
         GeometryReader { geometry in
             let width = geometry.size.width
-            
+
             let emojiRowFactor = 130.0
             let setEmojiFactor = 160.0
             let setFactor = 0.275
-            
+
             VStack(alignment: .center) {
                 Text("Level up to 6 emojis!")
                     .modifier(BWIPSSemiBold(size: 22.0,
@@ -110,7 +107,7 @@ struct SetSixthEmojiView: View {
                     .padding([.leading, .trailing], 40.0)
                     .padding(.top, 44.0)
                     .accessibilityIdentifier("levelUpViewTitle")
-                
+
                 Text(userEnteredCorrectPin ?  setEmojisLabelText : setPinLabelText)
                     .modifier(BWIPSRegular(size: 16, lineLimit: 3))
                     .foregroundColor(.white)
@@ -119,7 +116,7 @@ struct SetSixthEmojiView: View {
                     .padding(.top, 20.0)
                     .padding(.bottom, 15.0)
                     .accessibilityIdentifier("levelUpViewDescription")
-                
+
                 if userEnteredCorrectPin {
                     HStack {
                         SetEmojiView(isSelected: emojiFieldSelection(for: .fourthField),
@@ -132,7 +129,7 @@ struct SetSixthEmojiView: View {
                         .frame(height: emojiRowFactor)
                         .background(emojisFieldGradient)
                         .cornerRadius(16.0)
-                        
+
                         SetEmojiView(isSelected: emojiFieldSelection(for: .fifthField),
                                      seedWord: fifthWord,
                                      emojiString: $fifthEmojiString,
@@ -143,7 +140,7 @@ struct SetSixthEmojiView: View {
                         .frame(height: emojiRowFactor)
                         .background(emojisFieldGradient)
                         .cornerRadius(16.0)
-                        
+
                         SetEmojiView(isSelected: emojiFieldSelection(for: .sixthField),
                                      seedWord: sixthWord,
                                      emojiString: $sixthEmojiString,
@@ -154,13 +151,13 @@ struct SetSixthEmojiView: View {
                         .frame(height: emojiRowFactor)
                         .background(emojisFieldGradient)
                         .cornerRadius(16.0)
-                        
+
                     }
                     .frame(width: width * 0.95)
                     .frame(height: setEmojiFactor)
                     .background(emojisSectionGradient)
                     .cornerRadius(16.0)
-                    
+
                     HStack {
                         Button(action: {
                             withAnimation {
@@ -175,7 +172,7 @@ struct SetSixthEmojiView: View {
                     }
                     .frame(height: 44.0)
                     .padding([.top,.bottom], 10.0)
-                    
+
                 } else {
                     SecureField(String(localized:"Enter PIN"),
                                 text: $enteredPin)
@@ -205,16 +202,16 @@ struct SetSixthEmojiView: View {
                     .accessibilityIdentifier("enterPINFetchSeedTextField")
                 }
                 Spacer()
-                
+
                 Button(action: {
-                    
+
                     if (gameHubViewModel.setSecondEmojiTriplet(fourth: fourthEmojiString, fifth: fifthEmojiString, sixth: sixthEmojiString)) {
                         gameHubViewModel.checkEmojiCount()
                         // Close the sheet, NewMainView launches the game on didJustCompleteEmojiSetup
                         newMainViewModel.shouldShowGameSDK = false
                         gameHubViewModel.didJustCompleteEmojiSetup = true
                     }
-                    
+
                 }) {
                     ZStack {
                         RoundedRectangle(cornerRadius: 8)
@@ -232,7 +229,7 @@ struct SetSixthEmojiView: View {
                 .padding( .bottom, 16.0)
                 .disabled(!allUniqueEmojisSelected)
                 .opacity(userEnteredCorrectPin ? 1.0 : 0.0)
-                
+
             }
         }
         .frame(maxWidth: .infinity, alignment: .center)

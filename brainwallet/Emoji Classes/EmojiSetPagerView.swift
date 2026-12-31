@@ -9,33 +9,32 @@
 import SwiftUI
 
 struct EmojiSetPagerView: View {
-    
+
     @ObservedObject
     var gameHubViewModel: GameHubViewModel
-    
+
     @ObservedObject
     var newMainViewModel: NewMainViewModel
-    
+
     @State
     private var selectedPage: Int = 0
-    
+
     @State
     private var enteredPin: String = ""
-    
+
     @State
     private var seedPhrase: String = ""
-    
+
     init(gameHubViewModel: GameHubViewModel,
          viewModel: NewMainViewModel) {
         self.gameHubViewModel = gameHubViewModel
         newMainViewModel = viewModel
-        
+
     }
 
-    
     var body: some View {
         GeometryReader { _ in
-            
+
             ZStack {
                 TabView(selection: $selectedPage) {
                     HowToSetEmojisView(selectedPage: $selectedPage)
@@ -45,8 +44,7 @@ struct EmojiSetPagerView: View {
                                         viewModel: newMainViewModel,
                                         selectedPage: $selectedPage)
                     .tag(1)
-                    
-                    
+
                     PickEmojisView(gameHubViewModel: gameHubViewModel,
                                    viewModel: newMainViewModel,
                                    seedPhrase: seedPhrase,

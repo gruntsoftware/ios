@@ -44,8 +44,7 @@ struct LockScreenFooterView: View {
                             VStack {
                                 Spacer()
                                 Image(systemName: userPrefersDarkMode ? "sun.max" : "moon.stars")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: buttonSize, height: buttonSize,
                                         alignment: .center)
                                     .foregroundColor(BrainwalletColor.content)
@@ -64,8 +63,7 @@ struct LockScreenFooterView: View {
                             VStack {
                                 Spacer()
                                 Image(systemName:"qrcode")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: buttonSize * 1.2, height: buttonSize * 1.2,
                                         alignment: .center)
                                     .foregroundColor(BrainwalletColor.content)
@@ -85,8 +83,7 @@ struct LockScreenFooterView: View {
                             VStack {
                                 Spacer()
                                 Image(systemName:"trash")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: buttonSize, height: buttonSize,
                                         alignment: .center)
                                     .foregroundColor(BrainwalletColor.content)

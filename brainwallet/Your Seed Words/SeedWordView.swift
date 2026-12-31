@@ -27,6 +27,7 @@ struct SeedWordView: View {
                             .foregroundColor(BrainwalletColor.background.opacity(0.4))
 
 						Text("\(seedWord)")
+							.accessibilityIdentifier("seedWord\(wordNumber)")
 							.frame(height: cellHeight, alignment: .center)
                             .modifier(BWIPSLight(size: 15.0))
                             .foregroundColor(userPrefersDarkTheme ? .white :

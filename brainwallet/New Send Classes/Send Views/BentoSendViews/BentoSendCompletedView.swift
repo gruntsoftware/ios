@@ -174,8 +174,7 @@ struct BentoSendCompletedView: View {
 
                     HStack(alignment: .center) {
                         Image(systemName: "info.circle")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: 16, height: 16)
                             .foregroundColor(userPrefersDarkTheme ? .white : .black)
 

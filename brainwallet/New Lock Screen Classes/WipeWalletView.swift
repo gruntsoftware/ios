@@ -103,8 +103,7 @@ struct WipeWalletView: View {
                             .padding(.all, 20.0)
 
                         Image(systemName:"trash")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: largeButtonHeight, height: largeButtonHeight,
                                    alignment: .center)
                             .foregroundColor(BrainwalletColor.content)

@@ -40,6 +40,7 @@ struct WordBucketView: View {
                         VStack {
                             HStack {
                                 Text("\(wordNumber)")
+                                    .accessibilityIdentifier("wordBucket\(wordNumber)")
                                     .modifier(BWIPSRegular(size: 12.0))
                                     .foregroundColor(userPrefersDarkTheme ? .white :
                                         BrainwalletColor.content)

@@ -47,8 +47,7 @@ struct YourSeedWordsView: View {
                         }) {
                             HStack {
                                 Image(systemName: "arrow.backward")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .resizable().scaledToFit()
                                     .frame(width: squareImageSize,
                                            height: squareImageSize,
                                            alignment: .center)
@@ -117,6 +116,7 @@ struct YourSeedWordsView: View {
                         }
                         .padding(.all, 8.0)
                     }
+                    .accessibilityIdentifier("seedWordsSavedButton")
 
                 }
                 .onChange(of: viewModel.isSeedPhraseFilled) { _,_ in

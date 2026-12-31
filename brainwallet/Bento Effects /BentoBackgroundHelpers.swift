@@ -33,8 +33,6 @@ import UIKit
      }
  }
 
-
-
 struct BentoSurface: ViewModifier {
 
     @Binding
@@ -189,13 +187,13 @@ struct GameBackgroundView: View {
 }
 
 struct StaticBackgroundView: View {
-    
+
     @Binding
     var userPrefersDarkTheme: Bool
     var imageName: String = "game-hub-stars"
-     
+
     var body: some View {
-        
+
         GeometryReader { geometry in
 
             ZStack {
@@ -210,8 +208,7 @@ struct StaticBackgroundView: View {
                         .edgesIgnoringSafeArea(.all)
                     GeometryReader { geometry in
                         Image(imageName)
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
+                            .resizable().scaledToFill()
                             .offset(y: -5)
                             .frame(width: geometry.size.width,
                                    height: geometry.size.height)
@@ -228,42 +225,40 @@ struct StaticBackgroundView: View {
 }
 
 struct ShopBackgroundView: View {
-    
+
     @Binding
     var userPrefersDarkTheme: Bool
     var imageName: String = "shop_background_01"
-    
+
     var body: some View {
-        
+
         GeometryReader { geometry in
-            
+
             ZStack {
                 Group {
                     GeometryReader { geometry in
                         Image(imageName)
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
+                            .resizable().scaledToFill()
                             .frame(width: geometry.size.width,
                                    height: geometry.size.height)
                             .clipped()
-                        
+
                     }
                     RoundedRectangle(cornerRadius: bentoCornerRadius)
                         .stroke(BentoColor.grayBorder.opacity(0.4),
                                 lineWidth:  1.5)
                 }
                 .opacity(userPrefersDarkTheme ? 1.0 : 0.0)
-                
+
                 Group {
                     GeometryReader { geometry in
                         Image(imageName)
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
+                            .resizable().scaledToFill()
                             .frame(width: geometry.size.width,
                                    height: geometry.size.height)
                             .clipped()
                             .opacity(0.02)
-                        
+
                     }
                     RoundedRectangle(cornerRadius: bentoCornerRadius)
                         .stroke(Color.gray.opacity(0.4)

@@ -69,8 +69,7 @@ struct TutorialWalkthroughBentoView: View {
                     .padding(.top, 1)
                     HStack {
                         Image("tutorial-fruits-art")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .frame(width: width, alignment: .center)
                             .accessibilityIdentifier("tutorialWalkthroughBentoViewImage")
                         Spacer()

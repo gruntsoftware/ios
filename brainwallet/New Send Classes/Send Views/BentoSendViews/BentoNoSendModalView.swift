@@ -53,8 +53,7 @@ struct BentoNoSendModalView: View {
 
                     HStack {
                         Image(systemName: "nosign")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .fontWeight(.heavy)
                             .frame(width: iconSize,
                                    height: iconSize,

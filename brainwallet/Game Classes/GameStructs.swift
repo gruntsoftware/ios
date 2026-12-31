@@ -6,7 +6,6 @@
 //  Copyright © 2026 Grunt Software, LTD. All rights reserved.
 //
 
-
 struct GameJSON: Codable {
     let socialNetwork: String
     let unixTimeStamp: Int?
@@ -15,7 +14,7 @@ struct GameJSON: Codable {
     let scoreB: Int?
     let scoreC: Int?
     let bonusAmount: Int?
-    
+
     enum CodingKeys: String, CodingKey {
         case socialNetwork = "social_network"
         case unixTimeStamp = "timestamp"
@@ -53,16 +52,16 @@ enum JSONValue: Decodable {
     case number(Double)
     case bool(Bool)
     case null
-    
+
     init(from decoder: Decoder) throws {
         let c = try decoder.singleValueContainer()
-        if let v = try? c.decode(Bool.self)   { self = .bool(v);   return }
+        if let v = try? c.decode(Bool.self) { self = .bool(v);   return }
         if let v = try? c.decode(Double.self) { self = .number(v); return }
         if let v = try? c.decode(String.self) { self = .string(v); return }
-        if c.decodeNil()                      { self = .null;     return }
+        if c.decodeNil() { self = .null;     return }
         self = .null
     }
-    
+
     /// Firebase rejects nil param values — filter .null out before logging.
     var firebaseValue: Any? {
         switch self {

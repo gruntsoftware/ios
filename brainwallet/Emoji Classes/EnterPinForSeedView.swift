@@ -5,26 +5,25 @@
 //  Created by Kerry Washington on 7/24/26.
 //  Copyright © 2026 Grunt Software, LTD. All rights reserved.
 //
- 
+
 import SwiftUI
 
 struct EnterPinForSeedView: View {
- 
+
     @Binding
     var selectedPage: Int
 
     @Binding
     var enteredPin: String
-    
+
     @Binding
     var seedPhrase: String
-    
+
     var walletManager: WalletManager?
-    
-    
+
     @State
     private var pinWasEnteredCorrectly: Bool = false
-    
+
     @FocusState
     var keyboardFocused: Bool
 
@@ -39,14 +38,14 @@ struct EnterPinForSeedView: View {
             self.walletManager = walletManager
         }
     }
-    
+
     var body: some View {
         GeometryReader { geometry in
             let height = geometry.size.height
             let width = geometry.size.width
-            
+
             VStack(alignment: .center) {
-                
+
                 ZStack {
                     HStack {
                         Button(action: {
@@ -73,7 +72,7 @@ struct EnterPinForSeedView: View {
                         .padding([.leading, .trailing], 40.0)
                         .padding([.top, .bottom], 44.0)
                         .accessibilityIdentifier("enterPINFetchSeedTitle")
-                    
+
                     SecureField(String(localized:"Enter PIN"),
                                 text: $enteredPin)
                     .font(.ibmPlexSansRegular(size: 20))
@@ -94,10 +93,9 @@ struct EnterPinForSeedView: View {
                     }
                     .focused($keyboardFocused)
                     .accessibilityIdentifier("enterPINFetchSeedTextField")
-                
-                    
+
                     Spacer()
-                    
+
                     Button(action: {
                         if pinWasEnteredCorrectly {
                             selectedPage += 1

@@ -39,7 +39,6 @@ struct CardRefillShopView: View {
         newMainViewModel = newMViewModel
     }
 
-
     var body: some View {
         GeometryReader { geometry in
 
@@ -58,8 +57,7 @@ struct CardRefillShopView: View {
                             .accessibilityIdentifier("shopTagline")
                         Spacer()
                         Image(userPrefersDarkTheme ? "bitrefill_white" : "bitrefill_black")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .resizable().scaledToFit()
                             .padding(10)
                             .frame(width: width * 0.45)
                     }

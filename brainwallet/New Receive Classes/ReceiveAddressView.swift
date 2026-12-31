@@ -105,6 +105,7 @@ struct ReceiveAddressView: View {
                     .frame(width: width, alignment: .top)
                     .opacity(keyboardFocused ? 0 : 1)
                 }
+                .accessibilityIdentifier("receiveAddressButton")
                 .buttonStyle(.plain)
                 .simultaneousGesture(
                     DragGesture()

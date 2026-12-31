@@ -80,7 +80,7 @@ struct Partner {
                 let errorDescription = "error_agent-base64-pubkey"
                 return errorDescription
             }
-                
+
         case .postMetaID:
             if let dictionary = NSDictionary(contentsOfFile: filePath) as? [String: AnyObject],
                let keyString = dictionary["post-meta-id"] as? String {

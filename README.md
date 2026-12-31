@@ -41,6 +41,14 @@ Tired of watching charts? Take a break with the free mini-games in the Bento Gam
 
 ## Release Notes
 
+### v3.12.2
+- **PIN lockout**: three different wrong PINs lock the wallet for a minute, and longer after each further wrong PIN. The lock screen shows when it ends, and the wallet is never wiped.
+- **Share tab**: the center of the bottom bar is now Share, to invite friends by Messages, WhatsApp or a copied message. The bottom bar is redrawn with five evenly spaced items.
+- The Buy tab's label can be set from Remote Config and is translated, with "Receive" as the default.
+- Fixed a crash when drawing a transaction row, and a crash when a web page asked for the microphone.
+- Fixed sync hanging after switching the filter mode while syncing; core updated to 31cca6e.
+- The send progress dots fill at the right step.
+
 ### v3.12.0
 - **Compact filter sync**: the wallet syncs with BIP157/158 compact block filters, matched against your addresses on the device, so peers don't learn your addresses. Restores are faster and use far less CPU, and once synced the app keeps 3 peers instead of 8.
 - **Filter mode switch**: Settings > Litecoin lets you choose Compact (the default) or Bloom, the legacy mode. The sync bar shows which one is in use.

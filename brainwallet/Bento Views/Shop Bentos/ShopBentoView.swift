@@ -40,7 +40,7 @@ struct ShopBentoView: View {
         self.onExportTransactionsTap = onExportTransactionsTap
         self.onTrustedNodeTap = onTrustedNodeTap
     }
-    
+
     private func userHasTransactions() -> Bool {
         return !(newMainViewModel.transactions ?? []).isEmpty
     }

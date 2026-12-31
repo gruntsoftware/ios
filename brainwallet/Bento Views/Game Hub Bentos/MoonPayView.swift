@@ -12,13 +12,12 @@ struct MoonPayView: View {
 
     @ObservedObject
     var newMainViewModel: NewMainViewModel
-    
+
     @Binding
     var selectedStep: Int
 
     @State
     private var shouldShowGameMode: Bool = false
-    
 
     init(viewModel: NewMainViewModel, selectedStep: Binding<Int>) {
         _selectedStep = selectedStep
@@ -57,7 +56,7 @@ struct MoonPayView: View {
                         }
                         .accessibilityIdentifier("launchesBuyRecieveView")
                     }
-                }  
+                }
             }
             .cornerRadius(bentoCornerRadius)
             .frame(minHeight: gameBentoHeight * 0.9, idealHeight: gameBentoHeight * 1.4, maxHeight: gameBentoHeight * 2, alignment: .center)

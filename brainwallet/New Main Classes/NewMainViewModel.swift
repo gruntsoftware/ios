@@ -52,13 +52,13 @@ class NewMainViewModel: ObservableObject, Subscriber {
 
     @Published
     var shouldShowGameMode: Bool = false
-    
+
     @Published
     var shouldShowGameSDK: Bool = false
-     
+
     @Published
     var shouldShowShop: Bool = false
-     
+
     @Published
     var seedPhrase: [SeedWord] = []
 
@@ -97,16 +97,16 @@ class NewMainViewModel: ObservableObject, Subscriber {
 
     @Published
     var shouldShowSettings = false
-    
+
     @Published
     var shouldShowSocials = false
-    
+
     @Published
     var shouldShowBuyReceive = false
-    
+
     @Published
     var shouldEncourageUpgrade = false
-    
+
     @Published
     var didRegisterForNotifications: Bool = false
 
@@ -153,10 +153,10 @@ class NewMainViewModel: ObservableObject, Subscriber {
 
     @Published
     var bwTransaction = BWTransaction()
-    
+
     @Published
     var gameExitUpdated = false
-    
+
     @Published
     var gameExitDictionary: [AnyHashable: Any] = ["":""]
 
@@ -190,7 +190,7 @@ class NewMainViewModel: ObservableObject, Subscriber {
     var didTapCreate: (() -> Void)?
     var didTapRecover: (() -> Void)?
     var didTapSettingsButton: (() -> Void)?
-    
+
     private
     let ratesPriceUpdateTimerPeriod: Double = {
         #if DEBUG
@@ -222,14 +222,13 @@ class NewMainViewModel: ObservableObject, Subscriber {
 
     @Published
     var canSelect: Bool = false
-    
-    
+
     @Published
     var shouldShowTrustedNodeSheet: Bool = false
-    
+
     @Published
     var shouldShowEditTrustedIPAddress: Bool = false
-  
+
     init(store: Store, walletManager: WalletManager) {
         self.store = store
         self.walletManager = walletManager
@@ -263,7 +262,7 @@ class NewMainViewModel: ObservableObject, Subscriber {
                     self.setBalances()
                 })
         }
-         
+
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(3))
             guard let self else { return }
@@ -608,15 +607,14 @@ class NewMainViewModel: ObservableObject, Subscriber {
         }
         return draggableSeedPhrase
     }
-    
+
     func requestNotificationPermissions() {
         DispatchQueue.main.async {
             if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
                 appDelegate.launchFCMessaging { didRegister in
                     self.didRegisterForNotifications = didRegister
                 }
-            }
-            else {
+            } else {
                 debugPrint("launchFCMessaging not called")
             }
         }

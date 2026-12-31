@@ -21,7 +21,9 @@
 #   curl -X POST https://circleci.com/api/v2/project/gh/gruntsoftware/ios/pipeline \
 #     -H "Circle-Token: $CIRCLECI_TOKEN" -H "Content-Type: application/json" \
 #     -d '{"branch":"<branch>","parameters":{"run-unit-tests":true}}'
-# A pipeline started without the parameter (a push, or the Xcode Cloud usage guard) runs
+# The end-to-end tests run the same way, with run-e2e-tests = true. They use made-up config files and
+# no live services, so that job needs GH_TOKEN but none of the other secrets. Assume its output is public.
+# A pipeline started without a parameter (a push, or the Xcode Cloud usage guard) runs
 # no workflow from this file.
 
 version: 2.1
@@ -30,41 +32,74 @@ parameters:
   run-unit-tests:
     type: boolean
     default: false
+  run-e2e-tests:
+    type: boolean
+    default: false
+
+commands:
+  prepare:
+    description: Check out the submodules and resolve the Swift packages
+    steps:
+        - checkout
+
+        - run:
+            name: Check out submodules
+            command: |
+              # Simulator builds need core and the private library, not bw-gdlib (the game is
+              # device-only: see ci_scripts/ci_pre_xcodebuild.sh).
+              if [ -n "${GH_TOKEN:-}" ]; then
+                # only the org's private repos: public package downloads go without credentials
+                git config --global url."https://x-access-token:${GH_TOKEN}@github.com/gruntsoftware/".insteadOf "https://github.com/gruntsoftware/"
+              fi
+              git submodule sync
+              git submodule update --init --recursive --depth 1 Modules/core
+              git submodule update --init Private/general-purpose
+              # The Xcode project's "submodules" target runs `git submodule init && git submodule update` during
+              # the build. Keep that from cloning the game repo mid-build: git skips submodules set to update=none
+              git config submodule.Private/bw-gdlib.update none
+
+        - restore_cache:
+            name: Restore Swift packages
+            keys:
+              - spm-v1-{{ checksum "BrainwalletHybrid.xcworkspace/xcshareddata/swiftpm/Package.resolved" }}
+              - spm-v1-
+
+        - run:
+            name: Resolve Swift packages
+            # with an empty package cache this clones firebase-ios-sdk and the rest. Its output is shown here
+            # (ci_post_clone.sh hides it), and the system git is used, which follows the git config above
+            no_output_timeout: 20m
+            command: |
+              # SwiftPM looks up credentials in the keychain before downloading binary frameworks
+              # (Firebase, abseil, gRPC, AppsFlyer). A locked keychain on a headless Mac can block that
+              # lookup forever, so use an unlocked throwaway keychain with an empty password and no items
+              security create-keychain -p "" ci-build.keychain
+              security set-keychain-settings ci-build.keychain
+              security unlock-keychain -p "" ci-build.keychain
+              security default-keychain -s ci-build.keychain
+              security list-keychains -d user -s ci-build.keychain
+              xcodebuild -resolvePackageDependencies \
+                -workspace BrainwalletHybrid.xcworkspace \
+                -scheme brainwalletUnitTests \
+                -derivedDataPath DerivedData \
+                -scmProvider system
 
 jobs:
   run-unit-tests:
     macos:
-      xcode: 26.3.1
-    resource_class: macos.m4pro.medium
+      xcode: 27.1.0 # as in the project that runs on this plan, with no resource_class so CircleCI picks the plan's default
     environment:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
     shell: /bin/bash --login -eo pipefail
     steps:
-      - checkout
+      - prepare
 
       - run:
-          name: Check out submodules
+          name: Write config files (ci_post_clone.sh)
           command: |
-            # Simulator builds need core and the private library, not bw-gdlib (the game is
-            # device-only: see ci_scripts/ci_pre_xcodebuild.sh).
-            if [ -n "${GH_TOKEN:-}" ]; then
-              git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
-            fi
-            git submodule sync
-            git submodule update --init --recursive --depth 1 Modules/core
-            git submodule update --init Private/general-purpose
-
-      - restore_cache:
-          name: Restore Swift packages
-          keys:
-            - spm-v1-{{ checksum "BrainwalletHybrid.xcworkspace/xcshareddata/swiftpm/Package.resolved" }}
-            - spm-v1-
-
-      - run:
-          name: Write config files and resolve packages (ci_post_clone.sh)
-          command: |
-            # Same script as Xcode Cloud, so the two set up the build the same way.
+            # Same script as Xcode Cloud, so the two set up the build the same way. Packages were resolved above
+            export SKIP_PACKAGE_RESOLVE=1
             export CI_PRIMARY_REPOSITORY_PATH="$PWD"
             export CI_DERIVED_DATA_PATH="$PWD/DerivedData"
             ci_scripts/ci_post_clone.sh
@@ -77,14 +112,30 @@ jobs:
 
       - run:
           name: brainwalletUnitTests - iOS
+          no_output_timeout: 30m
           command: |
             command -v xcbeautify >/dev/null || brew install xcbeautify
             mkdir -p test_output
+            # Pick the simulator from what the image has: the newest iOS runtime with an iPhone, preferring a
+            # Pro Max. A fixed name breaks when CircleCI updates the image (OS:latest may only have new models)
+            SIM_ID=$(xcrun simctl list devices available -j | python3 -c '
+            import json, re, sys
+            devices = json.load(sys.stdin)["devices"]
+            def version(runtime):
+                return [int(n) for n in re.search(r"SimRuntime\.iOS-([0-9]+(?:-[0-9]+)*)", runtime).group(1).split("-")]
+            runtimes = sorted((r for r in devices if re.search(r"SimRuntime\.iOS-[0-9]", r)), key=version, reverse=True)
+            phones = [(d, r) for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")]
+            pick = next(((d, r) for d, r in phones if "Pro Max" in d["name"]), phones[0] if phones else None)
+            if pick:
+                print(pick[0]["udid"])
+                sys.stderr.write("Testing on %s (%s)\n" % (pick[0]["name"], pick[1].rsplit(".", 1)[-1]))
+            ')
+            [ -n "$SIM_ID" ] || { echo "No iPhone simulator on this image"; exit 1; }
             xcodebuild test \
               -workspace BrainwalletHybrid.xcworkspace \
               -scheme brainwalletUnitTests \
               -testPlan brainwalletUnitTests \
-              -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max,OS=latest' \
+              -destination "platform=iOS Simulator,id=$SIM_ID" \
               -derivedDataPath DerivedData \
               -resultBundlePath test_output/brainwalletUnitTests.xcresult \
               | xcbeautify --report junit --report-path test_output
@@ -104,6 +155,72 @@ jobs:
           path: test_output/brainwalletUnitTests.xcresult.zip
           destination: brainwalletUnitTests.xcresult.zip
 
+  run-e2e-tests:
+    macos:
+      xcode: 27.1.0
+    environment:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      CI: "true"
+    shell: /bin/bash --login -eo pipefail
+    steps:
+      - prepare
+
+      - run:
+          name: Write made-up config files
+          command: scripts/write_e2e_config.sh
+
+      - save_cache:
+          name: Save Swift packages
+          key: spm-v1-{{ checksum "BrainwalletHybrid.xcworkspace/xcshareddata/swiftpm/Package.resolved" }}
+          paths:
+            - DerivedData/SourcePackages
+
+      - run:
+          name: brainwalletUITests - iOS
+          no_output_timeout: 30m
+          command: |
+            command -v xcbeautify >/dev/null || brew install xcbeautify
+            mkdir -p test_output
+            # Pick the simulator from what the image has: the newest iOS runtime with an iPhone, preferring a
+            # Pro Max. A fixed name breaks when CircleCI updates the image (OS:latest may only have new models)
+            SIM_ID=$(xcrun simctl list devices available -j | python3 -c '
+            import json, re, sys
+            devices = json.load(sys.stdin)["devices"]
+            def version(runtime):
+                return [int(n) for n in re.search(r"SimRuntime\.iOS-([0-9]+(?:-[0-9]+)*)", runtime).group(1).split("-")]
+            runtimes = sorted((r for r in devices if re.search(r"SimRuntime\.iOS-[0-9]", r)), key=version, reverse=True)
+            phones = [(d, r) for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")]
+            pick = next(((d, r) for d, r in phones if "Pro Max" in d["name"]), phones[0] if phones else None)
+            if pick:
+                print(pick[0]["udid"])
+                sys.stderr.write("Testing on %s (%s)\n" % (pick[0]["name"], pick[1].rsplit(".", 1)[-1]))
+            ')
+            [ -n "$SIM_ID" ] || { echo "No iPhone simulator on this image"; exit 1; }
+            xcodebuild test \
+              -workspace BrainwalletHybrid.xcworkspace \
+              -scheme brainwalletUITests \
+              -testPlan brainwalletUITests \
+              -destination "platform=iOS Simulator,id=$SIM_ID" \
+              -derivedDataPath DerivedData \
+              -resultBundlePath test_output/brainwalletUITests.xcresult \
+              | xcbeautify --report junit --report-path test_output
+
+      - run:
+          name: Compress result bundle
+          when: on_fail
+          command: |
+            if [ -d test_output/brainwalletUITests.xcresult ]; then
+              ditto -c -k --keepParent test_output/brainwalletUITests.xcresult test_output/brainwalletUITests.xcresult.zip
+            fi
+
+      - store_test_results:
+          path: test_output
+
+      - store_artifacts:
+          path: test_output/brainwalletUITests.xcresult.zip
+          destination: brainwalletUITests.xcresult.zip
+
 workflows:
   run-unit-test-per-pr-circle-ci:
     when: << pipeline.parameters.run-unit-tests >>
@@ -112,3 +229,12 @@ workflows:
           name: "Run Unit Test per PR: Circle CI"
           context:
             - bw-ios-test
+
+  # GH_TOKEN comes from its own context, so the other secrets never reach this job
+  run-e2e-tests-circle-ci:
+    when: << pipeline.parameters.run-e2e-tests >>
+    jobs:
+      - run-e2e-tests:
+          name: "Run E2E Tests: Circle CI"
+          context:
+            - bw-ios-e2e

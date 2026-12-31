@@ -30,7 +30,7 @@ class GameHubViewModel: ObservableObject {
     private var emojiChangeObserver: AnyCancellable?
 
     init(walletManager: WalletManager? = nil) {
-        
+
         if let manager = walletManager {
             self.walletManager = manager
         }
@@ -48,10 +48,10 @@ class GameHubViewModel: ObservableObject {
         guard let walletManager = self.walletManager else { return }
         userEmojisAreSet = (walletManager.emojiStringCount() >= 3) ? true : false
     }
-    
+
     func setFirstEmojiTriplet(first: String, second: String, third: String) -> Bool {
         guard let walletManager = self.walletManager else { return false }
-        
+
         if first.isEmpty || second.isEmpty || third.isEmpty {
             return false
         }
@@ -59,12 +59,12 @@ class GameHubViewModel: ObservableObject {
         walletManager.clearEmojiString()
         return walletManager.updateEmojiString("\(first)\(second)\(third)")
     }
-    
+
     func setSecondEmojiTriplet(fourth: String, fifth: String, sixth: String) -> Bool {
         // Only append to the first 3, otherwise a second tap would store 9
         guard let walletManager = self.walletManager,
               walletManager.emojiStringCount() == 3 else { return false }
-        
+
         if fourth.isEmpty || fifth.isEmpty || sixth.isEmpty {
             return false
         }

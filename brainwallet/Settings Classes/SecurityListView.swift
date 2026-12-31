@@ -33,7 +33,7 @@ struct SecurityListView: View {
 
     @State
     private var userPrefersDarkMode: Bool = true
-    
+
     @State
     private var emojiCount: Int = 0
 

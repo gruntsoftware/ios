@@ -40,8 +40,7 @@ struct SimpleHeaderView: View {
                             shouldShowSettings = newMainViewModel.shouldShowSettings
                         }) {
                             Image(systemName: "line.3.horizontal")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .resizable().scaledToFit()
                                 .frame(width: 30.0, height: 30.0,
                                        alignment: .topLeading)
                                 .foregroundColor(BrainwalletColor.content)
@@ -102,8 +101,7 @@ struct SimpleHeaderView: View {
                                         .foregroundColor(BrainwalletColor.content)
                                         .padding([.top,.bottom],4.0)
                                     Image(systemName: "slider.horizontal.3")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .resizable().scaledToFit()
                                         .frame(width: 30.0, height: 30.0, alignment: .trailing)
                                         .foregroundColor(BrainwalletColor.content)
                                 }

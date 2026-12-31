@@ -65,8 +65,7 @@ struct SendStep1View: View {
                                 .padding([.bottom], 20)
                                 .accessibilityIdentifier("sendStep1ViewTitle")
                             Image("moonpay-white-logo")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .resizable().scaledToFit()
                                 .frame(width: width * 0.4)
                                 .shadow(color: .black.opacity(0.6),
                                         radius: 3.0, x: 0, y: 5)

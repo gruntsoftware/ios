@@ -15,6 +15,17 @@ protocol PublicIPAddressFetching {
     func fetchPublicIPAddress(completion: @escaping (String) -> Void)
 }
 
+extension URLSessionConfiguration {
+    /// Ephemeral, with canned responses during end-to-end tests
+    static var appEphemeral: URLSessionConfiguration {
+        let configuration = URLSessionConfiguration.ephemeral
+        #if DEBUG && targetEnvironment(simulator)
+            if E2ETestMode.isActive { configuration.protocolClasses = [E2EURLProtocol.self] }
+        #endif
+        return configuration
+    }
+}
+
 class NetworkHelper: ObservableObject, PublicIPAddressFetching {
 
     func exchangeRates(_ handler: @escaping (_ rates: [Rate], _ error: String?) -> Void) {
@@ -31,7 +42,7 @@ class NetworkHelper: ObservableObject, PublicIPAddressFetching {
         request.timeoutInterval = 10
         request.allHTTPHeaderFields = ["accept": "application/json"]
 
-        let task = URLSession(configuration: .ephemeral).dataTask(with: request) { data, _, error in
+        let task = URLSession(configuration: .appEphemeral).dataTask(with: request) { data, _, error in
 
             if error == nil {
                 DispatchQueue.main.sync {
@@ -73,7 +84,7 @@ class NetworkHelper: ObservableObject, PublicIPAddressFetching {
         request.timeoutInterval = 10
         request.allHTTPHeaderFields = ["accept": "application/json"]
 
-        let task = URLSession(configuration: .ephemeral).dataTask(with: request) { data, _, error in
+        let task = URLSession(configuration: .appEphemeral).dataTask(with: request) { data, _, error in
 
             if error == nil {
                 DispatchQueue.main.sync {
@@ -134,7 +145,7 @@ class NetworkHelper: ObservableObject, PublicIPAddressFetching {
         request.timeoutInterval = 10
         request.allHTTPHeaderFields = ["accept": "application/json"]
 
-        let task = URLSession(configuration: .ephemeral).dataTask(with: request) { data, _, error in
+        let task = URLSession(configuration: .appEphemeral).dataTask(with: request) { data, _, error in
 
             if error == nil {
                 var moonpayBuyQuoteObject = MoonpayBuyQuote()
@@ -212,7 +223,7 @@ class NetworkHelper: ObservableObject, PublicIPAddressFetching {
         request.timeoutInterval = 10
         request.allHTTPHeaderFields = ["accept": "application/json"]
 
-        let task = URLSession(configuration: .ephemeral).dataTask(with: request) { data, _, error in
+        let task = URLSession(configuration: .appEphemeral).dataTask(with: request) { data, _, error in
 
             if error == nil {
                 var signedURLString = ""
@@ -249,7 +260,7 @@ class NetworkHelper: ObservableObject, PublicIPAddressFetching {
         request.timeoutInterval = 10
         request.allHTTPHeaderFields = ["accept": "text/plain"]
 
-        let task = URLSession(configuration: .ephemeral).dataTask(with: request) { data, _, error in
+        let task = URLSession(configuration: .appEphemeral).dataTask(with: request) { data, _, error in
 
             if error == nil, let data = data, let ipAddress = String(data: data, encoding: .utf8) {
                 completion(ipAddress)
@@ -279,7 +290,7 @@ class NetworkHelper: ObservableObject, PublicIPAddressFetching {
         request.timeoutInterval = 10
         request.allHTTPHeaderFields = ["accept": "application/json"]
 
-        let task = URLSession(configuration: .ephemeral).dataTask(with: request) { data, _, error in
+        let task = URLSession(configuration: .appEphemeral).dataTask(with: request) { data, _, error in
 
             if error == nil {
                 var moonpayBuyLimits = MoonpayBuyLimits()
