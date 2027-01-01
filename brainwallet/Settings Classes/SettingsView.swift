@@ -115,7 +115,7 @@ struct SettingsView: View {
                             .onTapGesture {
                                 shouldShowSupportSheet.toggle()
                             }
-                            SettingsLabelView(title: String(localized: "Rate Brainwallet") + "😍",
+                            SettingsLabelView(title: String(localized: "Rate Brainwallet") + " 😍",
                                               detailText: String(localized: "App Store Review"))
                             .frame(maxWidth: .infinity, alignment: .topLeading)
                             .padding(.leading, leadRowPad)

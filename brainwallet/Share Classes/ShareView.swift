@@ -166,6 +166,7 @@ struct ShareView: View {
         keyboardFocused = false
         UIPasteboard.general.string = message
         didCopyMessage = true
+        Analytics.logEvent("shared_tapped_message_copy", parameters: nil)
     }
 
     private func openMessages() {
