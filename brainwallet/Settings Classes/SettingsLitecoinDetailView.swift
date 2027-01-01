@@ -259,7 +259,6 @@ struct SettingsLitecoinDetailView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
 
                     GeometryReader { geo in
-                        let height = geo.size.height
                         HStack(alignment: .center, spacing: 8.0) {
                             Text(String(localized: "Choose preferred fee:"))
                                 .modifier(BWIPSSemiBold(size: 15.0, lineLimit: 1))

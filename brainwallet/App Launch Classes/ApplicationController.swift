@@ -251,7 +251,7 @@ class ApplicationController: Subscriber {
                 outgoingView?.alpha = 1.0
                 UIView.animate(withDuration: 0.3, animations: {
                     outgoingView?.alpha = 0.0
-                }, completion: { [weak self] _ in
+                }, completion: { [weak self = self] _ in
                     window.rootViewController = incomingVC
                     outgoingView?.alpha = 1.0
                     self?.gameController = nil

@@ -556,7 +556,7 @@ class NewMainViewModel: ObservableObject, Subscriber {
         if filteredSeedWordArray.count == kSeedPhraseLength {
             DispatchQueue.walletQueue.async { [weak self] in
                 walletManager.peerManager?.connect()
-                DispatchQueue.main.async { [weak self, weak store] in
+                DispatchQueue.main.async { [weak self, weak store = store] in
                     guard let self = self,
                         let store = store else { return }
                     for (index, element) in filteredSeedWordArray.enumerated() {

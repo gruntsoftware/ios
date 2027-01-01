@@ -11,6 +11,7 @@ import CoreHaptics
 import Foundation
 import UIKit
 import FirebaseAnalytics
+import StoreKit
 
 struct BentoSendConfirmView: View {
 

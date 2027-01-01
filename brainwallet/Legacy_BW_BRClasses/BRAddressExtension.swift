@@ -60,10 +60,10 @@ extension BRAddress: @retroactive CustomStringConvertible, @retroactive Hashable
 		}
 	}
 
-	public var hashValue: Int {
-		return BRAddressHash([s])
-	}
-
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(BRAddressHash([s]))
+    }
+    
 	public static func == (l: BRAddress, r: BRAddress) -> Bool {
 		return BRAddressEq([l.s], [r.s]) != 0
 	}
