@@ -418,7 +418,7 @@ struct NewMainView: View {
                     newMainViewModel.bwTransaction.txIDString = ""
                     delay(2.0) {
                         requestReview()
-                        debugPrint("did_request_rating")
+                        ReviewAnalytics.logRequest(from: .sendCompleted)
                     }
                 }
                 .translucentSheet(isPresented: $userDidTapBuyReceive,

@@ -299,7 +299,7 @@ class ApplicationController: Subscriber {
         let reviewRequester = self.reviewRequester
         delay(3.0) {
             Analytics.logEvent("did_play_game", parameters: nil)
-            reviewRequester.requestReviewInCurrentScene()
+            reviewRequester.requestReviewInCurrentScene(source: .gameFinished)
         }
     }
 
@@ -416,8 +416,7 @@ class ApplicationController: Subscriber {
 			launchNumber += 1
 			UserDefaults.standard.set(NSNumber(value: launchNumber), forKey: numberOfBrainwalletLaunches)
             if launchNumber == 3 {
-                reviewRequester.requestReviewInCurrentScene()
-                debugPrint("did_request_rating")
+                reviewRequester.requestReviewInCurrentScene(source: .thirdLaunch)
             }
 		} else {
 			UserDefaults.standard.set(NSNumber(value: 1), forKey: numberOfBrainwalletLaunches)

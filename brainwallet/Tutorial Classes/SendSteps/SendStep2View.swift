@@ -53,7 +53,7 @@ struct SendStep2View: View {
         }
         .onAppear {
             requestReview()
-            debugPrint("did_request_rating")
+            ReviewAnalytics.logRequest(from: .sendTutorial)
         }
     }
 }

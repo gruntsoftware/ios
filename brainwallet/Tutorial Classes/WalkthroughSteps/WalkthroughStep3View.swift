@@ -74,7 +74,7 @@ struct WalkthroughStep3View: View {
         }
         .onAppear {
             requestReview()
-            debugPrint("did_request_rating")
+            ReviewAnalytics.logRequest(from: .walkthroughTutorial)
         }
 
     }

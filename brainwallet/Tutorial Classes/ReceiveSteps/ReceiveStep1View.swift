@@ -51,7 +51,7 @@ struct ReceiveStep1View: View {
         }
         .onAppear {
             requestReview()
-            debugPrint("did_request_rating")
+            ReviewAnalytics.logRequest(from: .receiveTutorial)
         }
     }
 }

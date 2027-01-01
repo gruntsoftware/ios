@@ -52,6 +52,8 @@ struct SettingsView: View {
 
     private let socialsURL = URL(string: BrainwalletSocials.linktree)!
 
+    private let reviewURL = URL(string: BrainwalletAppStore.reviewLink)!
+
     init(viewModel: NewMainViewModel, path: Binding<[Onboarding]>) {
         self.newMainViewModel = viewModel
         _path = path
@@ -113,6 +115,19 @@ struct SettingsView: View {
                             .onTapGesture {
                                 shouldShowSupportSheet.toggle()
                             }
+                            SettingsLabelView(title: String(localized: "Rate Brainwallet") + "😍",
+                                              detailText: String(localized: "App Store Review"))
+                            .frame(maxWidth: .infinity, alignment: .topLeading)
+                            .padding(.leading, leadRowPad)
+                            .padding(.trailing, trailRowPad)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                ReviewAnalytics.logRateTap()
+                                UIApplication.shared.open(reviewURL)
+                            }
+                            .accessibilityElement(children: .combine)
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityIdentifier("rateBrainwalletButton")
                             SettingsActionThemeView(title:
                                                         userPrefersDarkMode ?
                                                     String(localized: "Dark Mode")

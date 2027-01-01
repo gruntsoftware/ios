@@ -69,7 +69,7 @@ struct BalanceBentoView: View {
                                 .shouldRequestReview(afterTogglingBalanceVisibilityTo: shouldShowBalance) {
                                 delay(0.8) {
                                     requestReview()
-                                    debugPrint("did_request_rating")
+                                    ReviewAnalytics.logRequest(from: .balanceShown)
                                 }
                             }
                         }) {
@@ -125,7 +125,7 @@ struct BalanceBentoView: View {
                             if BalanceBentoReviewPolicy.shouldRequestReview(afterTogglingCurrencyEmphasisTo: isLTCValueShown) {
                                 delay(0.8) {
                                     requestReview()
-                                    debugPrint("did_request_rating")
+                                    ReviewAnalytics.logRequest(from: .balanceSwapped)
                                 }
                             }
                         }
