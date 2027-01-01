@@ -6,6 +6,7 @@
 //  Copyright © 2026 Grunt Software, LTD. All rights reserved.
 //
 import SwiftUI
+import StoreKit
 
 struct SendStep2View: View {
     @Environment(\.requestReview)
@@ -53,7 +54,7 @@ struct SendStep2View: View {
         }
         .onAppear {
             requestReview()
-            debugPrint("did_request_rating")
+            ReviewAnalytics.logRequest(from: .sendTutorial)
         }
     }
 }

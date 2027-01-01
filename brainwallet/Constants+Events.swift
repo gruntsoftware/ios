@@ -22,7 +22,7 @@ struct BrainwalletSupport {
 
 struct BrainwalletAppStore {
     static let adamIDString = "6444157498"
-    static let reviewLink = "https://apps.apple.com/us/app/brainwallet/id6444157498?action=write-review"
+    static let reviewLink = "https://apps.apple.com/app/id6444157498?action=write-review"
     static let appLink = "itms-apps://apps.apple.com/app/id6444157498"
 }
 

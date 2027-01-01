@@ -6,6 +6,7 @@
 //  Copyright © 2026 Grunt Software, LTD. All rights reserved.
 //
 import SwiftUI
+import StoreKit
 
 struct WalkthroughStep3View: View {
 
@@ -74,7 +75,7 @@ struct WalkthroughStep3View: View {
         }
         .onAppear {
             requestReview()
-            debugPrint("did_request_rating")
+            ReviewAnalytics.logRequest(from: .walkthroughTutorial)
         }
 
     }

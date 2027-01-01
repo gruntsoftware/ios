@@ -10,6 +10,7 @@ import AlertToast
 import BrainwalletiOSPrivateGeneralPurpose
 import FirebaseAnalytics
 import SwiftUI
+import StoreKit
 
 struct NewMainView: View {
 
@@ -187,7 +188,7 @@ struct NewMainView: View {
                                         VStack(spacing: bentoStackSpacing) {
                                             LTCPriceBentoView(viewModel: newMainViewModel,
                                                               userPrefersDarkTheme: $userPrefersDarkTheme)
-                                                .frame(maxHeight: heightPadded * 0.7)
+                                                .frame(maxHeight: max(0, heightPadded * 0.7))
                                                 .accessibilityIdentifier("ltcPriceBentoView")
                                             ShopBentoView(shopBentoViewModel: shopViewModel,
                                                           newMViewModel: newMainViewModel,
@@ -205,7 +206,7 @@ struct NewMainView: View {
                                                                   shouldShowShopTrustedNodeSheet = true
                                                               }
                                                           })
-                                                          .frame(maxHeight: heightPadded * 0.3)
+                                                          .frame(maxHeight: max(0, heightPadded * 0.3))
                                                           .accessibilityIdentifier("shopBentoView")
                                         }
                                     }
@@ -418,7 +419,7 @@ struct NewMainView: View {
                     newMainViewModel.bwTransaction.txIDString = ""
                     delay(2.0) {
                         requestReview()
-                        debugPrint("did_request_rating")
+                        ReviewAnalytics.logRequest(from: .sendCompleted)
                     }
                 }
                 .translucentSheet(isPresented: $userDidTapBuyReceive,

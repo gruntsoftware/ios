@@ -12,7 +12,7 @@ import XCTest
 final class ReviewRequestingSpy: AppStoreReviewRequesting {
     static var requestReviewCallCount = 0
 
-    static func requestReviewInCurrentScene() {
+    static func requestReviewInCurrentScene(source: ReviewRequestSource) {
         requestReviewCallCount += 1
     }
 
